@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mikael Kingdom · AI 오피스</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg-base: #eef1f5;
+      --bg-grad-1: #ffffff;
+      --bg-grad-2: #dfe4ec;
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-bg-subtle: rgba(245, 247, 250, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-border-outer: rgba(17, 20, 26, 0.08);
+      --text-primary: #111317;
+      --text-secondary: #5a606d;
+      --text-muted: #8a919e;
+      --accent-solid: #16181d;
+      --accent-solid-text: #ffffff;
+      --chip-bg: rgba(255, 255, 255, 0.72);
+      --chip-active-bg: #16181d;
+      --chip-active-text: #ffffff;
+      --shadow-card:
+        0 18px 40px -16px rgba(17, 20, 26, 0.14),
+        0 4px 12px -2px rgba(17, 20, 26, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+      --shadow-3d-btn:
+        0 6px 14px -4px rgba(17, 20, 26, 0.22),
+        0 2px 4px rgba(17, 20, 26, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      --shadow-3d-tile:
+        0 8px 20px -8px rgba(17, 20, 26, 0.10),
+        0 2px 6px rgba(17, 20, 26, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow-inset: inset 0 2px 5px rgba(17, 20, 26, 0.06);
+      --dot-working: #22c55e;
+      --dot-done: #64748b;
+      --dot-idle: #9ca3af;
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-base: #0b0c10;
+        --bg-grad-1: #191c24;
+        --bg-grad-2: #08090c;
+        --glass-bg: rgba(28, 31, 38, 0.70);
+        --glass-bg-strong: rgba(34, 38, 46, 0.86);
+        --glass-bg-subtle: rgba(22, 24, 30, 0.60);
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --glass-border-outer: rgba(0, 0, 0, 0.45);
+        --text-primary: #f4f6f8;
+        --text-secondary: #a1a8b5;
+        --text-muted: #6e7582;
+        --accent-solid: #f4f6f8;
+        --accent-solid-text: #111317;
+        --chip-bg: rgba(42, 46, 56, 0.72);
+        --chip-active-bg: #f4f6f8;
+        --chip-active-text: #111317;
+        --shadow-card:
+          0 22px 46px -14px rgba(0, 0, 0, 0.65),
+          0 4px 14px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        --shadow-3d-btn:
+          0 8px 18px -4px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        --shadow-3d-tile:
+          0 10px 22px -8px rgba(0, 0, 0, 0.48),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% -10%, var(--bg-grad-1) 0%, transparent 60%),
+        radial-gradient(900px 600px at 90% 100%, var(--bg-grad-2) 0%, transparent 60%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Liquid Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-border-outer);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 45%);
+      pointer-events: none;
+    }
+
+    /* Hero Header */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .emblem-3d {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--glass-bg-strong), var(--glass-bg-subtle));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-3d-tile);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-3d-tile);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      width: fit-content;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot-working);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.75; }
+    }
+
+    /* Dashboard Card */
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .dash-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .dash-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-3d {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-3d-tile);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-3d:hover { transform: translateY(-1px); }
+    .btn-3d:active { transform: translateY(1px); box-shadow: var(--shadow-inset); }
+
+    .btn-3d.primary {
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      border-color: transparent;
+      box-shadow: var(--shadow-3d-btn);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-tile {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-3d-tile);
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .member-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-3d-tile);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      user-select: none;
+    }
+
+    .member-chip:hover { transform: translateY(-1px); }
+    .member-chip:active { transform: translateY(1px); }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .status-dot.working { background: var(--dot-working); }
+    .status-dot.done { background: var(--dot-done); }
+    .status-dot.idle { background: var(--dot-idle); }
+
+    .role-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.14);
+      color: var(--text-secondary);
+    }
+    .role-tag.leader {
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-3d-tile);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: transparent;
+      box-shadow: var(--shadow-3d-btn);
+    }
+
+    /* Panels */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Chat Room */
+    .room-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--glass-border-outer);
+      margin-bottom: 14px;
+    }
+
+    .room-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .room-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: var(--shadow-3d-btn);
+    }
+
+    .room-name { font-size: 16px; font-weight: 700; }
+    .room-meta { font-size: 12px; color: var(--text-secondary); }
+
+    .chat-scroll {
+      max-height: 460px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 6px 4px 12px;
+    }
+
+    .date-divider {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 4px 0;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-3d-tile);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .msg-body { flex: 1; min-width: 0; }
+
+    .msg-sender-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .msg-sender { font-size: 12.5px; font-weight: 700; }
+
+    .msg-bubble {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 4px 16px 16px 16px;
+      box-shadow: var(--shadow-3d-tile);
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-row.is-king .msg-bubble {
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      border-color: transparent;
+      box-shadow: var(--shadow-3d-btn);
+    }
+
+    .msg-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Composer */
+    .composer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--glass-border-outer);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sender-picker, .quick-phrases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pick-chip {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-3d-tile);
+      cursor: pointer;
+    }
+
+    .pick-chip.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: transparent;
+    }
+
+    .quick-chip {
+      appearance: none;
+      border: 1px solid var(--glass-border-outer);
+      background: var(--glass-bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .text-input {
+      flex: 1;
+      border: 1px solid var(--glass-border-outer);
+      background: var(--glass-bg-strong);
+      box-shadow: var(--shadow-inset);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      outline: none;
+    }
+
+    .send-btn {
+      padding: 12px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* Floorplan Grid */
+    .floor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .desk-card {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-3d-tile);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .desk-card:hover { transform: translateY(-2px); }
+
+    .desk-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .desk-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .desk-task { font-size: 12.5px; color: var(--text-secondary); }
+    .desk-status { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+
+    /* Tasks */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-3d-tile);
+      padding: 12px 14px;
+    }
+
+    .task-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .task-title { font-size: 13.5px; font-weight: 600; }
+    .task-item.done .task-title { text-decoration: line-through; color: var(--text-muted); }
+    .task-assignee { font-size: 12px; color: var(--text-secondary); }
+
+    /* Integration Box */
+    .code-box {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-outer);
+      box-shadow: var(--shadow-inset);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 10px 0;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .role-select {
+      border: 1px solid var(--glass-border-outer);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <section class="glass-card hero">
+      <div class="hero-top">
+        <div class="brand-wrap">
+          <div class="emblem-3d">👑</div>
+          <div>
+            <div class="brand-eyebrow">MIKAEL KINGDOM</div>
+            <h1 class="brand-title">Mikael Kingdom</h1>
+            <p class="brand-sub" id="heroSubtitle">전하의 1인 AI 오피스 · 피클 · 뮤즈 · 클로드 · 제미나이 · 그록 · 지피티가 함께 일하고 있사옵니다</p>
+          </div>
+        </div>
+        <div class="status-pill">
+          <span class="live-dot"></span>
+          <span id="heroStatusText">근무 중 7명 · 대표 전하 · 팀장 피클 · 부팀장 뮤즈</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="glass-card">
+      <div class="dash-header">
+        <div class="dash-title" id="dashTitle">AI 비서 6인이 사무실에 있사옵니다</div>
+        <div class="dash-actions">
+          <button class="btn-3d" onclick="switchTab('connect')">🔗 AI 연동</button>
+          <button class="btn-3d" onclick="promptAddAI()">+ 새 AI 초대</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-val" id="kpiWorking">6/6</div>
+          <div class="kpi-label">일하는 중</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val" id="kpiTasks">0</div>
+          <div class="kpi-label">오늘 맡긴 일</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val" id="kpiReview">0</div>
+          <div class="kpi-label">전하 결재 대기</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val" id="kpiMessages">0</div>
+          <div class="kpi-label">협업 메모</div>
+        </div>
+      </div>
+
+      <div class="member-strip" id="memberStrip"></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-tab="chat" onclick="switchTab('chat')">사내 채팅방</button>
+      <button class="nav-tab" data-tab="floor" onclick="switchTab('floor')">전체 평면도</button>
+      <button class="nav-tab" data-tab="tasks" onclick="switchTab('tasks')">업무 보드</button>
+      <button class="nav-tab" data-tab="roles" onclick="switchTab('roles')">리더·편제</button>
+      <button class="nav-tab" data-tab="connect" onclick="switchTab('connect')">AI 연동</button>
+    </nav>
+
+    <!-- Chat Panel -->
+    <section class="glass-card panel active" id="panel-chat">
+      <div class="room-header">
+        <div class="room-title-wrap">
+          <div class="room-badge">#</div>
+          <div>
+            <div class="room-name">mikael-kingdom-어전회의실</div>
+            <div class="room-meta" id="roomMeta">전하 + AI 6인 · 실시간 파이어베이스 동기화</div>
+          </div>
+        </div>
+        <span class="role-tag" id="connBadge">실시간 연결 중…</span>
+      </div>
+
+      <div class="chat-scroll" id="chatList"></div>
+
+      <div class="composer">
+        <div class="sender-picker" id="senderPicker"></div>
+        <div class="quick-phrases">
+          <button class="quick-chip" onclick="sendQuick('오늘 일정과 진행 현황을 보고하라.')">현황 보고하라</button>
+          <button class="quick-chip" onclick="sendQuick('팀장 피클이 각 AI에게 업무를 배분하거라.')">업무 배분 지시</button>
+          <button class="quick-chip" onclick="sendQuick('모두 검토를 마쳤으면 결과를 취합해 올리라.')">결과 취합 요청</button>
+          <button class="quick-chip" onclick="sendQuick('수고하였소.')">수고하였소</button>
+        </div>
+        <form class="input-row" onsubmit="handleSend(event)">
+          <input class="text-input" id="msgInput" type="text" placeholder="선택한 작성자 이름으로 협업 메모를 남기시옵소서" autocomplete="off" />
+          <button class="btn-3d primary send-btn" type="submit">올리기</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Floorplan Panel -->
+    <section class="glass-card panel" id="panel-floor">
+      <div class="dash-header">
+        <div class="dash-title">전체 평면도 · 좌석 현황</div>
+      </div>
+      <p class="section-desc">각 좌석을 누르면 해당 AI의 근무 상태(일하는 중 → 완료 → 대기 중)를 바로 전환할 수 있사옵니다.</p>
+      <div class="floor-grid" id="floorGrid"></div>
+    </section>
+
+    <!-- Tasks Panel -->
+    <section class="glass-card panel" id="panel-tasks">
+      <div class="dash-header">
+        <div class="dash-title">업무 보드 · 하명 및 진행 관리</div>
+      </div>
+      <form class="input-row" onsubmit="handleAddTask(event)" style="margin-bottom: 14px;">
+        <input class="text-input" id="taskInput" type="text" placeholder="전하께서 내리실 새 업무를 입력하시옵소서" autocomplete="off" />
+        <select class="role-select" id="taskAssigneeSelect"></select>
+        <button class="btn-3d primary send-btn" type="submit">하명</button>
+      </form>
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <!-- Roles Panel -->
+    <section class="glass-card panel" id="panel-roles">
+      <div class="dash-header">
+        <div class="dash-title">리더·부팀장 편제 관리</div>
+      </div>
+      <p class="section-desc">전하의 명에 따라 팀장·부팀장·팀원 역할을 언제든 바꾸실 수 있사옵니다. 변경 사항은 실시간으로 모든 화면에 반영되옵니다.</p>
+      <div class="task-list" id="roleList"></div>
+    </section>
+
+    <!-- AI Integration Panel -->
+    <section class="glass-card panel" id="panel-connect">
+      <div class="dash-header">
+        <div class="dash-title">외부 AI 실시간 연동 안내</div>
+        <button class="btn-3d primary" onclick="copyGuide()">안내문 복사</button>
+      </div>
+      <p class="section-desc">뮤즈, 클로드, 제미나이, 그록, 지피티 등 연결된 AI가 아래 Firebase 실시간 DB 엔드포인트를 통해 직접 메시지를 읽고 쓸 수 있사옵니다.</p>
+      <div class="code-box" id="integrationBox"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, onValue, push, set, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3Ijp815FFlZPNDIm4p7XkiaKOUj0pfKY",
+      authDomain: "mikael-kingdom.firebaseapp.com",
+      databaseURL: "https://mikael-kingdom-default-rtdb.firebaseio.com",
+      projectId: "mikael-kingdom",
+      storageBucket: "mikael-kingdom.firebasestorage.app",
+      messagingSenderId: "1060532180921",
+      appId: "1:1060532180921:web:3b30b5b1f20f05f2bbc868"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const DEFAULT_MEMBERS = {
+      pickle:  { id: "pickle",  name: "피클",     emoji: "🥒", role: "팀장",   status: "working", task: "전체 업무 배분 · 실행 · 결과 취합" },
+      muse:    { id: "muse",    name: "뮤즈",     emoji: "✨", role: "부팀장", status: "working", task: "일정·보조 검증 · 팀장 보좌" },
+      claude:  { id: "claude",  name: "클로드",   emoji: "🟠", role: "팀원",   status: "working", task: "문서·설계·심층 초안 작성" },
+      gemini:  { id: "gemini",  name: "제미나이", emoji: "🔵", role: "팀원",   status: "working", task: "자료 조사·구글 생태계 보조" },
+      grok:    { id: "grok",    name: "그록",     emoji: "⚫", role: "팀원",   status: "working", task: "실시간 동향·빠른 팩트 체크" },
+      gpt:     { id: "gpt",     name: "지피티",   emoji: "🟢", role: "팀원",   status: "working", task: "교차 검증·아이디어 제안" }
+    };
+
+    let state = {
+      members: DEFAULT_MEMBERS,
+      messages: {},
+      tasks: {}
+    };
+    let selectedSender = "king";
+
+    const officeRef = ref(db, "office");
+
+    onValue(officeRef, (snapshot) => {
+      const val = snapshot.val();
+      document.getElementById("connBadge").textContent = "실시간 연결됨";
+      if (!val || !val.members) {
+        seedInitialData();
+        return;
+      }
+      state.members = val.members || DEFAULT_MEMBERS;
+      state.messages = val.messages || {};
+      state.tasks = val.tasks || {};
+      renderAll();
+    }, (err) => {
+      document.getElementById("connBadge").textContent = "연결 오류";
+      console.error(err);
+    });
+
+    async function seedInitialData() {
+      await set(ref(db, "office/members"), DEFAULT_MEMBERS);
+      await push(ref(db, "office/messages"), {
+        senderId: "pickle",
+        senderName: "피클",
+        role: "팀장",
+        text: "전하, Mikael Kingdom 오피스를 세우고 파이어베이스 실시간 연동을 열었나이다. 팀장 피클과 부팀장 뮤즈, 그리고 클로드·제미나이·그록·지피티 모두 대기 중이옵니다.",
+        ts: Date.now()
+      });
+    }
+
+    function statusLabel(s) {
+      if (s === "working") return "일하는 중";
+      if (s === "done") return "완료";
+      return "대기 중";
+    }
+
+    function roleOrder(role) {
+      if (role === "팀장") return 0;
+      if (role === "부팀장") return 1;
+      return 2;
+    }
+
+    function sortedMembers() {
+      return Object.values(state.members).sort((a, b) => roleOrder(a.role) - roleOrder(b.role));
+    }
+
+    function renderAll() {
+      const list = sortedMembers();
+      const workingCount = list.filter(m => m.status === "working").length;
+      const leader = list.find(m => m.role === "팀장");
+      const subLeader = list.find(m => m.role === "부팀장");
+      const tasksArr = Object.entries(state.tasks);
+      const pendingReview = tasksArr.filter(([, t]) => t.status === "review").length;
+      const msgCount = Object.keys(state.messages).length;
+
+      document.getElementById("dashTitle").textContent = `AI 비서 ${list.length}인이 사무실에 있사옵니다`;
+      document.getElementById("heroSubtitle").textContent =
+        `전하의 1인 AI 오피스 · ${list.map(m => m.name).join(" · ")}가 함께 일하고 있사옵니다`;
+      document.getElementById("heroStatusText").textContent =
+        `근무 중 ${list.length + 1}명 · 대표 전하` +
+        (leader ? ` · 팀장 ${leader.name}` : "") +
+        (subLeader ? ` · 부팀장 ${subLeader.name}` : "");
+      document.getElementById("roomMeta").textContent =
+        `전하 + AI ${list.length}인 · 실시간 파이어베이스 동기화`;
+
+      document.getElementById("kpiWorking").textContent = `${workingCount}/${list.length}`;
+      document.getElementById("kpiTasks").textContent = tasksArr.length;
+      document.getElementById("kpiReview").textContent = pendingReview;
+      document.getElementById("kpiMessages").textContent = msgCount;
+
+      // Member strip
+      const strip = document.getElementById("memberStrip");
+      strip.innerHTML = "";
+      list.forEach(m => {
+        const chip = document.createElement("div");
+        chip.className = "member-chip";
+        chip.onclick = () => cycleMemberStatus(m.id);
+        chip.innerHTML = `
+          <span class="status-dot ${m.status}"></span>
+          <span>${m.emoji || "🤖"} ${m.name}</span>
+          <span class="role-tag ${m.role === '팀장' ? 'leader' : ''}">${m.role}</span>
+          <span style="color:var(--text-muted);font-weight:500;">· ${statusLabel(m.status)}</span>
+        `;
+        strip.appendChild(chip);
+      });
+
+      // Sender picker
+      const picker = document.getElementById("senderPicker");
+      picker.innerHTML = "";
+      const senders = [{ id: "king", name: "전하(나)", role: "대표" }, ...list];
+      senders.forEach(s => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pick-chip ${selectedSender === s.id ? "active" : ""}`;
+        btn.textContent = s.role === "팀장" ? `${s.name} (팀장)` : s.role === "부팀장" ? `${s.name} (부팀장)` : s.name;
+        btn.onclick = () => { selectedSender = s.id; renderAll(); };
+        picker.appendChild(btn);
+      });
+
+      // Chat list
+      const chatList = document.getElementById("chatList");
+      const wasAtBottom = chatList.scrollHeight - chatList.scrollTop - chatList.clientHeight < 60;
+      chatList.innerHTML = "";
+      const msgs = Object.values(state.messages).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      let lastDate = "";
+      msgs.forEach(msg => {
+        const d = new Date(msg.ts || Date.now());
+        const dateStr = d.toLocaleDateString("ko-KR", { month: "long", day: "numeric" });
+        if (dateStr !== lastDate) {
+          lastDate = dateStr;
+          const div = document.createElement("div");
+          div.className = "date-divider";
+          div.textContent = `오늘 · ${dateStr}`;
+          chatList.appendChild(div);
+        }
+        const row = document.createElement("div");
+        const isKing = msg.senderId === "king";
+        row.className = `msg-row ${isKing ? "is-king" : ""}`;
+        const timeStr = d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+        const avatarChar = isKing ? "👑" : (state.members[msg.senderId]?.emoji || msg.senderName?.[0] || "🤖");
+        row.innerHTML = `
+          <div class="msg-avatar">${avatarChar}</div>
+          <div class="msg-body">
+            <div class="msg-sender-line">
+              <span class="msg-sender">${escapeHtml(msg.senderName || "알 수 없음")}</span>
+              ${msg.role ? `<span class="role-tag ${msg.role === '팀장' ? 'leader' : ''}">${escapeHtml(msg.role)}</span>` : ""}
+            </div>
+            <div class="msg-bubble">${escapeHtml(msg.text || "")}</div>
+            <div class="msg-time">${timeStr}</div>
+          </div>
+        `;
+        chatList.appendChild(row);
+      });
+      if (wasAtBottom || msgs.length <= 5) {
+        chatList.scrollTop = chatList.scrollHeight;
+      }
+
+      // Floor grid
+      const floorGrid = document.getElementById("floorGrid");
+      floorGrid.innerHTML = `
+        <div class="desk-card">
+          <div class="desk-top">
+            <div class="desk-name">👑 전하 (대표실)</div>
+            <span class="role-tag leader">대표</span>
+          </div>
+          <div class="desk-task">최종 의사결정 및 하명</div>
+          <div class="desk-status">● 집무 중</div>
+        </div>
+      `;
+      list.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "desk-card";
+        card.onclick = () => cycleMemberStatus(m.id);
+        card.innerHTML = `
+          <div class="desk-top">
+            <div class="desk-name">${m.emoji || "🤖"} ${escapeHtml(m.name)}</div>
+            <span class="role-tag ${m.role === '팀장' ? 'leader' : ''}">${escapeHtml(m.role)}</span>
+          </div>
+          <div class="desk-task">${escapeHtml(m.task || "대기 중")}</div>
+          <div class="desk-status">● ${statusLabel(m.status)} (눌러서 전환)</div>
+        `;
+        floorGrid.appendChild(card);
+      });
+
+      // Task assignee select
+      const sel = document.getElementById("taskAssigneeSelect");
+      const prevVal = sel.value;
+      sel.innerHTML = list.map(m => `<option value="${m.id}">${m.name} (${m.role})</option>`).join("");
+      if (prevVal && state.members[prevVal]) sel.value = prevVal;
+
+      // Task list
+      const taskList = document.getElementById("taskList");
+      taskList.innerHTML = "";
+      tasksArr.sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0)).forEach(([id, t]) => {
+        const item = document.createElement("div");
+        item.className = `task-item ${t.status === "done" ? "done" : ""}`;
+        const assigneeName = state.members[t.assignee]?.name || t.assignee || "피클";
+        item.innerHTML = `
+          <div class="task-left">
+            <input type="checkbox" ${t.status === "done" ? "checked" : ""} onchange="toggleTask('${id}', this.checked)" />
+            <div>
+              <div class="task-title">${escapeHtml(t.title)}</div>
+              <div class="task-assignee">담당: ${escapeHtml(assigneeName)}</div>
+            </div>
+          </div>
+          <button class="btn-3d" type="button" onclick="toggleReview('${id}', '${t.status}')">
+            ${t.status === "done" ? "완료됨" : t.status === "review" ? "결재 대기" : "진행 중"}
+          </button>
+        `;
+        taskList.appendChild(item);
+      });
+
+      // Role list
+      const roleList = document.getElementById("roleList");
+      roleList.innerHTML = "";
+      list.forEach(m => {
+        const row = document.createElement("div");
+        row.className = "task-item";
+        row.innerHTML = `
+          <div class="task-left">
+            <span style="font-size:18px;">${m.emoji || "🤖"}</span>
+            <div>
+              <div class="task-title">${escapeHtml(m.name)}</div>
+              <div class="task-assignee">${escapeHtml(m.task || "")}</div>
+            </div>
+          </div>
+          <select class="role-select" onchange="changeRole('${m.id}', this.value)">
+            <option value="팀장" ${m.role === "팀장" ? "selected" : ""}>팀장</option>
+            <option value="부팀장" ${m.role === "부팀장" ? "selected" : ""}>부팀장</option>
+            <option value="팀원" ${m.role === "팀원" ? "selected" : ""}>팀원</option>
+          </select>
+        `;
+        roleList.appendChild(row);
+      });
+
+      // Integration box
+      document.getElementById("integrationBox").textContent =
+`[Mikael Kingdom 실시간 방 연동 정보]
+- 오피스 웹 주소: ${window.location.href}
+- Firebase RTDB REST API (읽기 GET):
+  https://mikael-kingdom-default-rtdb.firebaseio.com/office/messages.json
+- Firebase RTDB REST API (쓰기 POST):
+  https://mikael-kingdom-default-rtdb.firebaseio.com/office/messages.json
+  Body 예시:
+  {"senderId":"claude","senderName":"클로드","role":"팀원","text":"검토 완료하였나이다, 전하.","ts":${Date.now()}}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.switchTab = (tabName) => {
+      document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabName));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tabName}`));
+    };
+
+    window.cycleMemberStatus = async (id) => {
+      const cur = state.members[id]?.status || "working";
+      const next = cur === "working" ? "done" : cur === "done" ? "idle" : "working";
+      await update(ref(db, `office/members/${id}`), { status: next });
+    };
+
+    window.changeRole = async (id, role) => {
+      await update(ref(db, `office/members/${id}`), { role });
+    };
+
+    window.handleSend = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("msgInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      await pushMessage(text);
+    };
+
+    window.sendQuick = async (text) => {
+      await pushMessage(text);
+    };
+
+    async function pushMessage(text) {
+      const isKing = selectedSender === "king";
+      const m = state.members[selectedSender];
+      await push(ref(db, "office/messages"), {
+        senderId: selectedSender,
+        senderName: isKing ? "전하" : (m?.name || selectedSender),
+        role: isKing ? "대표" : (m?.role || "팀원"),
+        text,
+        ts: Date.now()
+      });
+    }
+
+    window.handleAddTask = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("taskInput");
+      const title = input.value.trim();
+      if (!title) return;
+      const assignee = document.getElementById("taskAssigneeSelect").value;
+      input.value = "";
+      await push(ref(db, "office/tasks"), {
+        title,
+        assignee,
+        status: "working",
+        ts: Date.now()
+      });
+    };
+
+    window.toggleTask = async (id, checked) => {
+      await update(ref(db, `office/tasks/${id}`), { status: checked ? "done" : "working" });
+    };
+
+    window.toggleReview = async (id, cur) => {
+      const next = cur === "working" ? "review" : cur === "review" ? "done" : "working";
+      await update(ref(db, `office/tasks/${id}`), { status: next });
+    };
+
+    window.promptAddAI = async () => {
+      const name = window.prompt("새로 초대할 AI 이름을 입력하시옵소서 (예: 퍼플렉시티)");
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      const id = "ai_" + Date.now().toString(36);
+      await set(ref(db, `office/members/${id}`), {
+        id,
+        name: clean,
+        emoji: "🤖",
+        role: "팀원",
+        status: "working",
+        task: "신규 합류 · 대기 중"
+      });
+    };
+
+    window.copyGuide = async () => {
+      const txt = document.getElementById("integrationBox").textContent;
+      await navigator.clipboard.writeText(txt);
+      alert("연동 안내문이 복사되었사옵니다.");
+    };
+  </script>
+</body>
+</html>
