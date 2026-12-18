@@ -1222,7 +1222,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
       return { main: main, sub: st.causeDetail || '완료 시점 미확정', tone: 'danger' };
     }
     if (a.status === 'completed') {
-      return { main: '완료', sub: '계획 ' + a.plannedFinish + ' 완료', tone: 'done' };
+      return { main: '완료', sub: '계획 완료 ' + a.plannedFinish, tone: 'done' };
     }
     if (a.status === 'low_sample') {
       return { main: '초기 공정 · 관측 ' + a.sampleN + '주 자료 부족', sub: '유사 공종 평균 속도 참고', tone: 'info' };
@@ -1279,7 +1279,10 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   }
 
   function renderExceptionView() {
-    var note = '진행 멈춤 <b>' + EXC.stalled + '건</b> 전체 + 지연 상위 <b>' + EXC.delayShown + '건</b> (전체 ' + EXC.delay + '건 · 주요 경로 우선) + 초기 공정 상위 <b>' + EXC.lowShown + '건</b> — 전체 ' + DATA.activities.length + '건 중 <b>' + EXC.list.length + '건</b>만 표시합니다.';
+    var stallTxt = EXC.stalled > EXC.stalledShown
+      ? '진행 멈춤 <b>' + EXC.stalled + '건</b> 중 상위 <b>' + EXC.stalledShown + '건</b>'
+      : '진행 멈춤 <b>' + EXC.stalled + '건</b> 전체';
+    var note = stallTxt + ' + 지연 상위 <b>' + EXC.delayShown + '건</b> (전체 ' + EXC.delay + '건 · 주요 경로 우선) + 초기 공정 상위 <b>' + EXC.lowShown + '건</b> — 전체 ' + DATA.activities.length + '건 중 <b>' + EXC.list.length + '건</b>만 표시합니다.';
     if (EXC.stalled > EXC.stalledShown || EXC.delay > EXC.delayShown || EXC.low > EXC.lowShown) {
       note += ' 나머지는 <b>전체 검색</b> 탭에서 확인하세요.';
     }
