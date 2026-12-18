@@ -407,6 +407,71 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
 .st-danger{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
 .st-info{background:var(--info-bg);border-color:var(--info-line);color:var(--info)}
 
+/* ---------- v8.1: HTML 트렌드 — Ambient Aurora · Glass Bento · Micro-interactions · Chart Glow ---------- */
+html{
+  background:
+    radial-gradient(1100px 760px at 8% -10%, rgba(96,165,250,.30), transparent 60%),
+    radial-gradient(980px 700px at 96% 4%, rgba(167,139,250,.26), transparent 58%),
+    radial-gradient(900px 720px at 54% 108%, rgba(52,211,153,.20), transparent 60%),
+    radial-gradient(720px 540px at 26% 56%, rgba(244,114,182,.08), transparent 62%),
+    linear-gradient(180deg,#f5f7fc 0%,#e8ecf6 100%);
+  background-attachment:fixed;
+}
+body{background:transparent}
+body::before{content:"";position:fixed;left:-20%;top:-20%;width:140%;height:140%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(34% 38% at 24% 26%, rgba(125,211,252,.30), transparent 70%),
+    radial-gradient(32% 36% at 76% 28%, rgba(196,181,253,.30), transparent 70%),
+    radial-gradient(36% 42% at 56% 76%, rgba(110,231,183,.20), transparent 70%),
+    radial-gradient(24% 28% at 14% 80%, rgba(253,186,116,.12), transparent 70%);
+  filter:blur(26px);
+  animation:auroraDrift 28s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{
+  0%{transform:translate3d(-1.2%,-0.8%,0) rotate(0deg) scale(1)}
+  50%{transform:translate3d(1.2%,1%,0) rotate(1.4deg) scale(1.05)}
+  100%{transform:translate3d(-0.6%,1.4%,0) rotate(-0.8deg) scale(1.03)}
+}
+:root{--blur:blur(28px) saturate(190%)}
+.card,.acc{background:linear-gradient(180deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.58) 100%)}
+.card::before,.acc::before{height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98) 14%,rgba(190,226,255,.96) 48%,rgba(255,255,255,.98) 84%,transparent)}
+.hero-card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.hero-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 18px 38px rgba(15,23,42,.12),0 44px 84px rgba(59,130,246,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+.chart-card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.chart-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 16px 34px rgba(15,23,42,.10),0 38px 72px rgba(139,92,246,.08),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)}
+.btn,.chip,.vtab,.pg-btn,.sort-sel select{transition:background .28s cubic-bezier(.22,1,.36,1),color .28s cubic-bezier(.22,1,.36,1),box-shadow .32s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),border-color .28s cubic-bezier(.22,1,.36,1)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"]{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,23,42,.22),inset 0 1px 0 rgba(255,255,255,.25)}
+.vtab[aria-selected="true"]{transform:translateY(-1px)}
+.pg-btn:hover:not(:disabled){transform:translateY(-1px)}
+.view-panel.view-in{animation:viewIn .5s cubic-bezier(.22,1,.36,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gauge-fill{background:linear-gradient(90deg,#38bdf8 0%,#3b82f6 46%,#0071e3 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 12px rgba(0,113,227,.34);transform-origin:left center;animation:gaugeGrow 1.15s cubic-bezier(.22,1,.36,1) both}
+@keyframes gaugeGrow{from{transform:scaleX(.03);opacity:.45}to{transform:scaleX(1);opacity:1}}
+.cmp-actfill{background:linear-gradient(90deg,#38bdf8,#2563eb 70%,#1d4ed8);box-shadow:0 0 8px rgba(37,99,235,.26)}
+.cmp-planfill{background:rgba(129,140,248,.30)}
+.donut{filter:drop-shadow(0 6px 14px rgba(59,130,246,.14))}
+#chart .ch-line{filter:drop-shadow(0 4px 8px rgba(37,99,235,.28))}
+#chart .ch-plan{filter:drop-shadow(0 2px 4px rgba(148,163,184,.30))}
+#chart .ch-p50{filter:drop-shadow(0 3px 6px rgba(224,138,0,.30))}
+#chart .ch-p80{filter:drop-shadow(0 3px 6px rgba(229,72,77,.26))}
+#chart .ch-band{filter:drop-shadow(0 8px 16px rgba(251,146,60,.18))}
+#chart .ch-bar{filter:drop-shadow(0 2px 3px rgba(37,99,235,.22));transform-box:fill-box;transform-origin:center bottom;animation:barRise .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes barRise{from{transform:scaleY(.15);opacity:.15}to{transform:scaleY(1);opacity:.92}}
+#chart .ch-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:chartDraw 1.5s cubic-bezier(.22,1,.36,1) .12s forwards}
+@keyframes chartDraw{to{stroke-dashoffset:0}}
+#chart .ch-fade{opacity:0;animation:chartFade .9s cubic-bezier(.22,1,.36,1) var(--d,.35s) forwards}
+@keyframes chartFade{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  body::before{animation:none}
+  .gauge-fill{animation:none}
+  #chart .ch-draw{animation:none;stroke-dashoffset:0}
+  #chart .ch-fade,#chart .ch-bar{animation:none;opacity:1;transform:none}
+  .view-panel.view-in{animation:none}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1040px){
   .hero-progress,.hero-timeline,.hero-status,.hero-notes{grid-column:span 12}
@@ -458,6 +523,12 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
 @media print{
   @page{size:A4 portrait;margin:12mm 10mm 12mm 10mm;}
   html,body{background:#fff !important}
+  body::before{display:none !important}
+  .hero-card:hover,.chart-card:hover{transform:none !important;box-shadow:none !important}
+  .gauge-fill{animation:none !important;transform:none !important}
+  #chart .ch-draw{stroke-dashoffset:0 !important;stroke-dasharray:none !important;animation:none !important}
+  #chart .ch-fade,#chart .ch-bar{animation:none !important;opacity:1 !important;transform:none !important}
+  #chart .ch-line,#chart .ch-plan,#chart .ch-p50,#chart .ch-p80,#chart .ch-band,#chart .ch-bar,.donut{filter:none !important}
   body{font-size:9.2pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .no-print{display:none !important}
   .print-only{display:block !important}
@@ -976,8 +1047,8 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     var tone = diff < 0 ? 'neg' : (diff > 0 ? 'pos' : 'zero');
     var h = '<div class="hero-head"><span class="hero-title">공정률 — 계획 vs 실적</span><span class="hero-meta">전체 ' + (DATA.summary.counts.total || DATA.activities.length) + '공정 · 가중치 기준</span></div>';
     h += '<div class="gauge-top">' +
-      '<div class="gstat"><span class="gk">계획</span><b class="gv">' + n1(plan) + '<span class="gv-u" style="font-size:.42em;font-weight:700;color:var(--muted)">%</span></b></div>' +
-      '<div class="gstat r"><span class="gk">실적</span><b class="gv accent">' + n1(act) + '<span class="gv-u" style="font-size:.42em;font-weight:700;color:var(--muted)">%</span></b></div>' +
+      '<div class="gstat"><span class="gk">계획</span><b class="gv"><span class="gv-num" data-count="' + plan + '" data-dec="1">' + n1(plan) + '</span><span class="gv-u" style="font-size:.42em;font-weight:700;color:var(--muted)">%</span></b></div>' +
+      '<div class="gstat r"><span class="gk">실적</span><b class="gv accent"><span class="gv-num" data-count="' + act + '" data-dec="1">' + n1(act) + '</span><span class="gv-u" style="font-size:.42em;font-weight:700;color:var(--muted)">%</span></b></div>' +
       '</div>';
     h += '<div class="gauge" role="img" aria-label="계획 ' + n1(plan) + '%, 실적 ' + n1(act) + '%, 차이 ' + signedPct(diff) + '">' +
       '<div class="gauge-track">' +
@@ -1039,22 +1110,53 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     return h;
   }
 
+  var DONUT_GRAD = {
+    normal: ['#5eead4', '#10b981'], delay: ['#fde047', '#f59e0b'], stalled: ['#fb7185', '#ef4444'],
+    low_sample: ['#d8b4fe', '#8b5cf6'], completed: ['#e2e8f0', '#94a3b8']
+  };
   function donutSVG(c) {
     var order = ['normal', 'delay', 'stalled', 'low_sample', 'completed'];
     var total = c.total || 0;
     var r = 37, circ = 2 * Math.PI * r, off = 0;
-    var segs = '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="#ececf1" stroke-width="13"/>';
+    var defs = '<defs>' + order.map(function (k) {
+      var g = DONUT_GRAD[k];
+      return '<linearGradient id="dg-' + k + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + g[0] + '"/><stop offset="1" stop-color="' + g[1] + '"/></linearGradient>';
+    }).join('') + '</defs>';
+    var segs = defs + '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="#ececf1" stroke-width="13"/>';
     order.forEach(function (k) {
       var n = c[k === 'low_sample' ? 'lowSample' : k] || 0;
       if (!n || !total) return;
       var len = circ * n / total;
       var dash = Math.max(0.5, len - 2.6);
-      segs += '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + STATUS[k].color + '" stroke-width="13" stroke-dasharray="' + dash + ' ' + (circ - dash) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 60 60)"/>';
+      segs += '<circle class="dseg" cx="60" cy="60" r="' + r + '" fill="none" stroke="url(#dg-' + k + ')" stroke-width="13" stroke-dasharray="' + dash + ' ' + (circ - dash) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 60 60)"/>';
       off += len;
     });
-    segs += '<text x="60" y="57" text-anchor="middle" font-size="26" font-weight="800" fill="#1d1d1f">' + total + '</text>';
+    segs += '<text x="60" y="57" text-anchor="middle" font-size="26" font-weight="800" fill="#1d1d1f"><tspan class="donut-total" data-count="' + total + '" data-dec="0">' + total + '</tspan></text>';
     segs += '<text x="60" y="74" text-anchor="middle" font-size="13" font-weight="600" fill="#6e6e73">공정</text>';
     return '<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="공정 상태 분포: 정상 ' + (c.normal || 0) + ', 지연 ' + (c.delay || 0) + ', 진행 멈춤 ' + (c.stalled || 0) + ', 초기 공정 ' + (c.lowSample || 0) + ', 완료 ' + (c.completed || 0) + '">' + segs + '</svg>';
+  }
+
+  function animateCountUps() {
+    var els = $$('[data-count]');
+    if (!els.length) return;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    els.forEach(function (el) {
+      var to = Number(el.getAttribute('data-count'));
+      var dec = Number(el.getAttribute('data-dec') || '0');
+      if (!isFinite(to) || reduce) return;
+      var dur = 950, start = null;
+      function fmt(v) { return dec > 0 ? v.toFixed(dec) : String(Math.round(v)); }
+      el.textContent = fmt(0);
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e);
+        if (p < 1) window.requestAnimationFrame(step);
+        else el.textContent = fmt(to);
+      }
+      window.requestAnimationFrame(step);
+    });
   }
 
   function statusCardHTML(c) {
@@ -1102,6 +1204,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
         '<td><span class="rt-delta ' + esc(rt.deltaTone || '') + '">' + esc(rt.delta) + '</span></td>' +
         '<td>' + esc(rt.risk) + '</td></tr>';
     }).join('');
+    animateCountUps();
   }
 
   /* ====================================================================
@@ -1276,6 +1379,8 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     if (v === 'exception') renderExceptionView();
     else if (v === 'wbs') renderWbsView();
     else renderAllView();
+    var p = document.getElementById(v === 'exception' ? 'viewException' : (v === 'wbs' ? 'viewWbs' : 'viewAll'));
+    if (p) { p.classList.remove('view-in'); void p.offsetWidth; p.classList.add('view-in'); }
   }
 
   function renderExceptionView() {
@@ -1819,9 +1924,13 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     var svgDesc = '주간 실적 막대, 실적 누적 곡선, 계획 누적 곡선, 기준일 이후 예상·보수적 완료 밴드. 상세 값은 공정 표와 행 상세에서 확인할 수 있다.';
     s.push('<desc id="chartDescEl">' + esc(svgTitle + '. ' + svgDesc) + '</desc>');
     s.push('<defs>');
-    s.push('<linearGradient id="fillActual" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a84ff" stop-opacity="0.26"/><stop offset="0.75" stop-color="#0a84ff" stop-opacity="0.05"/><stop offset="1" stop-color="#0a84ff" stop-opacity="0"/></linearGradient>');
-    s.push('<linearGradient id="fillBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f0a" stop-opacity="0.26"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0.10"/></linearGradient>');
-    s.push('<linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab0ff"/><stop offset="1" stop-color="#0071e3"/></linearGradient>');
+    s.push('<linearGradient id="fillActual" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.34"/><stop offset="0.55" stop-color="#38bdf8" stop-opacity="0.14"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient>');
+    s.push('<linearGradient id="fillBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.34"/><stop offset="0.55" stop-color="#fb7185" stop-opacity="0.20"/><stop offset="1" stop-color="#ef4444" stop-opacity="0.12"/></linearGradient>');
+    s.push('<linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="0.5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>');
+    s.push('<linearGradient id="strokeActual" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e1b4b"/><stop offset="0.55" stop-color="#2563eb"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>');
+    s.push('<linearGradient id="strokePlan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>');
+    s.push('<linearGradient id="strokeP50" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fb923c"/></linearGradient>');
+    s.push('<linearGradient id="strokeP80" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#e5484d"/></linearGradient>');
     s.push('<pattern id="hatchNW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#cfd6e0" stroke-width="2"/></pattern>');
     s.push('</defs>');
     s.push('<rect x="' + L + '" y="' + T + '" width="' + plotW + '" height="' + plotH + '" rx="12" fill="#ffffff" fill-opacity="0.55" stroke="rgba(15,23,42,.06)"/>');
@@ -1889,7 +1998,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     for (i = 0; i < HIST_N; i++) planPts.push([sx(i), sy(planCumHist[i])]);
     planPts.push([xb, sy(planCumHist[HIST_N - 1])]);
     for (k = 0; k < FUT_N; k++) planPts.push([sx(HIST_N + k), sy(planCumFut[k])]);
-    s.push('<path d="' + monotonePath(planPts) + '" fill="none" stroke="#9aa3af" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round"/>');
+    s.push('<path d="' + monotonePath(planPts) + '" class="ch-plan ch-fade" style="--d:.45s" fill="none" stroke="url(#strokePlan)" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round"/>');
 
     // 예상 밴드 (매끄러운 곡선 + 그라데이션)
     if (S.hasForecast) {
@@ -1901,9 +2010,9 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
       var d50 = monotonePath(p50Pts);
       var d80 = monotonePath(p80Pts);
       var d80rev = monotonePath(p80Pts.slice().reverse()).replace(/^M/, 'L');
-      s.push('<path d="' + d50 + ' ' + d80rev + ' Z" fill="url(#fillBand)"/>');
-      s.push('<path d="' + d80 + '" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/>');
-      s.push('<path d="' + d50 + '" fill="none" stroke="#e08a00" stroke-width="2.8" stroke-dasharray="9 6" stroke-linecap="round"/>');
+      s.push('<path d="' + d50 + ' ' + d80rev + ' Z" class="ch-band ch-fade" style="--d:.7s" fill="url(#fillBand)"/>');
+      s.push('<path d="' + d80 + '" class="ch-p80 ch-fade" style="--d:.82s" fill="none" stroke="url(#strokeP80)" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/>');
+      s.push('<path d="' + d50 + '" class="ch-p50 ch-fade" style="--d:.72s" fill="none" stroke="url(#strokeP50)" stroke-width="2.8" stroke-dasharray="9 6" stroke-linecap="round"/>');
 
       var k50 = 0; while (k50 < FUT_N - 1 && p50Cum[k50] < S.base + S.rem - 1e-6) k50++;
       var k80 = 0; while (k80 < FUT_N - 1 && p80Cum[k80] < S.base + S.rem - 1e-6) k80++;
@@ -1922,7 +2031,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
       var val = S.hist[i];
       if (val > 0) {
         var yv = sy(val);
-        s.push('<rect x="' + (sx(i) - bw / 2).toFixed(1) + '" y="' + yv.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1.5, y0 - yv).toFixed(1) + '" rx="3" fill="url(#barGrad)" opacity="0.92"/>');
+        s.push('<rect class="ch-bar" style="animation-delay:' + (0.05 + i * 0.03).toFixed(2) + 's" x="' + (sx(i) - bw / 2).toFixed(1) + '" y="' + yv.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1.5, y0 - yv).toFixed(1) + '" rx="3" fill="url(#barGrad)" opacity="0.92"/>');
       } else {
         var showZero = S.a ? (S.a.status !== 'completed' && i >= S.a.actualStartWeek) : true;
         if (showZero) {
@@ -1939,8 +2048,8 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     actPts.push([actEndX, actEndY]);
     var actD = monotonePath(actPts);
     var areaD = actD + ' L' + actEndX.toFixed(2) + ',' + y0.toFixed(2) + ' L' + sx(0).toFixed(2) + ',' + y0.toFixed(2) + ' Z';
-    s.push('<path d="' + areaD + '" fill="url(#fillActual)"/>');
-    s.push('<path d="' + actD + '" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>');
+    s.push('<path d="' + areaD + '" class="ch-fade" style="--d:.85s" fill="url(#fillActual)"/>');
+    s.push('<path d="' + actD + '" class="ch-line ch-draw" pathLength="1" fill="none" stroke="url(#strokeActual)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>');
     for (i = 0; i < HIST_N; i++) s.push('<circle cx="' + sx(i).toFixed(1) + '" cy="' + sy(cumHist[i]).toFixed(1) + '" r="3.4" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/>');
     s.push('<circle cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="4.4" fill="#1d1d1f" stroke="#ffffff" stroke-width="2"/>');
 
