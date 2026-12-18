@@ -314,6 +314,10 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   .hero{gap:14px}
   .hero-card{padding:18px 16px 16px}
   .gv{font-size:40px}
+  .timeline-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .timeline-wrap svg{min-width:620px}
+  .chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-wrap svg{min-width:820px}
   .detail-grid{grid-template-columns:1fr}
   .toolbar{padding:12px}
   .search{flex:1 1 100%}
@@ -1553,14 +1557,15 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   function placeTooltip(clientX, clientY) {
     var wrap = $('#chartWrap'), tip = $('#chartTooltip');
     var wr = wrap.getBoundingClientRect();
+    var sl = wrap.scrollLeft || 0, st = wrap.scrollTop || 0;
     tip.hidden = false;
     var tw = tip.offsetWidth, th = tip.offsetHeight;
-    var x = clientX - wr.left, y = clientY - wr.top;
+    var x = clientX - wr.left + sl, y = clientY - wr.top + st;
     var left = x - tw / 2;
-    if (left < 4) left = 4;
-    if (left + tw > wr.width - 4) left = wr.width - tw - 4;
+    if (left < sl + 4) left = sl + 4;
+    if (left + tw > sl + wr.width - 4) left = sl + wr.width - tw - 4;
     var top = y - th - 16;
-    if (top < 4) top = y + 20;
+    if (top < st + 4) top = y + 20;
     tip.style.left = Math.round(left) + 'px';
     tip.style.top = Math.round(top) + 'px';
   }
