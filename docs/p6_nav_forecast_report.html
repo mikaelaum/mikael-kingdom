@@ -234,10 +234,7 @@ table.simple th,table.simple td{border:1px solid var(--line);padding:5px 8px;tex
 table.simple th{background:var(--surface-2);font-weight:800;color:var(--ink-2);white-space:nowrap}
 table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl-scroll{overflow-x:auto}
-.json-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
-.copy-state{font-size:12px;color:var(--ok);font-weight:700}
-.json-meta{font-size:11.8px;color:var(--muted)}
-.json-preview{max-height:340px;overflow:auto;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:11.3px;line-height:1.55;white-space:pre;margin:0}
+.note-meta{font-size:11.8px;color:var(--muted)}
 .report-foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
 .report-foot b{color:var(--ink-2)}
 
@@ -340,8 +337,6 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   .acc h4{font-size:8.4pt;margin:6px 0 3px}
   table.simple{font-size:7.4pt;margin:4px 0 6px}
   table.simple th,table.simple td{padding:2px 4px}
-  .json-tools,.json-preview{display:none !important}
-  .print-json-note{display:block !important;font-size:7.4pt;color:#64748b}
   .detail-actions{display:none}
   a{color:inherit;text-decoration:none}
   .print-head{display:flex !important;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:1.6px solid #0f172a;padding-bottom:5px;margin-bottom:8px}
@@ -371,7 +366,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
       <a href="#summary">01 요약</a>
       <a href="#activities">02 공정별 예측</a>
       <a href="#chartSection">03 추이 차트</a>
-      <a href="#evidence">04 근거·원자료</a>
+      <a href="#evidence">04 근거·산식</a>
     </nav>
     <button type="button" class="btn btn-primary" id="printBtn" title="인쇄 대화상자에서 PDF로 저장할 수 있습니다">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -492,11 +487,11 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     </div>
   </section>
 
-  <!-- 04 예측 근거·산식·원자료 -->
+  <!-- 04 예측 근거·산식 -->
   <section class="section" id="evidence" aria-labelledby="secEvTitle">
     <div class="sec-head">
       <span class="sec-num">04</span>
-      <h2 class="sec-title" id="secEvTitle">예측 근거·산식·원자료</h2>
+      <h2 class="sec-title" id="secEvTitle">예측 근거·산식</h2>
       <span class="sec-sub">접힌 패널은 인쇄 시 자동으로 펼쳐집니다.</span>
     </div>
 
@@ -572,20 +567,6 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
           <tbody id="checklistBody"></tbody>
         </table></div>
         <p>담당자와 기한이 비어 있는 항목은 체크리스트로 인정하지 않는다. 처방(Recovery)은 보고서 결론이 아니라 의사결정 회의 안건으로 상정한다.</p>
-      </div>
-    </details>
-
-    <details class="acc" id="accJson">
-      <summary>JSON 원자료 미리보기 <span class="sum-note" id="jsonAccNote"></span></summary>
-      <div class="acc-body">
-        <div class="json-tools no-print">
-          <button type="button" class="btn btn-sm" id="copyJsonBtn">JSON 복사</button>
-          <button type="button" class="btn btn-sm" id="downloadJsonBtn">JSON 다운로드</button>
-          <span class="copy-state" id="copyState" role="status" aria-live="polite"></span>
-          <span class="json-meta" id="jsonMeta"></span>
-        </div>
-        <p class="print-only print-json-note">원자료 JSON은 HTML 파일 안의 &lt;script type="application/json" id="report-data"&gt; 블록에 임베드되어 있습니다(인쇄 시 생략).</p>
-        <pre class="json-preview" id="jsonPreview" tabindex="0" aria-label="임베드된 보고서 JSON 원자료"></pre>
       </div>
     </details>
   </section>
@@ -1386,62 +1367,13 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
 
     var bt = DATA.backtest;
     if (bt) {
-      $('#backtestBox').innerHTML = '<h4>롤링 백테스트</h4><p><b>' + esc(bt.window) + '</b> — MAPE <b>' + n1(bt.mape) + '%</b> · Bias <b>' + (bt.bias > 0 ? '+' : '') + n1(bt.bias) + '%</b> · 임계 ' + n1(bt.threshold) + '% → ' + esc(bt.verdict) + '</p><p class="json-meta">' + esc(bt.note || '') + '</p>';
+      $('#backtestBox').innerHTML = '<h4>롤링 백테스트</h4><p><b>' + esc(bt.window) + '</b> — MAPE <b>' + n1(bt.mape) + '%</b> · Bias <b>' + (bt.bias > 0 ? '+' : '') + n1(bt.bias) + '%</b> · 임계 ' + n1(bt.threshold) + '% → ' + esc(bt.verdict) + '</p><p class="note-meta">' + esc(bt.note || '') + '</p>';
     }
 
     var stMap = { '신규': 'st-info', '경보': 'st-warn', '진행': 'st-ok', '대기': 'st-done', '완료': 'st-ok' };
     $('#checklistBody').innerHTML = (DATA.checklist || []).map(function (c) {
       return '<tr><td class="num">' + esc(c.no) + '</td><td><b>' + esc(c.action) + '</b></td><td>' + esc(c.basis) + '</td><td>' + esc(c.owner) + '</td><td>' + esc(c.due) + '</td><td>' + esc(c.criteria) + '</td><td><span class="badge ' + (stMap[c.status] || 'st-done') + '">' + esc(c.status) + '</span></td></tr>';
     }).join('');
-
-    var text = JSON.stringify(DATA, null, 2);
-    $('#jsonPreview').textContent = text;
-    var kb;
-    try { kb = (new Blob([text]).size / 1024).toFixed(1); } catch (e) { kb = (text.length / 1024).toFixed(1); }
-    var meta = '활동 ' + DATA.activities.length + '건 · 스키마 v' + (DATA.schemaVersion || '1.0') + ' · ' + kb + ' KB(문자 기준)';
-    $('#jsonMeta').textContent = meta;
-    $('#jsonAccNote').textContent = meta;
-  }
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
-    document.body.appendChild(ta); ta.focus(); ta.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  function bindJsonTools() {
-    var btn = $('#copyJsonBtn');
-    if (btn) {
-      btn.addEventListener('click', function () {
-        var text = $('#jsonPreview').textContent;
-        var done = function (ok) {
-          var el = $('#copyState');
-          el.textContent = ok ? '복사됨 ✓' : '복사 실패 — 원자료를 직접 선택해 복사하세요';
-          setTimeout(function () { el.textContent = ''; }, 2600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
-        } else { done(fallbackCopy(text)); }
-      });
-    }
-    var dl = $('#downloadJsonBtn');
-    if (dl) {
-      dl.addEventListener('click', function () {
-        var text = $('#jsonPreview').textContent;
-        try {
-          var blob = new Blob([text], { type: 'application/json' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url; a.download = (DATA.report.id || 'p6_report') + '.json';
-          document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
-        } catch (e) { /* 다운로드 미지원 환경 — 복사 버튼 사용 */ }
-      });
-    }
   }
 
   /* ====================================================================
@@ -1577,7 +1509,6 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
     buildChartSelect();
     renderChart();
     bindEvents();
-    bindJsonTools();
     bindPrint();
   }
 
