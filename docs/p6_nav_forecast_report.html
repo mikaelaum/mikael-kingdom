@@ -151,7 +151,7 @@ tbody tr.act-row:focus-visible{outline:2px solid var(--brand-600);outline-offset
 td{padding:4px 8px;vertical-align:middle}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cell-id{font-family:var(--mono);font-size:10.4px;font-weight:800;color:var(--brand-600);line-height:1.3}
-.cell-name{font-weight:700;color:var(--ink);line-height:1.3}
+.cell-name{font-weight:700;color:var(--ink);line-height:1.3;word-break:keep-all}
 .cell-meta{font-size:10.4px;color:var(--muted);line-height:1.35}
 .cell-sub{font-size:10px;color:var(--muted);font-weight:500;line-height:1.3}
 .pd-neg{color:#b45309;font-weight:800}
@@ -372,10 +372,10 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   <div class="topbar-inner">
     <div class="brand"><span class="brand-mark">P6</span><span id="brandName">예측 보고서</span></div>
     <nav class="topnav" aria-label="보고서 목차">
-      <a href="#summary">01 요약</a>
-      <a href="#activities">02 공정별 예측</a>
-      <a href="#chartSection">03 추이 차트</a>
-      <a href="#evidence">04 근거·산식</a>
+      <a href="#summary">01 핵심 지표</a>
+      <a href="#activities">02 공정별 비교</a>
+      <a href="#chartSection">03 누적 추이</a>
+      <a href="#evidence">04 계산 근거</a>
     </nav>
     <button type="button" class="btn btn-primary" id="printBtn" title="인쇄 대화상자에서 PDF로 저장할 수 있습니다">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -405,7 +405,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     <div class="alert-line" id="alertLine"></div>
     <div class="formula-line" id="formulaLine"></div>
     <details class="acc routes-acc" id="accRoutes">
-      <summary>3경로 비교 — 현행 · 현실 예측 · 추천 우회(조건부) <span class="sum-note">3번은 승인 상전 안건 · 승인 전 P6 원본 무변경</span></summary>
+      <summary>3경로 비교 — 현행 · 현실 예측 · 추천 우회(조건부) <span class="sum-note">3번은 승인 상정 안건 · 승인 전 P6 원본 무변경</span></summary>
       <div class="acc-body">
         <div class="routes-wrap">
           <table class="routes">
@@ -423,7 +423,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   <section class="section" id="activities" aria-labelledby="secActTitle">
     <div class="sec-head">
       <span class="sec-num">02</span>
-      <h2 class="sec-title" id="secActTitle">공정별 예측 · 지연</h2>
+      <h2 class="sec-title" id="secActTitle">공정별 비교 — 계획 vs 실적 · 예상</h2>
       <span class="sec-sub" id="actSub"></span>
     </div>
     <div class="card table-card">
@@ -469,7 +469,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   <section class="section" id="chartSection" aria-labelledby="secChartTitle">
     <div class="sec-head">
       <span class="sec-num">03</span>
-      <h2 class="sec-title" id="secChartTitle">주간 실적·예측 추이</h2>
+      <h2 class="sec-title" id="secChartTitle">주간 실적 · 예상 누적 추이</h2>
       <span class="sec-sub" id="chartSub"></span>
     </div>
     <div class="card chart-card">
@@ -500,7 +500,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   <section class="section" id="evidence" aria-labelledby="secEvTitle">
     <div class="sec-head">
       <span class="sec-num">04</span>
-      <h2 class="sec-title" id="secEvTitle">예측 근거·산식</h2>
+      <h2 class="sec-title" id="secEvTitle">계산 근거 · 기준</h2>
       <span class="sec-sub">접힌 패널은 인쇄 시 자동으로 펼쳐집니다.</span>
     </div>
 
@@ -1178,7 +1178,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
         if (kSlot >= 0 && kSlot < FUT_N) {
           var xt = sx(HIST_N + kSlot);
           s.push('<line x1="' + xt + '" y1="' + T + '" x2="' + xt + '" y2="' + (T + plotH) + '" stroke="#64748b" stroke-width="1" stroke-dasharray="2 3"/>');
-          s.push('<text x="' + xt + '" y="' + (T + plotH + 14) + '" text-anchor="middle" font-size="9.5" fill="#64748b">원래 계획 ' + tf.slice(5) + '</text>');
+          s.push('<text x="' + xt + '" y="' + (T + 12) + '" text-anchor="middle" font-size="9.5" fill="#64748b">원래 계획 ' + tf.slice(5) + '</text>');
         }
       }
     }
