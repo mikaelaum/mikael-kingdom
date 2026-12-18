@@ -47,45 +47,50 @@ button,input,select{font-family:inherit}
 .btn-sm{font-size:12px;padding:6px 10px}
 
 /* ---------- layout ---------- */
-.page{max-width:1180px;margin:0 auto;padding:0 20px 44px}
-.report-head{padding:30px 0 4px}
-.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--brand-600);text-transform:uppercase}
-h1{font-size:29px;line-height:1.22;margin:7px 0 5px;letter-spacing:-0.035em;font-weight:800}
-.project-line{font-size:16px;color:var(--ink-2);font-weight:600;margin-bottom:12px}
-.meta-row{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+.page{max-width:1180px;margin:0 auto;padding:0 18px 28px}
+.report-head{padding:14px 0 2px}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--brand-600);text-transform:uppercase}
+h1{font-size:22px;line-height:1.2;margin:3px 0 2px;letter-spacing:-0.03em;font-weight:800}
+.project-line{font-size:13.5px;color:var(--ink-2);font-weight:600;margin-bottom:5px}
+.meta-row{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:11.5px;color:var(--muted)}
 .meta-row b{color:var(--ink-2);font-weight:600}
-.sample-note{margin-top:11px;display:inline-flex;align-items:center;gap:7px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px}
-.section{margin-top:28px;scroll-margin-top:64px}
-.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:11px;flex-wrap:wrap}
-.sec-num{font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--brand-600);border:1px solid var(--brand-line);background:var(--brand-50);border-radius:6px;padding:1px 6px}
-.sec-title{font-size:19px;font-weight:800;letter-spacing:-0.025em;margin:0}
-.sec-sub{font-size:12.5px;color:var(--muted);margin-left:auto}
+.sample-note{margin-top:6px;display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);font-size:11px;font-weight:600;padding:2px 8px;border-radius:7px}
+.section{margin-top:16px;scroll-margin-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--brand-600);border:1px solid var(--brand-line);background:var(--brand-50);border-radius:5px;padding:0 5px}
+.sec-title{font-size:15px;font-weight:800;letter-spacing:-0.02em;margin:0}
+.sec-sub{font-size:11px;color:var(--muted);margin-left:auto}
 
 /* ---------- cards ---------- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
-.kpi{padding:14px 15px 13px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kpi{padding:9px 11px 8px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
 .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line-strong)}
 .kpi.accent-navy::before{background:var(--ink)}
 .kpi.accent-blue::before{background:var(--brand-600)}
 .kpi.accent-amber::before{background:#d97706}
 .kpi.accent-red::before{background:#b91c1c}
-.kpi-label{font-size:12px;font-weight:700;color:var(--muted)}
-.kpi-value{font-size:25px;font-weight:800;letter-spacing:-0.03em;line-height:1.18;font-variant-numeric:tabular-nums}
-.kpi-value.sub-value{font-size:17px;margin-top:-2px}
-.kpi-value.mid{font-size:19px;letter-spacing:-0.04em}
-.kpi-value .unit{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:2px}
-.kpi-sub{font-size:12.3px;color:var(--ink-2);line-height:1.55}
+.kpi-label{font-size:10.8px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-value{font-size:20px;font-weight:800;letter-spacing:-0.03em;line-height:1.16;font-variant-numeric:tabular-nums}
+.kpi-value.sub-value{font-size:13.5px;margin-top:-1px}
+.kpi-value.mid{font-size:16px;letter-spacing:-0.03em}
+.kpi-value .unit{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:1px}
+.kpi-sub{font-size:10.8px;color:var(--ink-2);line-height:1.42}
 .kpi-sub b{font-weight:700}
-.kpi-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:4px;background:#e0e7ff;color:var(--brand);vertical-align:2px;margin-right:5px;letter-spacing:.02em}
+.kpi-tag{display:inline-block;font-family:var(--mono);font-size:9.6px;font-weight:800;padding:0 4px;border-radius:4px;background:#e0e7ff;color:var(--brand);vertical-align:1px;margin-right:4px;letter-spacing:.02em}
 .kpi-tag.amber{background:#fef3c7;color:#92400e}
+.verdict-line{margin-top:5px;padding:7px 11px;border-left:3px solid var(--brand-600);background:var(--brand-50);border-radius:0 8px 8px 0;font-size:13px;font-weight:600;color:var(--ink);line-height:1.45}
+.verdict-line b{font-weight:800;font-variant-numeric:tabular-nums}
+.alert-line{margin-top:5px;padding:4px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:11px;color:var(--ink-2);line-height:1.45}
+.alert-line.danger{border-color:var(--danger-line);background:var(--danger-bg);color:#7f1d1d}
+.alert-line.warn{border-color:var(--warn-line);background:var(--warn-bg);color:#78350f}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:11.3px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.6}
 .st-done{background:var(--done-bg);border-color:var(--done-line);color:var(--done)}
 .st-ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
 .st-warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
 .st-danger{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
 .st-info{background:var(--info-bg);border-color:var(--info-line);color:var(--info)}
-.gate-line{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:12.5px;color:var(--ink-2)}
+.gate-line{margin-top:5px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:11.3px;color:var(--ink-2)}
 .gate-line b{font-weight:800;color:var(--ink)}
 .alert-list{display:grid;gap:7px;margin-top:10px}
 .alert{display:flex;gap:9px;align-items:flex-start;padding:8px 12px;border-radius:8px;border:1px solid;font-size:13.3px}
@@ -95,16 +100,17 @@ h1{font-size:29px;line-height:1.22;margin:7px 0 5px;letter-spacing:-0.035em;font
 .alert.info{background:var(--info-bg);border-color:var(--info-line);color:#4c1d95}
 .alert .a-title{font-weight:800;margin-right:7px}
 .alert .a-detail{opacity:.93}
-.formula-line{margin-top:10px;padding:10px 13px;border-radius:8px;background:#0f172a;color:#e2e8f0;font-family:var(--mono);font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:keep-all;overflow-x:auto}
+.formula-line{margin-top:5px;padding:5px 9px;border-radius:7px;background:#0f172a;color:#e2e8f0;font-family:var(--mono);font-size:10.5px;line-height:1.5;white-space:pre-wrap;word-break:keep-all;overflow-x:auto}
 .formula-line .fl-tag{color:#93c5fd;font-weight:700}
-.card-head{padding:11px 14px 8px;border-bottom:1px solid var(--line)}
-.card-head h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-0.01em}
-.card-head .ch-sub{font-size:12px;color:var(--muted);margin-top:2px}
-.routes-card{margin-top:11px;overflow:hidden}
+.card-head{padding:7px 11px 6px;border-bottom:1px solid var(--line)}
+.card-head h3{margin:0;font-size:12.5px;font-weight:800;letter-spacing:-0.01em}
+.card-head .ch-sub{font-size:10.8px;color:var(--muted);margin-top:1px}
+.routes-card{margin-top:7px;overflow:hidden}
+.routes-acc{margin-top:7px}
 .routes-wrap{overflow-x:auto}
-table.routes{width:100%;border-collapse:collapse;font-size:12.8px;min-width:760px}
-table.routes th,table.routes td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-table.routes th{font-size:11.3px;color:var(--muted);font-weight:700;background:var(--surface-2);white-space:nowrap}
+table.routes{width:100%;border-collapse:collapse;font-size:11.5px;min-width:680px}
+table.routes th,table.routes td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.routes th{font-size:10.3px;color:var(--muted);font-weight:700;background:var(--surface-2);white-space:nowrap}
 table.routes tr:last-child td{border-bottom:0}
 .rt-no{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:800;align-items:center;justify-content:center;margin-right:5px}
 .rt-finish{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -114,25 +120,25 @@ table.routes tr:last-child td{border-bottom:0}
 
 /* ---------- activities table ---------- */
 .table-card{overflow:hidden}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
-.search{position:relative;flex:0 1 250px;min-width:170px}
-.search input{width:100%;padding:8px 10px 8px 30px;border:1px solid var(--line-strong);border-radius:8px;font-size:13.3px;background:#fff;color:var(--ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:6px 9px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.search{position:relative;flex:0 1 220px;min-width:150px}
+.search input{width:100%;padding:5px 8px 5px 27px;border:1px solid var(--line-strong);border-radius:7px;font-size:12px;background:#fff;color:var(--ink)}
 .search input:focus{outline:2px solid var(--brand-600);outline-offset:1px;border-color:var(--brand-600)}
 .search .s-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
-.chips{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:200px}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;font-size:12.3px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.chips{display:flex;gap:4px;flex-wrap:wrap;flex:1;min-width:200px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;font-size:10.8px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap}
 .chip:hover{background:#f1f5f9}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip .cnt{font-family:var(--mono);font-size:10.5px;font-weight:800;padding:0 5px;border-radius:999px;background:#eef2f7;color:var(--ink-2);min-width:19px;text-align:center}
 .chip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.22);color:#fff}
-.count-note{font-size:12.3px;color:var(--muted);white-space:nowrap;font-weight:600}
-.table-gloss{padding:7px 13px;font-size:11.8px;color:var(--ink-2);border-bottom:1px solid var(--line);background:#fff;line-height:1.55}
+.count-note{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:600}
+.table-gloss{padding:4px 10px;font-size:10.5px;color:var(--ink-2);border-bottom:1px solid var(--line);background:#fff;line-height:1.45}
 .table-gloss b{font-weight:800;color:var(--ink)}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table.act{width:100%;border-collapse:collapse;font-size:13.2px;min-width:1010px}
-table.act thead th{background:var(--surface-2);border-bottom:1px solid var(--line);text-align:left;font-size:11.2px;font-weight:800;color:var(--muted);letter-spacing:.02em;padding:0;white-space:nowrap}
+table.act{width:100%;border-collapse:collapse;font-size:12.2px;min-width:820px}
+table.act thead th{background:var(--surface-2);border-bottom:1px solid var(--line);text-align:left;font-size:10.3px;font-weight:800;color:var(--muted);letter-spacing:.02em;padding:0;white-space:nowrap}
 table.act thead th.num{text-align:right}
-.th-sort{appearance:none;background:none;border:0;padding:8px 10px;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;width:100%;display:flex;align-items:center;gap:4px;text-align:left;white-space:nowrap}
+.th-sort{appearance:none;background:none;border:0;padding:5px 8px;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;width:100%;display:flex;align-items:center;gap:3px;text-align:left;white-space:nowrap}
 th.num .th-sort{justify-content:flex-end}
 .th-sort:hover{color:var(--ink)}
 .th-sort .arrow{font-size:8.5px;opacity:.35}
@@ -142,17 +148,17 @@ tbody tr.act-row{cursor:pointer;border-bottom:1px solid var(--line);transition:b
 tbody tr.act-row:hover{background:#f8fafc}
 tbody tr.act-row.is-open{background:#f1f5f9}
 tbody tr.act-row:focus-visible{outline:2px solid var(--brand-600);outline-offset:-2px}
-td{padding:8px 10px;vertical-align:middle}
+td{padding:4px 8px;vertical-align:middle}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cell-id{font-family:var(--mono);font-size:11.3px;font-weight:800;color:var(--brand-600);line-height:1.4}
-.cell-name{font-weight:700;color:var(--ink);line-height:1.4}
-.cell-meta{font-size:11.4px;color:var(--muted);line-height:1.5}
-.cell-sub{font-size:11px;color:var(--muted);font-weight:500}
+.cell-id{font-family:var(--mono);font-size:10.4px;font-weight:800;color:var(--brand-600);line-height:1.3}
+.cell-name{font-weight:700;color:var(--ink);line-height:1.3}
+.cell-meta{font-size:10.4px;color:var(--muted);line-height:1.35}
+.cell-sub{font-size:10px;color:var(--muted);font-weight:500;line-height:1.3}
 .u{font-size:11px;color:var(--muted);font-weight:500}
 .muted{color:var(--faint)}
 .cv-hi{color:#b45309;font-weight:800}
 .act-id-cell{display:flex;gap:6px;align-items:flex-start}
-.row-toggle{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.row-toggle{flex:0 0 auto;width:18px;height:18px;margin-top:0;border:1px solid var(--line-strong);border-radius:5px;background:#fff;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
 .row-toggle .chev{display:inline-block;transition:transform .12s;font-size:11px;line-height:1}
 tr.act-row.is-open .row-toggle .chev{transform:rotate(90deg)}
 .tag{display:inline-block;font-size:10.3px;font-weight:800;padding:0 5px;border-radius:4px;border:1px solid var(--line-strong);color:var(--muted);background:#fff;margin-left:4px;line-height:1.65;vertical-align:1px}
@@ -161,36 +167,36 @@ tr.act-row.is-open .row-toggle .chev{transform:rotate(90deg)}
 .tag.n5{color:#5b21b6;border-color:#ddd6fe;background:#f5f3ff}
 tr.empty-row td{text-align:center;padding:26px 12px;color:var(--muted);font-size:13px}
 tr.detail-row td{padding:0;background:#f8fafc;border-bottom:1px solid var(--line)}
-.detail{padding:13px 14px 15px;border-left:3px solid var(--brand-600)}
-.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.dblock{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
-.dblock h4{margin:0 0 5px;font-size:11.2px;color:var(--muted);letter-spacing:.03em;font-weight:800}
+.detail{padding:8px 9px 9px;border-left:3px solid var(--brand-600)}
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.dblock{background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.dblock h4{margin:0 0 3px;font-size:10.3px;color:var(--muted);letter-spacing:.03em;font-weight:800}
 .dblock.wide{grid-column:1 / -1}
-.dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.3px;margin:0}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:11.2px;margin:0}
 .dl dt{color:var(--muted)}
 .dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
-.week-strip{overflow-x:auto;margin-top:10px}
-table.wk{border-collapse:collapse;font-size:11.3px;min-width:700px;width:100%;background:#fff;border:1px solid var(--line)}
+.week-strip{overflow-x:auto;margin-top:7px}
+table.wk{border-collapse:collapse;font-size:10.5px;min-width:700px;width:100%;background:#fff;border:1px solid var(--line)}
 table.wk th,table.wk td{border:1px solid var(--line);padding:3px 4px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 table.wk th{background:var(--surface-2);color:var(--muted);font-weight:700;font-size:10.5px}
 table.wk th.lbl,table.wk td.lbl{text-align:left;padding-left:8px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 table.wk th.nw,table.wk td.nw{background:repeating-linear-gradient(135deg,#f1f5f9,#f1f5f9 4px,#e2e8f0 4px,#e2e8f0 6px);color:var(--faint)}
 table.wk td.zero{color:var(--danger);font-weight:800;background:#fef2f2}
 table.wk td.lag{background:#fffbeb;color:#92400e;font-weight:800}
-.calc-notes{margin:10px 0 0;padding-left:17px;font-size:12.3px;color:var(--ink-2);line-height:1.65}
-.calc-notes li{margin:1px 0}
-.stall-box{margin-top:10px;padding:9px 11px;border:1px solid var(--danger-line);background:var(--danger-bg);border-radius:8px;font-size:12.3px;color:#7f1d1d;line-height:1.65}
+.calc-notes{margin:6px 0 0;padding-left:16px;font-size:11px;color:var(--ink-2);line-height:1.5}
+.calc-notes li{margin:0}
+.stall-box{margin-top:6px;padding:6px 9px;border:1px solid var(--danger-line);background:var(--danger-bg);border-radius:7px;font-size:11px;color:#7f1d1d;line-height:1.5}
 .stall-box b{font-weight:800}
-.detail-actions{display:flex;gap:8px;margin-top:11px;align-items:center;flex-wrap:wrap}
-.table-foot{padding:8px 13px;font-size:11.8px;color:var(--muted);border-top:1px solid var(--line);background:var(--surface-2);line-height:1.55}
+.detail-actions{display:flex;gap:8px;margin-top:7px;align-items:center;flex-wrap:wrap}
+.table-foot{padding:5px 10px;font-size:10.5px;color:var(--muted);border-top:1px solid var(--line);background:var(--surface-2);line-height:1.45}
 
 /* ---------- chart ---------- */
-.chart-card{padding:12px 14px 12px}
-.chart-controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
-.chart-controls label{font-size:12px;font-weight:800;color:var(--muted)}
-select#chartSelect{font-size:13.3px;padding:7px 28px 7px 10px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--ink);max-width:100%;min-width:260px}
+.chart-card{padding:8px 10px}
+.chart-controls{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
+.chart-controls label{font-size:11px;font-weight:800;color:var(--muted)}
+select#chartSelect{font-size:12px;padding:4px 24px 4px 8px;border:1px solid var(--line-strong);border-radius:7px;background:#fff;color:var(--ink);max-width:100%;min-width:220px}
 select#chartSelect:focus{outline:2px solid var(--brand-600);outline-offset:1px}
-.legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:var(--ink-2);margin:2px 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px;color:var(--ink-2);margin:0 0 4px}
 .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .legend i{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
 .lg-bar{background:#2563eb}
@@ -211,31 +217,31 @@ svg#chart:focus-visible{outline:2px solid var(--brand-600);outline-offset:2px;bo
 .tooltip .tt-row .k{color:#cbd5e1}
 .tooltip .tt-note{margin-top:5px;color:#fcd34d;font-size:11.3px;line-height:1.45}
 .tooltip .tt-row.hi .v{font-weight:800;color:#fff}
-.chart-summary{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;line-height:1.6}
+.chart-summary{font-size:11.1px;color:var(--ink-2);margin:5px 0 0;line-height:1.45}
 .chart-summary b{font-family:var(--mono);font-weight:700}
-.chart-note{font-size:11.8px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+.chart-note{font-size:10.4px;color:var(--muted);margin:2px 0 0;line-height:1.45}
 .chart-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- evidence accordions ---------- */
-.acc{border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow);margin-bottom:9px;overflow:hidden}
-.acc summary{cursor:pointer;padding:12px 15px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;list-style:none;user-select:none}
+.acc{border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:var(--shadow);margin-bottom:6px;overflow:hidden}
+.acc summary{cursor:pointer;padding:7px 11px;font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:7px;list-style:none;user-select:none}
 .acc summary::-webkit-details-marker{display:none}
-.acc summary::before{content:"+";font-family:var(--mono);font-weight:800;color:var(--brand-600);width:13px;display:inline-block}
+.acc summary::before{content:"+";font-family:var(--mono);font-weight:800;color:var(--brand-600);width:12px;display:inline-block}
 .acc[open] summary::before{content:"−"}
-.acc summary .sum-note{margin-left:auto;font-size:11.8px;font-weight:500;color:var(--muted);white-space:nowrap}
-.acc .acc-body{padding:0 15px 15px;font-size:13.2px;color:var(--ink-2)}
+.acc summary .sum-note{margin-left:auto;font-size:10.8px;font-weight:500;color:var(--muted);white-space:nowrap}
+.acc .acc-body{padding:0 11px 9px;font-size:11.8px;color:var(--ink-2)}
 .acc h4{margin:12px 0 5px;font-size:12.8px;color:var(--ink)}
-.formula{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:12px;line-height:1.78;white-space:pre-wrap;color:#0f172a;margin:6px 0 10px;overflow-x:auto}
-.acc ul{margin:6px 0 10px;padding-left:18px;line-height:1.7}
-.acc ul li{margin:2px 0}
-.acc p{margin:6px 0;line-height:1.7}
-table.simple{width:100%;border-collapse:collapse;font-size:12.4px;margin:6px 0 10px}
-table.simple th,table.simple td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.formula{background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-family:var(--mono);font-size:10.8px;line-height:1.55;white-space:pre-wrap;color:#0f172a;margin:4px 0 7px;overflow-x:auto}
+.acc ul{margin:4px 0 6px;padding-left:16px;line-height:1.55}
+.acc ul li{margin:1px 0}
+.acc p{margin:4px 0;line-height:1.55}
+table.simple{width:100%;border-collapse:collapse;font-size:11.1px;margin:4px 0 6px}
+table.simple th,table.simple td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}
 table.simple th{background:var(--surface-2);font-weight:800;color:var(--ink-2);white-space:nowrap}
 table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl-scroll{overflow-x:auto}
-.note-meta{font-size:11.8px;color:var(--muted)}
-.report-foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+.note-meta{font-size:10.8px;color:var(--muted)}
+.report-foot{margin-top:16px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.55}
 .report-foot b{color:var(--ink-2)}
 
 /* ---------- responsive ---------- */
@@ -244,6 +250,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   .detail-grid{grid-template-columns:1fr 1fr}
   .topnav{display:none}
   .sec-sub{margin-left:0;width:100%}
+  .verdict-line{font-size:12px}
 }
 @media (max-width: 640px){
   body{font-size:14.5px}
@@ -384,38 +391,37 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     <div class="sample-note" id="sampleNote" hidden></div>
   </header>
 
-  <!-- 01 예측 요약 -->
+  <!-- 01 핵심 지표 -->
   <section class="section" id="summary" aria-labelledby="secSummaryTitle">
     <div class="sec-head">
       <span class="sec-num">01</span>
-      <h2 class="sec-title" id="secSummaryTitle">예측 요약</h2>
+      <h2 class="sec-title" id="secSummaryTitle">핵심 지표</h2>
       <span class="sec-sub" id="summarySub"></span>
     </div>
+    <div class="verdict-line" id="verdictLine"></div>
     <div class="kpi-grid" id="kpiGrid"></div>
-    <div class="gate-line" id="gateLine"></div>
-    <div class="alert-list" id="alertList"></div>
+    <div class="alert-line" id="alertLine"></div>
     <div class="formula-line" id="formulaLine"></div>
-    <div class="card routes-card">
-      <div class="card-head">
-        <h3>3경로 비교 — 예측(Forecast)과 처방(Recovery)의 분리</h3>
-        <div class="ch-sub">1·2번은 현행 논리 기준의 사실 보고, 3번은 승인 전제의 조건부 안건입니다. 처방은 승인 전까지 P6 원본을 바꾸지 않습니다.</div>
+    <details class="acc routes-acc" id="accRoutes">
+      <summary>3경로 비교 — 현행 · 현실 예측 · 추천 우회(조건부) <span class="sum-note">3번은 승인 상전 안건 · 승인 전 P6 원본 무변경</span></summary>
+      <div class="acc-body">
+        <div class="routes-wrap">
+          <table class="routes">
+            <thead>
+              <tr><th scope="col">경로</th><th scope="col">성격</th><th scope="col">예상 준공일</th><th scope="col">기준 대비</th><th scope="col">핵심 리스크 · 선결 조건</th></tr>
+            </thead>
+            <tbody id="routeBody"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="routes-wrap">
-        <table class="routes">
-          <thead>
-            <tr><th scope="col">경로</th><th scope="col">성격</th><th scope="col">예상 준공일</th><th scope="col">기준 대비</th><th scope="col">핵심 리스크 · 선결 조건</th></tr>
-          </thead>
-          <tbody id="routeBody"></tbody>
-        </table>
-      </div>
-    </div>
+    </details>
   </section>
 
   <!-- 02 공정별 예측·지연 -->
   <section class="section" id="activities" aria-labelledby="secActTitle">
     <div class="sec-head">
       <span class="sec-num">02</span>
-      <h2 class="sec-title" id="secActTitle">공정(Activity)별 예측·지연</h2>
+      <h2 class="sec-title" id="secActTitle">공정별 예측 · 지연</h2>
       <span class="sec-sub" id="actSub"></span>
     </div>
     <div class="card table-card">
@@ -428,30 +434,27 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
         <span class="count-note" id="tableCount"></span>
       </div>
       <div class="table-gloss" id="tableGloss">
-        <b>무실적 정체(Stalled)</b> — 2주 이상 연속 주간 실적 0으로 예측식에서 제외·준공일 미확정 · <b>실효 주간 생산성(R_eff)</b> — 물량 발생 주간 평균 생산성 × 가동률(duty) · <b>변동계수(CV)</b> — 작업 가능 주간 표준편차 ÷ 평균 · <b>표본 N</b> — 비근로 주간을 제외한 유효 작업 가능 주수(N_work)
+        <b>무실적 정체(Stalled)</b> = 2주 연속 실적 0 · <b>R_eff</b> = 실효 주간 생산성(물량/주) · <b>잔여</b> = 물량(UOM) 및 금액(물량 × 물량 단가) · 행을 누르면 주간 시계열·CV·표본 N·계산 근거 펼짐
       </div>
       <div class="table-wrap">
         <table class="act" id="actTable">
-          <caption class="chart-live">공정별 잔여량, 실효 주간 생산성(R_eff), 변동계수(CV), 표본 주수, P50·P80 예측일, 지연일수, 무실적 정체(Stalled) 상태 표. 행을 누르면 산출 근거가 펼쳐집니다.</caption>
+          <caption class="chart-live">공정별 잔여 물량·금액, 실효 주간 생산성(R_eff), P50·P80 예측일, 지연일수, 무실적 정체(Stalled) 상태 표. 행을 누르면 산출 근거가 펼쳐집니다.</caption>
           <thead>
             <tr>
               <th scope="col" data-key="id"><button type="button" class="th-sort" data-sort="id">공정 (Activity) <span class="arrow">▲</span></button></th>
               <th scope="col" data-key="status"><button type="button" class="th-sort" data-sort="status">상태 <span class="arrow">▲</span></button></th>
-              <th scope="col" class="num" data-key="remaining"><button type="button" class="th-sort" data-sort="remaining">잔여량 <span class="arrow">▲</span></button></th>
+              <th scope="col" class="num" data-key="remaining"><button type="button" class="th-sort" data-sort="remaining">잔여 물량 · 금액 <span class="arrow">▲</span></button></th>
               <th scope="col" class="num" data-key="reff"><button type="button" class="th-sort" data-sort="reff">R_eff <span class="arrow">▲</span></button></th>
-              <th scope="col" class="num" data-key="cv"><button type="button" class="th-sort" data-sort="cv">CV <span class="arrow">▲</span></button></th>
-              <th scope="col" class="num" data-key="sampleN"><button type="button" class="th-sort" data-sort="sampleN">표본 N <span class="arrow">▲</span></button></th>
               <th scope="col" data-key="p50"><button type="button" class="th-sort" data-sort="p50">P50 <span class="arrow">▲</span></button></th>
               <th scope="col" data-key="p80"><button type="button" class="th-sort" data-sort="p80">P80 <span class="arrow">▲</span></button></th>
-              <th scope="col" class="num" data-key="delay"><button type="button" class="th-sort" data-sort="delay">지연일수 <span class="arrow">▲</span></button></th>
+              <th scope="col" class="num" data-key="delay"><button type="button" class="th-sort" data-sort="delay">지연 <span class="arrow">▲</span></button></th>
             </tr>
           </thead>
           <tbody id="actBody"></tbody>
         </table>
       </div>
       <div class="table-foot">
-        <span class="no-print">행을 누르면 상세 산출 근거(주간 시계열 · R_eff · CV · P50/P80 확장 · 정체 원인)가 펼쳐집니다. </span>
-        잔여량·R_eff는 공정별 단위(UOM) 기준이며, 단위가 다른 공정은 합산하지 않습니다. 정체(Stalled) 공정은 예측식에서 제외되어 준공일이 <b>미확정</b>으로 표기됩니다. <span id="nwFootNote"></span>
+        <span class="no-print">행을 누르면 상세 근거가 펼쳐집니다. </span>정체(Stalled) 공정은 예측식에서 제외되어 준공일이 <b>미확정</b>입니다. <span id="nwFootNote"></span>
       </div>
     </div>
   </section>
@@ -479,7 +482,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
         <span><i class="lg-tg"></i>목표·계획 준공일</span>
       </div>
       <div class="chart-wrap" id="chartWrap">
-        <svg id="chart" viewBox="0 0 960 430" role="img" aria-label="주간 실적·예측 추이 차트" tabindex="0"></svg>
+        <svg id="chart" viewBox="0 0 960 300" role="img" aria-label="주간 실적·예측 추이 차트" tabindex="0"></svg>
         <div class="tooltip" id="chartTooltip" hidden></div>
       </div>
       <p class="chart-summary" id="chartSummary"></p>
@@ -496,25 +499,26 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     </div>
 
     <details class="acc" id="accFormula">
-      <summary>예측 산식 — 실효 주간 생산성(R_eff) · CV 기반 P50/P80 확장 <span class="sum-note">p6-nav-forecast V3.1 · 2-B단계 / 5장</span></summary>
+      <summary>핵심 산식·기준 — R_eff · CV 기반 P50/P80 · 금액 기준 <span class="sum-note">p6-nav-forecast V3.1</span></summary>
       <div class="acc-body">
-        <div class="formula">N_work   = N_total − N_nw                 # 작업 가능 주수 (휴일·공식 비근로 주간 제외)
-N_active = Δ_w &gt; 0 인 주수                # Reporting Lag 1주 유예·재분배 후 재계산
-p_active = Σ Δ_w ÷ N_active              # 물량 발생 주간 평균 생산성
-duty     = N_active ÷ N_work             # 실효 가동률 (Active Duty Cycle)
-R_eff    = p_active × duty               # 실효 주간 생산성
-P50 잔여(주) = Remaining Qty ÷ R_eff
-P80 잔여(주) = P50 잔여(주) × (1 + α × CV)  # CV = 표준편차 ÷ 평균 (0 포함, 작업 가능 주간)
-W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에만 적용 — R_eff에 다시 곱하지 않음</div>
-        <ul>
-          <li><b>0주 처리 (Reporting Lag 1주 유예)</b> — 0인 주는 1주까지만 입력 지연으로 유예한다. 다음 주에 몰림 입력이 확인되면 그 0주를 N_active에서 빼고 두 주에 재분배하며, 유예 후에도 0이면 실제 미가동으로 확정한다.</li>
-          <li><b>정체(Stalled) 컷오프 — 2주 규칙</b> — 2주 이상 연속 Δ_w = 0이면 단순 간헐이 아니라 정체로 분류해 R_eff·잔여 공기 계산에서 제외하고 즉시 경보한다(원인: 인허가 · 자재·발주 · 자원 · 선행 대기). 재개 예상 주가 정해지지 않으면 준공일은 "미확정"이다.</li>
-          <li><b>CV ≥ 0.50 간헐 공정</b> — 단일 점 예측을 금지하고 P50·P80을 병기한다. P50은 그대로 두고 P80만 (1 + α·CV)로 넓힌다. CV ≥ 1.00은 P50도 참고치로 표기하고 정체 스캔을 강제한다.</li>
-          <li><b>Gross / Net 분리</b> — Gross는 0주를 포함한 작업 가능 주간 평균(= R_eff), Net은 물량 발생 주간 평균(p_active)이다. 대기·미가동이 이미 duty로 반영되므로 둘을 이중 합산하지 않는다.</li>
-          <li><b>표본 신뢰도</b> — N &lt; 5(또는 6주 미만)는 표본 한계로 "(표본 한계 N주)"를 명시하고 상위 공종 평균(1/SPI)과 혼합한다.</li>
-          <li><b>날짜 환산</b> — P50 일자 = Data Date + round(P50 주 × 7)일(소수 주를 일 단위로 반올림). P80 일자 = Data Date + floor(P80 주 × 7)일(소수 주를 일 단위로 반영해 "경" 표기), P50 일자보다 앞서지 않는다. 예: Data Date 2026-12-18 기준 7.6주 → 53일 → 2027-02-09, 12.5주 → 87일 → 2027-03-15경.</li>
-          <li><b>UOM 원칙</b> — 단위가 다른 Activity는 같은 층에 섞지 않는다. "전체" 보기는 동일 단위가 아니므로 계획 공수(MH) 가중 획득 공수(EV)로 환산한다.</li>
-        </ul>
+        <div class="formula">N_work   = N_total − N_nw          # 작업 가능 주수 (비근로 주간 제외)
+N_active = Δ_w &gt; 0 인 주수         # Reporting Lag 1주 유예 후 재계산
+p_active = Σ Δ_w ÷ N_active        # 물량 발생 주간 평균 생산성
+duty     = N_active ÷ N_work       # 가동률
+R_eff    = p_active × duty         # 실효 주간 생산성
+P50(주)  = Remaining Qty ÷ R_eff
+P80(주)  = P50 × (1 + α × CV)      # CV = 작업 가능 주간 표준편차 ÷ 평균 (0 포함)
+금액(원) = 물량 × 물량 단가         # "전체" 보기 · 이종 UOM 가중 합산</div>
+        <table class="simple">
+          <thead><tr><th scope="col">구분</th><th scope="col">기준</th></tr></thead>
+          <tbody>
+            <tr><td><b>0주 처리</b></td><td>1주만 Reporting Lag 유예·재분배, 유예 후 0이면 실제 미가동</td></tr>
+            <tr><td><b>정체(Stalled)</b></td><td>2주 연속 Δ_w = 0 → R_eff·잔여 계산 제외, 원인 태그·재개 조건 필수, 준공일 미확정</td></tr>
+            <tr><td><b>CV · P50/P80</b></td><td>CV ≥ 0.50 단일 점 금지 · P50 유지, P80만 (1+α·CV) 확장 · CV ≥ 1.00 P50은 참고치</td></tr>
+            <tr><td><b>표본 · 날짜</b></td><td>N &lt; 5 “(표본 한계 N주)” · P50 = D+round(주×7)일, P80 = D+floor(주×7)일 (“경”)</td></tr>
+            <tr><td><b>Gross / Net</b></td><td>Gross = 0주 포함(R_eff) · Net = 물량 발생 주 평균(p_active), 이중 합산 금지</td></tr>
+          </tbody>
+        </table>
       </div>
     </details>
 
@@ -532,7 +536,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
           </tbody>
         </table>
         </div>
-        <p>적용한 CV·α·확장 폭은 각 공정의 상세 근거(행 클릭)에 그대로 남긴다. CV가 직전 4주 대비 두 배로 뛰거나 duty가 4주 연속 하락하면 예측 범위를 재산출한다.</p>
+        <p class="note-meta">CV가 직전 4주 대비 2배 또는 duty 4주 연속 하락 시 예측 범위를 재산출합니다. CV·α는 각 행의 상세 근거에도 남깁니다.</p>
       </div>
     </details>
 
@@ -544,7 +548,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
           <thead><tr><th scope="col">점검 항목</th><th scope="col">판정</th><th scope="col">결과</th><th scope="col">상세</th></tr></thead>
           <tbody id="gateBody"></tbody>
         </table></div>
-        <p>게이트 판정이 황색 이상이면 그날 예측치에 "정합성 미확인" 꼬리를 단다.</p>
+        <p class="note-meta">게이트가 황색 이상이면 그날 예측치에 “정합성 미확인” 꼬리를 달고, 보류면 예측 대신 데이터 보정 목록을 먼저 보고합니다.</p>
       </div>
     </details>
 
@@ -566,7 +570,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
           <thead><tr><th scope="col">#</th><th scope="col">조치 항목</th><th scope="col">근거(예측 결과)</th><th scope="col">담당자</th><th scope="col">조치 기한</th><th scope="col">판정 기준</th><th scope="col">상태</th></tr></thead>
           <tbody id="checklistBody"></tbody>
         </table></div>
-        <p>담당자와 기한이 비어 있는 항목은 체크리스트로 인정하지 않는다. 처방(Recovery)은 보고서 결론이 아니라 의사결정 회의 안건으로 상정한다.</p>
+        <p class="note-meta">담당자·기한이 빈 항목은 체크리스트로 인정하지 않습니다. 처방(Recovery)은 의사결정 회의 안건으로만 상정합니다.</p>
       </div>
     </details>
   </section>
@@ -575,7 +579,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
 </main>
 <div class="print-only print-foot" id="printFoot"></div>
 
-<script type="application/json" id="report-data">{"schemaVersion":"1.0","report":{"id":"P6-NF-GDC01-2026-1218","title":"P6 네비게이션 예측 보고서","projectName":"평택 고덕 데이터센터 신축공사 (샘플)","projectId":"GDC-2026-01","dataDate":"2026-12-18","updateCycle":"주간 Update (Weekly · Financial Period)","specVersion":"p6-nav-forecast V3.1","preparedBy":"p6-nav-forecast 예측 레이어 (읽기 전용 스냅샷)","generatedAt":"2026-12-18","targetFinish":"2027-01-15","baselineFinish":"2027-01-15","isSample":true,"sampleNote":"p6-nav-forecast V3.1 골든 케이스(9주 간헐 실적 · 잔여 760 · P50 7.6주 / P80 12.5주) 기준 검증용 — 실제 프로젝트 데이터 아님","scheduleOptions":"Retained Logic · Longest Path · 주간 Update (Financial Period 증분 Δ_w = Q_w − Q_{w−1})"},"gate":{"status":"부분 통과","summary":"미입력 12건(주의) · 미래 실적 0건(정상) · 비근로 1주 확정 · 신규 정체 2건(경보) · 정체 2건은 예측식에서 분리","checks":[{"item":"Data Date 일치","level":"ok","result":"정상","detail":"예측 기준일 = P6 Data Date 2026-12-18 (금), 주간 Update(W10) 입력 완료"},{"item":"실적 입력 마감","level":"warn","result":"주의","detail":"미입력 12건 (10건 초과·30건 이하) — 마감 후 2일 경과"},{"item":"미래 실적 입력","level":"ok","result":"없음","detail":"Data Date 이후 날짜의 실적 물량 0건"},{"item":"비근로 주간 (V3.1)","level":"ok","result":"확정","detail":"W5(11/09–11/13) 발주처 지정 휴무 1주 — N_total 10주 중 N_nw 1주 제외, N_work 9주"},{"item":"연속 무실적 (V3.1)","level":"danger","result":"경보","detail":"신규 정체 2건(A4030 3주 연속 · A4040 2주 연속) — 원인 태그·재개 시점 미정"},{"item":"주간 Period 입력 (V3.1)","level":"ok","result":"완료","detail":"W10(12/14–12/18) Financial Period 실적 입력 완료"},{"item":"제약·OOS 옵션","level":"warn","result":"주의","detail":"Retained Logic / Longest Path 기준 · 음수 Lag 1건(FS−2, A3010→A3020) — 경미"}]},"summary":{"baselineFinish":"2027-01-15","targetFinish":"2027-01-15","projectP50Date":"2027-02-09","projectP80Date":"2027-03-15","projectP80Approx":true,"projectP50Weeks":7.6,"projectP80Weeks":12.5,"driverActivityId":"A3010","driverActivityName":"외벽 커튼월 설치 Zone 1","delayVsBaselineP50Days":25,"delayVsBaselineP80Days":59,"counts":{"total":14,"completed":2,"normal":4,"delay":4,"stalled":2,"lowSample":2},"alerts":[{"level":"danger","title":"무실적 정체(Stalled) 2건","detail":"A4030(자재·발주, 3주 연속 0) · A4040(인허가, 2주 연속 0) — 예측식 제외, 준공일 미확정"},{"level":"warn","title":"지연 4건","detail":"A2030 · A3010 · A3020 · A4010 — P50이 계획 완료일보다 15~25일 늦음"},{"level":"info","title":"표본부족 N<5 2건","detail":"A3030(관측 3주) · A3040(관측 4주) — 상위 공종 배율 혼합, 신뢰도 낮음"}],"intermittent":{"activityId":"A3010","activityName":"외벽 커튼월 설치 Zone 1","nTotal":10,"nNonWorking":1,"nWork":9,"nActive":6,"duty":0.667,"pActive":150.0,"rEff":100.0,"cv":0.71,"alpha":0.9,"p50Weeks":7.6,"p80Weeks":12.5,"line":"주간 간헐 보정 — N_work 9주(비근로 주간 W5 1주 제외 · 유효 9주) / N_active 6주 / 가동률 0.67 / R_eff 100/주 · CV 0.71(α 0.90) / 정체 2건 / P50 2027-02-09 · P80 2027-03-15경"}},"weeks":{"count":10,"futureStart":"2026-12-21","futureCount":13,"nonWorking":[{"index":4,"label":"W5","start":"2026-11-09","end":"2026-11-13","reason":"발주처 지정 휴무 (Calendar Non-working Week) — N_work에서 제외"}],"items":[{"index":0,"label":"W1","start":"2026-10-12","end":"2026-10-16","nonWorking":false},{"index":1,"label":"W2","start":"2026-10-19","end":"2026-10-23","nonWorking":false},{"index":2,"label":"W3","start":"2026-10-26","end":"2026-10-30","nonWorking":false},{"index":3,"label":"W4","start":"2026-11-02","end":"2026-11-06","nonWorking":false},{"index":4,"label":"W5","start":"2026-11-09","end":"2026-11-13","nonWorking":true},{"index":5,"label":"W6","start":"2026-11-16","end":"2026-11-20","nonWorking":false},{"index":6,"label":"W7","start":"2026-11-23","end":"2026-11-27","nonWorking":false},{"index":7,"label":"W8","start":"2026-11-30","end":"2026-12-04","nonWorking":false},{"index":8,"label":"W9","start":"2026-12-07","end":"2026-12-11","nonWorking":false},{"index":9,"label":"W10","start":"2026-12-14","end":"2026-12-18","nonWorking":false}]},"activities":[{"id":"A1010","name":"터파기·흙막이","trade":"토공","zone":"A구역","uom":"m³","status":"completed","isCritical":false,"plannedTotal":2220,"actualTotal":2220,"remaining":0,"plannedFinish":"2026-10-30","plannedManHours":6200,"actualStartWeek":0,"actualStart":"2026-10-12","weekly":[820,760,640,0,0,0,0,0,0,0],"planWeekly":[740,740,740,0,0,0,0,0,0,0],"reportingLagWeeks":[],"sampleN":3,"nActive":3,"duty":1.0,"pActive":740.0,"grossWeeklyRate":740.0,"rEff":740.0,"plannedWeeklyRate":863.3,"wQty":1.167,"cv":0.101,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"계획 3주 대비 실적 3주 — W3에 완료(2026-10-30).","stalled":null,"p50Weeks":null,"p50Date":null,"p80Weeks":null,"p80Date":null,"p80Approx":false,"delayDays":null,"confidence":"완료 — 예측 대상 제외","delayLabel":"—","calcNotes":["완료 공정 — 잔여 0 m³ (예측·생산성 통계 대상 제외)","계획 2,220 m³ / 실적 2,220 m³ · 계획 완료 2026-10-30"]},{"id":"A1020","name":"기초 콘크리트 타설","trade":"구조","zone":"A구역","uom":"m³","status":"completed","isCritical":false,"plannedTotal":740,"actualTotal":740,"remaining":0,"plannedFinish":"2026-11-06","plannedManHours":2400,"actualStartWeek":0,"actualStart":"2026-10-12","weekly":[0,180,260,300,0,0,0,0,0,0],"planWeekly":[0,250,250,240,0,0,0,0,0,0],"reportingLagWeeks":[],"sampleN":4,"nActive":3,"duty":0.75,"pActive":246.7,"grossWeeklyRate":185.0,"rEff":185.0,"plannedWeeklyRate":287.8,"wQty":1.167,"cv":0.623,"alpha":0.9,"cvLabel":"간헐 (Stop-and-Go)","reportForm":"P50 · P80 필수, 단일 점 금지","note":"W1 동원 대기(0주) 후 W2 착수 — W4에 완료(2026-11-06).","stalled":null,"p50Weeks":null,"p50Date":null,"p80Weeks":null,"p80Date":null,"p80Approx":false,"delayDays":null,"confidence":"완료 — 예측 대상 제외","delayLabel":"—","calcNotes":["완료 공정 — 잔여 0 m³ (예측·생산성 통계 대상 제외)","계획 740 m³ / 실적 740 m³ · 계획 완료 2026-11-06"]},{"id":"A2010","name":"지하 구조체 골조","trade":"구조","zone":"지하","uom":"m²","status":"normal","isCritical":false,"plannedTotal":1520,"actualTotal":1140,"remaining":380,"plannedFinish":"2027-01-08","plannedManHours":5800,"actualStartWeek":0,"actualStart":"2026-10-12","weekly":[120,130,125,135,0,130,125,130,120,125],"planWeekly":[100,105,110,110,0,110,115,120,120,130],"reportingLagWeeks":[],"sampleN":9,"nActive":9,"duty":1.0,"pActive":126.7,"grossWeeklyRate":126.7,"rEff":126.7,"plannedWeeklyRate":120.9,"wQty":0.955,"cv":0.037,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"9주 연속 전 주 가동(duty 1.00) — CV 0.04 안정, P50이 계획 완료일과 일치.","stalled":null,"p50Weeks":3.0,"p50Date":"2027-01-08","p80Weeks":3.0,"p80Date":"2027-01-08","p80Approx":false,"delayDays":0,"delayLabel":"0일","confidence":"안정 (연속 가동) (CV 0.04) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 126.7 × 1.000 = 126.7 m²/주 (N_work 9주(비근로 주간 W5 1주 제외 · 유효 9주) · N_active 9주 · p_active 126.7)","P50 = 잔여 380 ÷ R_eff 126.7 = 3.00주 → 3.0주 → 2027-01-08","P80 = 3.0 × (1 + 0.30 × 0.04) = 3.0주 → 2027-01-08 (CV 0.04 · α 0.30)","계획 완료 2027-01-08 대비 P50 2027-01-08 — 기준 이내(지연 0일)","생산성 3면: 계획 120.9 / Net(활성 주간) 126.7 / Gross(작업 가능 주간) 126.7 m²/주 · W_qty(계획÷Net) 0.95 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A2020","name":"지하 구조체 방수","trade":"방수","zone":"지하","uom":"m²","status":"normal","isCritical":false,"plannedTotal":1115,"actualTotal":835,"remaining":280,"plannedFinish":"2027-01-08","plannedManHours":1500,"actualStartWeek":1,"actualStart":"2026-10-19","weekly":[0,85,115,75,0,120,110,90,140,100],"planWeekly":[0,90,100,105,0,110,115,110,115,120],"reportingLagWeeks":[],"sampleN":8,"nActive":8,"duty":1.0,"pActive":104.4,"grossWeeklyRate":104.4,"rEff":104.4,"plannedWeeklyRate":96.4,"wQty":0.923,"cv":0.189,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"W2 착수, 연속 가동 — CV 0.19 안정(P50 단일 점 허용).","stalled":null,"p50Weeks":2.7,"p50Date":"2027-01-06","p80Weeks":2.9,"p80Date":"2027-01-07","p80Approx":true,"delayDays":0,"delayLabel":"0일","confidence":"안정 (연속 가동) (CV 0.19) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 104.4 × 1.000 = 104.4 m²/주 (N_work 8주(비근로 주간 W5 1주 제외 · 유효 8주) · N_active 8주 · p_active 104.4)","P50 = 잔여 280 ÷ R_eff 104.4 = 2.68주 → 2.7주 → 2027-01-06","P80 = 2.7 × (1 + 0.30 × 0.19) = 2.9주 → 2027-01-07경 (CV 0.19 · α 0.30)","계획 완료 2027-01-08 대비 P50 2027-01-06 — 기준 이내(지연 0일)","생산성 3면: 계획 96.4 / Net(활성 주간) 104.4 / Gross(작업 가능 주간) 104.4 m²/주 · W_qty(계획÷Net) 0.92 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A2030","name":"지하 전기·설비 매립","trade":"전기","zone":"지하","uom":"m","status":"delay","isCritical":false,"plannedTotal":1005,"actualTotal":575,"remaining":430,"plannedFinish":"2027-01-08","plannedManHours":2100,"actualStartWeek":1,"actualStart":"2026-10-19","weekly":[0,70,90,45,0,100,0,110,95,65],"planWeekly":[0,70,75,80,0,80,85,85,85,85],"reportingLagWeeks":[],"sampleN":8,"nActive":7,"duty":0.875,"pActive":82.1,"grossWeeklyRate":71.9,"rEff":71.9,"plannedWeeklyRate":86.9,"wQty":1.057,"cv":0.468,"alpha":0.5,"cvLabel":"경미 간헐","reportForm":"P50 · P80 병기","note":"W7 1주 무실적(유예 후 다음 주 몰림 없음 → 실제 미가동) — CV 0.47 경미 간헐.","stalled":null,"p50Weeks":6.0,"p50Date":"2027-01-29","p80Weeks":7.4,"p80Date":"2027-02-07","p80Approx":true,"delayDays":21,"delayLabel":"+21일","confidence":"경미 간헐 (CV 0.47) — P50 · P80 병기","calcNotes":["R_eff = p_active × duty = 82.1 × 0.875 = 71.9 m/주 (N_work 8주(비근로 주간 W5 1주 제외 · 유효 8주) · N_active 7주 · p_active 82.1)","P50 = 잔여 430 ÷ R_eff 71.9 = 5.98주 → 6.0주 → 2027-01-29","P80 = 6.0 × (1 + 0.50 × 0.47) = 7.4주 → 2027-02-07경 (CV 0.47 · α 0.50)","지연일수 = P50 2027-01-29 − 계획 완료 2027-01-08 = +21일","무실적 주: W7 — 각 1주(유예 후 몰림 입력 없음 → 실제 미가동 1주)","생산성 3면: 계획 86.9 / Net(활성 주간) 82.1 / Gross(작업 가능 주간) 71.9 m/주 · W_qty(계획÷Net) 1.06 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A3010","name":"외벽 커튼월 설치 Zone 1","trade":"커튼월","zone":"Zone 1","uom":"m²","status":"delay","isCritical":true,"plannedTotal":1660,"actualTotal":900,"remaining":760,"plannedFinish":"2027-01-15","plannedManHours":4800,"actualStartWeek":0,"actualStart":"2026-10-12","weekly":[0,140,0,160,0,150,0,150,160,140],"planWeekly":[100,105,110,110,0,110,115,115,115,120],"reportingLagWeeks":[],"sampleN":9,"nActive":6,"duty":0.667,"pActive":150.0,"grossWeeklyRate":100.0,"rEff":100.0,"plannedWeeklyRate":122.3,"wQty":0.815,"cv":0.71,"alpha":0.9,"cvLabel":"간헐 (Stop-and-Go)","reportForm":"P50 · P80 필수, 단일 점 금지","note":"V3.1 골든 케이스 — 9주 중 물량 발생 6주(간헐), 잔여 760, CV 0.71 → P50 7.6주 / P80 12.5주.","stalled":null,"p50Weeks":7.6,"p50Date":"2027-02-09","p80Weeks":12.5,"p80Date":"2027-03-15","p80Approx":true,"delayDays":25,"delayLabel":"+25일","confidence":"간헐 (Stop-and-Go) (CV 0.71) — P50 · P80 필수, 단일 점 금지","calcNotes":["R_eff = p_active × duty = 150.0 × 0.667 = 100.0 m²/주 (N_work 9주(비근로 주간 W5 1주 제외 · 유효 9주) · N_active 6주 · p_active 150.0)","P50 = 잔여 760 ÷ R_eff 100.0 = 7.60주 → 7.6주 → 2027-02-09","P80 = 7.6 × (1 + 0.90 × 0.71) = 12.5주 → 2027-03-15경 (CV 0.71 · α 0.90)","지연일수 = P50 2027-02-09 − 계획 완료 2027-01-15 = +25일","무실적 주: W1, W3, W7 — 각 1주(유예 후 몰림 입력 없음 → 실제 미가동 3주)","생산성 3면: 계획 122.3 / Net(활성 주간) 150.0 / Gross(작업 가능 주간) 100.0 m²/주 · W_qty(계획÷Net) 0.82 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A3020","name":"외벽 커튼월 설치 Zone 2","trade":"커튼월","zone":"Zone 2","uom":"m²","status":"delay","isCritical":false,"plannedTotal":890,"actualTotal":530,"remaining":360,"plannedFinish":"2027-01-08","plannedManHours":4200,"actualStartWeek":1,"actualStart":"2026-10-19","weekly":[0,100,0,120,0,0,110,95,0,105],"planWeekly":[0,80,90,90,0,95,100,100,105,105],"reportingLagWeeks":[],"sampleN":8,"nActive":5,"duty":0.625,"pActive":106.0,"grossWeeklyRate":66.2,"rEff":66.2,"plannedWeeklyRate":76.9,"wQty":0.726,"cv":0.781,"alpha":0.9,"cvLabel":"간헐 (Stop-and-Go)","reportForm":"P50 · P80 필수, 단일 점 금지","note":"W3·W4·W6·W9 무실적(각 1주, 연속 없음) — CV 0.78 간헐, P50·P80 필수.","stalled":null,"p50Weeks":5.4,"p50Date":"2027-01-25","p80Weeks":9.2,"p80Date":"2027-02-20","p80Approx":true,"delayDays":17,"delayLabel":"+17일","confidence":"간헐 (Stop-and-Go) (CV 0.78) — P50 · P80 필수, 단일 점 금지","calcNotes":["R_eff = p_active × duty = 106.0 × 0.625 = 66.2 m²/주 (N_work 8주(비근로 주간 W5 1주 제외 · 유효 8주) · N_active 5주 · p_active 106.0)","P50 = 잔여 360 ÷ R_eff 66.2 = 5.43주 → 5.4주 → 2027-01-25","P80 = 5.4 × (1 + 0.90 × 0.78) = 9.2주 → 2027-02-20경 (CV 0.78 · α 0.90)","지연일수 = P50 2027-01-25 − 계획 완료 2027-01-08 = +17일","무실적 주: W3, W6, W9 — 각 1주(유예 후 몰림 입력 없음 → 실제 미가동 3주)","생산성 3면: 계획 76.9 / Net(활성 주간) 106.0 / Gross(작업 가능 주간) 66.2 m²/주 · W_qty(계획÷Net) 0.73 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A3030","name":"지붕 방수·단열","trade":"방수","zone":"지붕","uom":"m²","status":"low_sample","isCritical":false,"plannedTotal":545,"actualTotal":195,"remaining":350,"plannedFinish":"2027-01-22","plannedManHours":1100,"actualStartWeek":7,"actualStart":"2026-11-30","weekly":[0,0,0,0,0,0,0,60,70,65],"planWeekly":[0,0,0,0,0,20,45,60,70,70],"reportingLagWeeks":[],"sampleN":3,"nActive":3,"duty":1.0,"pActive":65.0,"grossWeeklyRate":65.0,"rEff":65.0,"plannedWeeklyRate":56.9,"wQty":0.876,"cv":0.063,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"계획 착수 W6 대비 2주 늦은 W8 실제 착수 — 관측 3주(N<5) 표본 한계.","stalled":null,"p50Weeks":5.4,"p50Date":"2027-01-25","p80Weeks":5.5,"p80Date":"2027-01-25","p80Approx":false,"delayDays":3,"delayLabel":"+3일","confidence":"표본 한계 N=3주 (<5) — 상위 공종 평균(1/SPI) 혼합, 신뢰도 낮음 · 안정 (연속 가동) (CV 0.06)","calcNotes":["R_eff = p_active × duty = 65.0 × 1.000 = 65.0 m²/주 (N_work 3주 · N_active 3주 · p_active 65.0)","P50 = 잔여 350 ÷ R_eff 65.0 = 5.38주 → 5.4주 → 2027-01-25","P80 = 5.4 × (1 + 0.30 × 0.06) = 5.5주 → 2027-01-25 (CV 0.06 · α 0.30)","지연일수 = P50 2027-01-25 − 계획 완료 2027-01-22 = +3일","관측 3주(<5) 표본 한계 — 상위 공종 평균 배율을 혼합 적용, \"(표본 한계 3주)\" 명시","생산성 3면: 계획 56.9 / Net(활성 주간) 65.0 / Gross(작업 가능 주간) 65.0 m²/주 · W_qty(계획÷Net) 0.88 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A3040","name":"옥상 설비 기초","trade":"설비","zone":"옥상","uom":"m²","status":"low_sample","isCritical":false,"plannedTotal":470,"actualTotal":255,"remaining":215,"plannedFinish":"2027-01-15","plannedManHours":800,"actualStartWeek":6,"actualStart":"2026-11-23","weekly":[0,0,0,0,0,0,0,130,60,65],"planWeekly":[0,0,0,0,0,20,40,55,65,65],"reportingLagWeeks":[6],"sampleN":4,"nActive":4,"duty":1.0,"pActive":63.8,"grossWeeklyRate":63.8,"rEff":63.8,"plannedWeeklyRate":54.8,"wQty":0.86,"cv":0.034,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"W7 0주 → W8 130 몰림 입력(직전 주 예상 65 + 금주 65) 확인 → Reporting Lag 1주 유예·재분배(65/65), N_active 4주.","stalled":null,"p50Weeks":3.4,"p50Date":"2027-01-11","p80Weeks":3.4,"p80Date":"2027-01-11","p80Approx":false,"delayDays":0,"delayLabel":"0일","confidence":"표본 한계 N=4주 (<5) — 상위 공종 평균(1/SPI) 혼합, 신뢰도 낮음 · 안정 (연속 가동) (CV 0.03)","calcNotes":["R_eff = p_active × duty = 63.8 × 1.000 = 63.8 m²/주 (N_work 4주 · N_active 4주 · p_active 63.8)","P50 = 잔여 215 ÷ R_eff 63.8 = 3.37주 → 3.4주 → 2027-01-11","P80 = 3.4 × (1 + 0.30 × 0.03) = 3.4주 → 2027-01-11 (CV 0.03 · α 0.30)","계획 완료 2027-01-15 대비 P50 2027-01-11 — 기준 이내(지연 0일)","관측 4주(<5) 표본 한계 — 상위 공종 평균 배율을 혼합 적용, \"(표본 한계 4주)\" 명시","W7 0주 → W8 몰림 입력(130) 확인 → Reporting Lag 1주 유예 후 65/65 재분배 → N_active 4주로 재계산","생산성 3면: 계획 54.8 / Net(활성 주간) 63.8 / Gross(작업 가능 주간) 63.8 m²/주 · W_qty(계획÷Net) 0.86 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A4010","name":"기계설비 덕트 설치","trade":"기계","zone":"지하·지상","uom":"m","status":"delay","isCritical":false,"plannedTotal":1320,"actualTotal":800,"remaining":520,"plannedFinish":"2027-01-08","plannedManHours":2600,"actualStartWeek":1,"actualStart":"2026-10-19","weekly":[0,95,100,90,0,105,110,100,95,105],"planWeekly":[0,85,90,95,0,100,105,105,110,110],"reportingLagWeeks":[],"sampleN":8,"nActive":8,"duty":1.0,"pActive":100.0,"grossWeeklyRate":100.0,"rEff":100.0,"plannedWeeklyRate":114.1,"wQty":1.141,"cv":0.061,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"8주 연속 가동(CV 0.06 안정)이나 소화 속도가 계획에 못 미쳐 P50이 계획 완료일보다 15일 늦음.","stalled":null,"p50Weeks":5.2,"p50Date":"2027-01-23","p80Weeks":5.3,"p80Date":"2027-01-24","p80Approx":true,"delayDays":15,"delayLabel":"+15일","confidence":"안정 (연속 가동) (CV 0.06) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 100.0 × 1.000 = 100.0 m/주 (N_work 8주(비근로 주간 W5 1주 제외 · 유효 8주) · N_active 8주 · p_active 100.0)","P50 = 잔여 520 ÷ R_eff 100.0 = 5.20주 → 5.2주 → 2027-01-23","P80 = 5.2 × (1 + 0.30 × 0.06) = 5.3주 → 2027-01-24경 (CV 0.06 · α 0.30)","지연일수 = P50 2027-01-23 − 계획 완료 2027-01-08 = +15일","생산성 3면: 계획 114.1 / Net(활성 주간) 100.0 / Gross(작업 가능 주간) 100.0 m/주 · W_qty(계획÷Net) 1.14 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A4020","name":"전기 배관·배선","trade":"전기","zone":"지상","uom":"m","status":"normal","isCritical":false,"plannedTotal":850,"actualTotal":670,"remaining":180,"plannedFinish":"2027-01-08","plannedManHours":1900,"actualStartWeek":2,"actualStart":"2026-10-26","weekly":[0,0,85,95,0,90,100,105,95,100],"planWeekly":[0,0,75,80,0,85,90,95,100,110],"reportingLagWeeks":[],"sampleN":7,"nActive":7,"duty":1.0,"pActive":95.7,"grossWeeklyRate":95.7,"rEff":95.7,"plannedWeeklyRate":80.4,"wQty":0.84,"cv":0.065,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"W3 착수 후 연속 가동 — CV 0.07 안정, 잔여 1.9주로 계획 완료일 이내.","stalled":null,"p50Weeks":1.9,"p50Date":"2026-12-31","p80Weeks":1.9,"p80Date":"2026-12-31","p80Approx":false,"delayDays":0,"delayLabel":"0일","confidence":"안정 (연속 가동) (CV 0.07) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 95.7 × 1.000 = 95.7 m/주 (N_work 7주(비근로 주간 W5 1주 제외 · 유효 7주) · N_active 7주 · p_active 95.7)","P50 = 잔여 180 ÷ R_eff 95.7 = 1.88주 → 1.9주 → 2026-12-31","P80 = 1.9 × (1 + 0.30 × 0.07) = 1.9주 → 2026-12-31 (CV 0.07 · α 0.30)","계획 완료 2027-01-08 대비 P50 2026-12-31 — 기준 이내(지연 0일)","생산성 3면: 계획 80.4 / Net(활성 주간) 95.7 / Gross(작업 가능 주간) 95.7 m/주 · W_qty(계획÷Net) 0.84 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A4030","name":"소방설비 배관","trade":"소방","zone":"지하·지상","uom":"m","status":"stalled","isCritical":false,"plannedTotal":510,"actualTotal":90,"remaining":420,"plannedFinish":"2027-01-22","plannedManHours":1500,"actualStartWeek":5,"actualStart":"2026-11-16","weekly":[0,0,0,0,0,50,40,0,0,0],"planWeekly":[0,0,0,0,0,60,60,70,70,70],"reportingLagWeeks":[],"sampleN":5,"nActive":2,"duty":0.4,"pActive":45.0,"grossWeeklyRate":18.0,"rEff":18.0,"plannedWeeklyRate":53.3,"wQty":1.184,"cv":1.237,"alpha":1.0,"cvLabel":"심한 간헐","reportForm":"P50 · P80 + 정체 스캔 강제 + 최악 시나리오","note":"W6 착수(Actual Start) 후 W8~W10 3주 연속 Δ=0 → 정체(Stalled) 판정, R_eff·잔여 공기 계산에서 제외.","stalled":{"consecutiveZeroWeeks":3,"zeroFromWeek":7,"zeroToWeek":9,"cause":"자재·발주","causeDetail":"소방 배관 자재 입고 지연 — 납기 2027-01-08 예정(확인 필요)","resumeNote":"재개 예상 주 미정 — 자재 입고일 확정 후 조건부 시나리오로만 재산입","riskGrade":"지연 확정 리스크(임계 경로 편입 시)"},"p50Weeks":null,"p50Date":null,"p80Weeks":null,"p80Date":null,"p80Approx":false,"delayDays":null,"confidence":"정체(Stalled) — 예측식 제외, 준공일 미확정","delayLabel":"미확정","calcNotes":["W8·W9·W10 3주 연속 Δ=0 → 2주 컷오프 초과, 정체(Stalled) 판정","정체 Activity는 R_eff·잔여 공기 계산에서 제외 — 0을 넣어 희석하거나 빼서 낙관 예측을 만들지 않음","원인 태그: 자재·발주 — 소방 배관 자재 입고 지연 — 납기 2027-01-08 예정(확인 필요)","재개 조건: 재개 예상 주 미정 — 자재 입고일 확정 후 조건부 시나리오로만 재산입 → 준공일 미확정","잔여 420 m · 지연 확정 리스크(임계 경로 편입 시)"]},{"id":"A4040","name":"스프링클러 배관","trade":"소방","zone":"지상","uom":"m","status":"stalled","isCritical":false,"plannedTotal":445,"actualTotal":65,"remaining":380,"plannedFinish":"2027-01-29","plannedManHours":1300,"actualStartWeek":6,"actualStart":"2026-11-23","weekly":[0,0,0,0,0,0,35,30,0,0],"planWeekly":[0,0,0,0,0,0,55,60,65,65],"reportingLagWeeks":[],"sampleN":4,"nActive":2,"duty":0.5,"pActive":32.5,"grossWeeklyRate":16.2,"rEff":16.2,"plannedWeeklyRate":46.5,"wQty":1.431,"cv":1.006,"alpha":1.0,"cvLabel":"심한 간헐","reportForm":"P50 · P80 + 정체 스캔 강제 + 최악 시나리오","note":"W7 착수 후 W9~W10 2주 연속 Δ=0 → 정체(Stalled) 판정, 예측식 제외.","stalled":{"consecutiveZeroWeeks":2,"zeroFromWeek":8,"zeroToWeek":9,"cause":"인허가","causeDetail":"소방 설계 변경 승인 대기 — 소방서 협의 2027-01-04 예정","resumeNote":"재개 예상 주 미정 — 승인 완료 후 조건부 시나리오로만 재산입","riskGrade":"지연 확정 리스크(임계 경로 편입 시)"},"p50Weeks":null,"p50Date":null,"p80Weeks":null,"p80Date":null,"p80Approx":false,"delayDays":null,"confidence":"정체(Stalled) — 예측식 제외, 준공일 미확정","delayLabel":"미확정","calcNotes":["W9·W10 2주 연속 Δ=0 → 2주 컷오프 초과, 정체(Stalled) 판정","정체 Activity는 R_eff·잔여 공기 계산에서 제외 — 0을 넣어 희석하거나 빼서 낙관 예측을 만들지 않음","원인 태그: 인허가 — 소방 설계 변경 승인 대기 — 소방서 협의 2027-01-04 예정","재개 조건: 재개 예상 주 미정 — 승인 완료 후 조건부 시나리오로만 재산입 → 준공일 미확정","잔여 380 m · 지연 확정 리스크(임계 경로 편입 시)"]},{"id":"A5010","name":"엘리베이터 설치","trade":"승강기","zone":"코어","uom":"m","status":"normal","isCritical":false,"plannedTotal":620,"actualTotal":425,"remaining":195,"plannedFinish":"2027-01-15","plannedManHours":2300,"actualStartWeek":2,"actualStart":"2026-10-26","weekly":[0,0,50,60,0,55,65,70,60,65],"planWeekly":[0,0,55,60,0,65,70,70,75,75],"reportingLagWeeks":[],"sampleN":7,"nActive":7,"duty":1.0,"pActive":60.7,"grossWeeklyRate":60.7,"rEff":60.7,"plannedWeeklyRate":53.6,"wQty":0.882,"cv":0.103,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"W3 착수 후 연속 가동 — CV 0.10 안정, 잔여 195m로 계획 완료일 이내.","stalled":null,"p50Weeks":3.2,"p50Date":"2027-01-09","p80Weeks":3.3,"p80Date":"2027-01-10","p80Approx":true,"delayDays":0,"delayLabel":"0일","confidence":"안정 (연속 가동) (CV 0.10) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 60.7 × 1.000 = 60.7 m/주 (N_work 7주(비근로 주간 W5 1주 제외 · 유효 7주) · N_active 7주 · p_active 60.7)","P50 = 잔여 195 ÷ R_eff 60.7 = 3.21주 → 3.2주 → 2027-01-09","P80 = 3.2 × (1 + 0.30 × 0.10) = 3.3주 → 2027-01-10경 (CV 0.10 · α 0.30)","계획 완료 2027-01-15 대비 P50 2027-01-09 — 기준 이내(지연 0일)","생산성 3면: 계획 53.6 / Net(활성 주간) 60.7 / Gross(작업 가능 주간) 60.7 m/주 · W_qty(계획÷Net) 0.88 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]}],"projectChart":{"unit":"MH","unitLabel":"공수(MH) 기준 — 활동별 계획 공수 가중(획득 공수, EVM)","totalManHours":38500,"earnedToDate":26310.6,"forecastableRemaining":9844.0,"stalledRemaining":2345.4,"planRemaining":9617.9,"p50Weeks":7.6,"p80Weeks":12.5,"p50Date":"2027-02-09","p80Date":"2027-03-15","p80Approx":true,"driverActivityId":"A3010","note":"전체 보기는 UOM이 다른 공종을 합산하지 않기 위해 계획 공수(MH) 가중 획득 공수(EV)로 환산한다. 정체(Stalled) 2건의 잔여 공수는 예측 밴드에서 제외(미확정)한다."},"metricHistory":[{"week":"12/11 (W9)","nWork":8,"nActive":5,"duty":0.62,"cv":0.78,"stalled":1,"rEff":95.0,"p50":"2027-02-23","p80":"2027-04-09경","p50Weeks":9.5,"p80Weeks":16.1},{"week":"12/18 (W10·기준일)","nWork":9,"nActive":6,"duty":0.67,"cv":0.71,"stalled":2,"rEff":100.0,"p50":"2027-02-09","p80":"2027-03-15경","p50Weeks":7.6,"p80Weeks":12.5}],"backtest":{"window":"최근 4회 Update (W7–W10) 롤링 백테스트","mape":8.4,"bias":1.9,"threshold":10.0,"verdict":"기준 이내 (MAPE 8.4% ≤ 10%, Bias +1.9%) — 예측 신뢰도 유지(등급 B)","note":"주 단위로 R_eff·CV·P80 폭을 재현한 샘플 값. 편향은 같은 방향 3회 연속 5% 초과 시 경보."},"routes":[{"no":"1","name":"현재 경로 (그대로 진행)","kind":"P6 공정표 논리 기준","finish":"2027-01-15","delta":"기준","deltaTone":"neutral","risk":"논리만 반영 — 간헐(CV 0.71)·정체 2건 미반영. 임계 경로 A3010, Near Critical A3020(여유 3일)"},{"no":"2","name":"현실 예측 (물량·생산성 반영)","kind":"Forecast · 논리 변경 없음","finish":"2027-02-09 (P50) / 2027-03-15경 (P80)","delta":"+25일 / +59일","deltaTone":"warn","risk":"A3010 간헐(CV 0.71, α 0.90) · 정체 2건 준공일 미확정 · A2030·A3020·A4010 생산성 저하"},{"no":"3","name":"추천 우회 (조건부 회복)","kind":"Recovery · 시나리오 검증안(승인 상정)","finish":"2027-01-22","delta":"−21일","deltaTone":"good","risk":"전제: A3010 Zone 1/2 분할 병렬화(FS→SS+8d), 작업면 확보·양중장비 1대 추가·품질 검측 2회 — 승인 전 P6 원본 무변경"}],"checklist":[{"no":1,"action":"1순위 병목 A3010(커튼월 Zone 1) 작업면·자원 확보","basis":"현실 예측 +25일, CV 0.71 간헐","owner":"현장소장","due":"차주 수요일","criteria":"착수 인원·장비 확보 확인","status":"진행"},{"no":2,"action":"정체 2건 원인 확정·재개 계획(A4030 자재, A4040 인허가)","basis":"정체 2건, 재개 예상 주 미정","owner":"공정담당","due":"차주 월요일","criteria":"원인 태그·재개 예상 주 확정","status":"신규"},{"no":3,"action":"A2030·A3020 가동률 회복 확인(duty 0.88 / 0.63)","basis":"P50 +21일 / +17일","owner":"공정담당","due":"매주 금요일","criteria":"duty 0.85 이상 회복","status":"대기"},{"no":4,"action":"표본부족 2건(A3030 3주·A3040 4주) 관측 주수 확보","basis":"N<5, 신뢰도 낮음","owner":"공정담당","due":"차주 금요일","criteria":"N≥5 확보 또는 상위 공종 배율 확정","status":"대기"},{"no":5,"action":"누락 실적 입력 마감(미입력 12건)","basis":"0단계 게이트 주의","owner":"기성담당","due":"매주 목요일","criteria":"미입력 0건","status":"경보"},{"no":6,"action":"추천 우회안(A3010 Zone 1/2 분할 병렬화) 승인 상정","basis":"기대 −21일, 전제 조건 3건","owner":"공정팀장","due":"차주 월요일","criteria":"승인 / 보류 결정","status":"대기"}]}</script>
+<script type="application/json" id="report-data">{"schemaVersion":"1.0","report":{"id":"P6-NF-GDC01-2026-1218","title":"P6 네비게이션 예측 보고서","projectName":"평택 고덕 데이터센터 신축공사 (샘플)","projectId":"GDC-2026-01","dataDate":"2026-12-18","updateCycle":"주간 Update (Weekly · Financial Period)","specVersion":"p6-nav-forecast V3.1","preparedBy":"p6-nav-forecast 예측 레이어 (읽기 전용 스냅샷)","generatedAt":"2026-12-18","targetFinish":"2027-01-15","baselineFinish":"2027-01-15","isSample":true,"sampleNote":"p6-nav-forecast V3.1 골든 케이스(9주 간헐 실적 · 잔여 760 · P50 7.6주 / P80 12.5주) 기준 검증용 — 실제 프로젝트 데이터 아님","scheduleOptions":"Retained Logic · Longest Path · 주간 Update (Financial Period 증분 Δ_w = Q_w − Q_{w−1})"},"gate":{"status":"부분 통과","summary":"미입력 12건(주의) · 미래 실적 0건(정상) · 비근로 1주 확정 · 신규 정체 2건(경보) · 정체 2건은 예측식에서 분리","checks":[{"item":"Data Date 일치","level":"ok","result":"정상","detail":"예측 기준일 = P6 Data Date 2026-12-18 (금), 주간 Update(W10) 입력 완료"},{"item":"실적 입력 마감","level":"warn","result":"주의","detail":"미입력 12건 (10건 초과·30건 이하) — 마감 후 2일 경과"},{"item":"미래 실적 입력","level":"ok","result":"없음","detail":"Data Date 이후 날짜의 실적 물량 0건"},{"item":"비근로 주간 (V3.1)","level":"ok","result":"확정","detail":"W5(11/09–11/13) 발주처 지정 휴무 1주 — N_total 10주 중 N_nw 1주 제외, N_work 9주"},{"item":"연속 무실적 (V3.1)","level":"danger","result":"경보","detail":"신규 정체 2건(A4030 3주 연속 · A4040 2주 연속) — 원인 태그·재개 시점 미정"},{"item":"주간 Period 입력 (V3.1)","level":"ok","result":"완료","detail":"W10(12/14–12/18) Financial Period 실적 입력 완료"},{"item":"제약·OOS 옵션","level":"warn","result":"주의","detail":"Retained Logic / Longest Path 기준 · 음수 Lag 1건(FS−2, A3010→A3020) — 경미"}]},"summary":{"baselineFinish":"2027-01-15","targetFinish":"2027-01-15","projectP50Date":"2027-02-09","projectP80Date":"2027-03-15","projectP80Approx":true,"projectP50Weeks":7.6,"projectP80Weeks":12.5,"driverActivityId":"A3010","driverActivityName":"외벽 커튼월 설치 Zone 1","delayVsBaselineP50Days":25,"delayVsBaselineP80Days":59,"counts":{"total":14,"completed":2,"normal":4,"delay":4,"stalled":2,"lowSample":2},"alerts":[{"level":"danger","title":"무실적 정체(Stalled) 2건","detail":"A4030(자재·발주, 3주 연속 0) · A4040(인허가, 2주 연속 0) — 예측식 제외, 준공일 미확정"},{"level":"warn","title":"지연 4건","detail":"A2030 · A3010 · A3020 · A4010 — P50이 계획 완료일보다 15~25일 늦음"},{"level":"info","title":"표본부족 N<5 2건","detail":"A3030(관측 3주) · A3040(관측 4주) — 상위 공종 배율 혼합, 신뢰도 낮음"}],"intermittent":{"activityId":"A3010","activityName":"외벽 커튼월 설치 Zone 1","nTotal":10,"nNonWorking":1,"nWork":9,"nActive":6,"duty":0.667,"pActive":150.0,"rEff":100.0,"cv":0.71,"alpha":0.9,"p50Weeks":7.6,"p80Weeks":12.5,"line":"주간 간헐 보정 — N_work 9주(비근로 주간 W5 1주 제외 · 유효 9주) / N_active 6주 / 가동률 0.67 / R_eff 100/주 · CV 0.71(α 0.90) / 정체 2건 / P50 2027-02-09 · P80 2027-03-15경"}},"weeks":{"count":10,"futureStart":"2026-12-21","futureCount":13,"nonWorking":[{"index":4,"label":"W5","start":"2026-11-09","end":"2026-11-13","reason":"발주처 지정 휴무 (Calendar Non-working Week) — N_work에서 제외"}],"items":[{"index":0,"label":"W1","start":"2026-10-12","end":"2026-10-16","nonWorking":false},{"index":1,"label":"W2","start":"2026-10-19","end":"2026-10-23","nonWorking":false},{"index":2,"label":"W3","start":"2026-10-26","end":"2026-10-30","nonWorking":false},{"index":3,"label":"W4","start":"2026-11-02","end":"2026-11-06","nonWorking":false},{"index":4,"label":"W5","start":"2026-11-09","end":"2026-11-13","nonWorking":true},{"index":5,"label":"W6","start":"2026-11-16","end":"2026-11-20","nonWorking":false},{"index":6,"label":"W7","start":"2026-11-23","end":"2026-11-27","nonWorking":false},{"index":7,"label":"W8","start":"2026-11-30","end":"2026-12-04","nonWorking":false},{"index":8,"label":"W9","start":"2026-12-07","end":"2026-12-11","nonWorking":false},{"index":9,"label":"W10","start":"2026-12-14","end":"2026-12-18","nonWorking":false}]},"activities":[{"id":"A1010","name":"터파기·흙막이","trade":"토공","zone":"A구역","uom":"m³","status":"completed","isCritical":false,"plannedTotal":2220,"actualTotal":2220,"remaining":0,"unitPrice":8500,"plannedAmount":18870000,"actualAmount":18870000,"remainingAmount":0,"plannedFinish":"2026-10-30","actualStartWeek":0,"actualStart":"2026-10-12","weekly":[820,760,640,0,0,0,0,0,0,0],"planWeekly":[740,740,740,0,0,0,0,0,0,0],"reportingLagWeeks":[],"sampleN":3,"nActive":3,"duty":1.0,"pActive":740.0,"grossWeeklyRate":740.0,"rEff":740.0,"plannedWeeklyRate":863.3,"wQty":1.167,"cv":0.101,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"계획 3주 대비 실적 3주 — W3에 완료(2026-10-30).","stalled":null,"p50Weeks":null,"p50Date":null,"p80Weeks":null,"p80Date":null,"p80Approx":false,"delayDays":null,"confidence":"완료 — 예측 대상 제외","delayLabel":"—","calcNotes":["완료 공정 — 잔여 0 m³ (예측·생산성 통계 대상 제외)","계획 2,220 m³ / 실적 2,220 m³ · 계획 완료 2026-10-30"]},{"id":"A1020","name":"기초 콘크리트 타설","trade":"구조","zone":"A구역","uom":"m³","status":"completed","isCritical":false,"plannedTotal":740,"actualTotal":740,"remaining":0,"unitPrice":145000,"plannedAmount":107300000,"actualAmount":107300000,"remainingAmount":0,"plannedFinish":"2026-11-06","actualStartWeek":0,"actualStart":"2026-10-12","weekly":[0,180,260,300,0,0,0,0,0,0],"planWeekly":[0,250,250,240,0,0,0,0,0,0],"reportingLagWeeks":[],"sampleN":4,"nActive":3,"duty":0.75,"pActive":246.7,"grossWeeklyRate":185.0,"rEff":185.0,"plannedWeeklyRate":287.8,"wQty":1.167,"cv":0.623,"alpha":0.9,"cvLabel":"간헐 (Stop-and-Go)","reportForm":"P50 · P80 필수, 단일 점 금지","note":"W1 동원 대기(0주) 후 W2 착수 — W4에 완료(2026-11-06).","stalled":null,"p50Weeks":null,"p50Date":null,"p80Weeks":null,"p80Date":null,"p80Approx":false,"delayDays":null,"confidence":"완료 — 예측 대상 제외","delayLabel":"—","calcNotes":["완료 공정 — 잔여 0 m³ (예측·생산성 통계 대상 제외)","계획 740 m³ / 실적 740 m³ · 계획 완료 2026-11-06"]},{"id":"A2010","name":"지하 구조체 골조","trade":"구조","zone":"지하","uom":"m²","status":"normal","isCritical":false,"plannedTotal":1520,"actualTotal":1140,"remaining":380,"unitPrice":210000,"plannedAmount":319200000,"actualAmount":239400000,"remainingAmount":79800000,"plannedFinish":"2027-01-08","actualStartWeek":0,"actualStart":"2026-10-12","weekly":[120,130,125,135,0,130,125,130,120,125],"planWeekly":[100,105,110,110,0,110,115,120,120,130],"reportingLagWeeks":[],"sampleN":9,"nActive":9,"duty":1.0,"pActive":126.7,"grossWeeklyRate":126.7,"rEff":126.7,"plannedWeeklyRate":120.9,"wQty":0.955,"cv":0.037,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"9주 연속 전 주 가동(duty 1.00) — CV 0.04 안정, P50이 계획 완료일과 일치.","stalled":null,"p50Weeks":3.0,"p50Date":"2027-01-08","p80Weeks":3.0,"p80Date":"2027-01-08","p80Approx":false,"delayDays":0,"delayLabel":"0일","confidence":"안정 (연속 가동) (CV 0.04) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 126.7 × 1.000 = 126.7 m²/주 (N_work 9주(비근로 주간 W5 1주 제외 · 유효 9주) · N_active 9주 · p_active 126.7)","P50 = 잔여 380 ÷ R_eff 126.7 = 3.00주 → 3.0주 → 2027-01-08","P80 = 3.0 × (1 + 0.30 × 0.04) = 3.0주 → 2027-01-08 (CV 0.04 · α 0.30)","계획 완료 2027-01-08 대비 P50 2027-01-08 — 기준 이내(지연 0일)","생산성 3면: 계획 120.9 / Net(활성 주간) 126.7 / Gross(작업 가능 주간) 126.7 m²/주 · W_qty(계획÷Net) 0.95 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A2020","name":"지하 구조체 방수","trade":"방수","zone":"지하","uom":"m²","status":"normal","isCritical":false,"plannedTotal":1115,"actualTotal":835,"remaining":280,"unitPrice":38000,"plannedAmount":42370000,"actualAmount":31730000,"remainingAmount":10640000,"plannedFinish":"2027-01-08","actualStartWeek":1,"actualStart":"2026-10-19","weekly":[0,85,115,75,0,120,110,90,140,100],"planWeekly":[0,90,100,105,0,110,115,110,115,120],"reportingLagWeeks":[],"sampleN":8,"nActive":8,"duty":1.0,"pActive":104.4,"grossWeeklyRate":104.4,"rEff":104.4,"plannedWeeklyRate":96.4,"wQty":0.923,"cv":0.189,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"W2 착수, 연속 가동 — CV 0.19 안정(P50 단일 점 허용).","stalled":null,"p50Weeks":2.7,"p50Date":"2027-01-06","p80Weeks":2.9,"p80Date":"2027-01-07","p80Approx":true,"delayDays":0,"delayLabel":"0일","confidence":"안정 (연속 가동) (CV 0.19) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 104.4 × 1.000 = 104.4 m²/주 (N_work 8주(비근로 주간 W5 1주 제외 · 유효 8주) · N_active 8주 · p_active 104.4)","P50 = 잔여 280 ÷ R_eff 104.4 = 2.68주 → 2.7주 → 2027-01-06","P80 = 2.7 × (1 + 0.30 × 0.19) = 2.9주 → 2027-01-07경 (CV 0.19 · α 0.30)","계획 완료 2027-01-08 대비 P50 2027-01-06 — 기준 이내(지연 0일)","생산성 3면: 계획 96.4 / Net(활성 주간) 104.4 / Gross(작업 가능 주간) 104.4 m²/주 · W_qty(계획÷Net) 0.92 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A2030","name":"지하 전기·설비 매립","trade":"전기","zone":"지하","uom":"m","status":"delay","isCritical":false,"plannedTotal":1005,"actualTotal":575,"remaining":430,"unitPrice":42000,"plannedAmount":42210000,"actualAmount":24150000,"remainingAmount":18060000,"plannedFinish":"2027-01-08","actualStartWeek":1,"actualStart":"2026-10-19","weekly":[0,70,90,45,0,100,0,110,95,65],"planWeekly":[0,70,75,80,0,80,85,85,85,85],"reportingLagWeeks":[],"sampleN":8,"nActive":7,"duty":0.875,"pActive":82.1,"grossWeeklyRate":71.9,"rEff":71.9,"plannedWeeklyRate":86.9,"wQty":1.057,"cv":0.468,"alpha":0.5,"cvLabel":"경미 간헐","reportForm":"P50 · P80 병기","note":"W7 1주 무실적(유예 후 다음 주 몰림 없음 → 실제 미가동) — CV 0.47 경미 간헐.","stalled":null,"p50Weeks":6.0,"p50Date":"2027-01-29","p80Weeks":7.4,"p80Date":"2027-02-07","p80Approx":true,"delayDays":21,"delayLabel":"+21일","confidence":"경미 간헐 (CV 0.47) — P50 · P80 병기","calcNotes":["R_eff = p_active × duty = 82.1 × 0.875 = 71.9 m/주 (N_work 8주(비근로 주간 W5 1주 제외 · 유효 8주) · N_active 7주 · p_active 82.1)","P50 = 잔여 430 ÷ R_eff 71.9 = 5.98주 → 6.0주 → 2027-01-29","P80 = 6.0 × (1 + 0.50 × 0.47) = 7.4주 → 2027-02-07경 (CV 0.47 · α 0.50)","지연일수 = P50 2027-01-29 − 계획 완료 2027-01-08 = +21일","무실적 주: W7 — 각 1주(유예 후 몰림 입력 없음 → 실제 미가동 1주)","생산성 3면: 계획 86.9 / Net(활성 주간) 82.1 / Gross(작업 가능 주간) 71.9 m/주 · W_qty(계획÷Net) 1.06 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A3010","name":"외벽 커튼월 설치 Zone 1","trade":"커튼월","zone":"Zone 1","uom":"m²","status":"delay","isCritical":true,"plannedTotal":1660,"actualTotal":900,"remaining":760,"unitPrice":310000,"plannedAmount":514600000,"actualAmount":279000000,"remainingAmount":235600000,"plannedFinish":"2027-01-15","actualStartWeek":0,"actualStart":"2026-10-12","weekly":[0,140,0,160,0,150,0,150,160,140],"planWeekly":[100,105,110,110,0,110,115,115,115,120],"reportingLagWeeks":[],"sampleN":9,"nActive":6,"duty":0.667,"pActive":150.0,"grossWeeklyRate":100.0,"rEff":100.0,"plannedWeeklyRate":122.3,"wQty":0.815,"cv":0.71,"alpha":0.9,"cvLabel":"간헐 (Stop-and-Go)","reportForm":"P50 · P80 필수, 단일 점 금지","note":"V3.1 골든 케이스 — 9주 중 물량 발생 6주(간헐), 잔여 760, CV 0.71 → P50 7.6주 / P80 12.5주.","stalled":null,"p50Weeks":7.6,"p50Date":"2027-02-09","p80Weeks":12.5,"p80Date":"2027-03-15","p80Approx":true,"delayDays":25,"delayLabel":"+25일","confidence":"간헐 (Stop-and-Go) (CV 0.71) — P50 · P80 필수, 단일 점 금지","calcNotes":["R_eff = p_active × duty = 150.0 × 0.667 = 100.0 m²/주 (N_work 9주(비근로 주간 W5 1주 제외 · 유효 9주) · N_active 6주 · p_active 150.0)","P50 = 잔여 760 ÷ R_eff 100.0 = 7.60주 → 7.6주 → 2027-02-09","P80 = 7.6 × (1 + 0.90 × 0.71) = 12.5주 → 2027-03-15경 (CV 0.71 · α 0.90)","지연일수 = P50 2027-02-09 − 계획 완료 2027-01-15 = +25일","무실적 주: W1, W3, W7 — 각 1주(유예 후 몰림 입력 없음 → 실제 미가동 3주)","생산성 3면: 계획 122.3 / Net(활성 주간) 150.0 / Gross(작업 가능 주간) 100.0 m²/주 · W_qty(계획÷Net) 0.82 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A3020","name":"외벽 커튼월 설치 Zone 2","trade":"커튼월","zone":"Zone 2","uom":"m²","status":"delay","isCritical":false,"plannedTotal":890,"actualTotal":530,"remaining":360,"unitPrice":310000,"plannedAmount":275900000,"actualAmount":164300000,"remainingAmount":111600000,"plannedFinish":"2027-01-08","actualStartWeek":1,"actualStart":"2026-10-19","weekly":[0,100,0,120,0,0,110,95,0,105],"planWeekly":[0,80,90,90,0,95,100,100,105,105],"reportingLagWeeks":[],"sampleN":8,"nActive":5,"duty":0.625,"pActive":106.0,"grossWeeklyRate":66.2,"rEff":66.2,"plannedWeeklyRate":76.9,"wQty":0.726,"cv":0.781,"alpha":0.9,"cvLabel":"간헐 (Stop-and-Go)","reportForm":"P50 · P80 필수, 단일 점 금지","note":"W3·W4·W6·W9 무실적(각 1주, 연속 없음) — CV 0.78 간헐, P50·P80 필수.","stalled":null,"p50Weeks":5.4,"p50Date":"2027-01-25","p80Weeks":9.2,"p80Date":"2027-02-20","p80Approx":true,"delayDays":17,"delayLabel":"+17일","confidence":"간헐 (Stop-and-Go) (CV 0.78) — P50 · P80 필수, 단일 점 금지","calcNotes":["R_eff = p_active × duty = 106.0 × 0.625 = 66.2 m²/주 (N_work 8주(비근로 주간 W5 1주 제외 · 유효 8주) · N_active 5주 · p_active 106.0)","P50 = 잔여 360 ÷ R_eff 66.2 = 5.43주 → 5.4주 → 2027-01-25","P80 = 5.4 × (1 + 0.90 × 0.78) = 9.2주 → 2027-02-20경 (CV 0.78 · α 0.90)","지연일수 = P50 2027-01-25 − 계획 완료 2027-01-08 = +17일","무실적 주: W3, W6, W9 — 각 1주(유예 후 몰림 입력 없음 → 실제 미가동 3주)","생산성 3면: 계획 76.9 / Net(활성 주간) 106.0 / Gross(작업 가능 주간) 66.2 m²/주 · W_qty(계획÷Net) 0.73 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A3030","name":"지붕 방수·단열","trade":"방수","zone":"지붕","uom":"m²","status":"low_sample","isCritical":false,"plannedTotal":545,"actualTotal":195,"remaining":350,"unitPrice":55000,"plannedAmount":29975000,"actualAmount":10725000,"remainingAmount":19250000,"plannedFinish":"2027-01-22","actualStartWeek":7,"actualStart":"2026-11-30","weekly":[0,0,0,0,0,0,0,60,70,65],"planWeekly":[0,0,0,0,0,20,45,60,70,70],"reportingLagWeeks":[],"sampleN":3,"nActive":3,"duty":1.0,"pActive":65.0,"grossWeeklyRate":65.0,"rEff":65.0,"plannedWeeklyRate":56.9,"wQty":0.876,"cv":0.063,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"계획 착수 W6 대비 2주 늦은 W8 실제 착수 — 관측 3주(N<5) 표본 한계.","stalled":null,"p50Weeks":5.4,"p50Date":"2027-01-25","p80Weeks":5.5,"p80Date":"2027-01-25","p80Approx":false,"delayDays":3,"delayLabel":"+3일","confidence":"표본 한계 N=3주 (<5) — 상위 공종 평균(1/SPI) 혼합, 신뢰도 낮음 · 안정 (연속 가동) (CV 0.06)","calcNotes":["R_eff = p_active × duty = 65.0 × 1.000 = 65.0 m²/주 (N_work 3주 · N_active 3주 · p_active 65.0)","P50 = 잔여 350 ÷ R_eff 65.0 = 5.38주 → 5.4주 → 2027-01-25","P80 = 5.4 × (1 + 0.30 × 0.06) = 5.5주 → 2027-01-25 (CV 0.06 · α 0.30)","지연일수 = P50 2027-01-25 − 계획 완료 2027-01-22 = +3일","관측 3주(<5) 표본 한계 — 상위 공종 평균 배율을 혼합 적용, \"(표본 한계 3주)\" 명시","생산성 3면: 계획 56.9 / Net(활성 주간) 65.0 / Gross(작업 가능 주간) 65.0 m²/주 · W_qty(계획÷Net) 0.88 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A3040","name":"옥상 설비 기초","trade":"설비","zone":"옥상","uom":"m²","status":"low_sample","isCritical":false,"plannedTotal":470,"actualTotal":255,"remaining":215,"unitPrice":180000,"plannedAmount":84600000,"actualAmount":45900000,"remainingAmount":38700000,"plannedFinish":"2027-01-15","actualStartWeek":6,"actualStart":"2026-11-23","weekly":[0,0,0,0,0,0,0,130,60,65],"planWeekly":[0,0,0,0,0,20,40,55,65,65],"reportingLagWeeks":[6],"sampleN":4,"nActive":4,"duty":1.0,"pActive":63.8,"grossWeeklyRate":63.8,"rEff":63.8,"plannedWeeklyRate":54.8,"wQty":0.86,"cv":0.034,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"W7 0주 → W8 130 몰림 입력(직전 주 예상 65 + 금주 65) 확인 → Reporting Lag 1주 유예·재분배(65/65), N_active 4주.","stalled":null,"p50Weeks":3.4,"p50Date":"2027-01-11","p80Weeks":3.4,"p80Date":"2027-01-11","p80Approx":false,"delayDays":0,"delayLabel":"0일","confidence":"표본 한계 N=4주 (<5) — 상위 공종 평균(1/SPI) 혼합, 신뢰도 낮음 · 안정 (연속 가동) (CV 0.03)","calcNotes":["R_eff = p_active × duty = 63.8 × 1.000 = 63.8 m²/주 (N_work 4주 · N_active 4주 · p_active 63.8)","P50 = 잔여 215 ÷ R_eff 63.8 = 3.37주 → 3.4주 → 2027-01-11","P80 = 3.4 × (1 + 0.30 × 0.03) = 3.4주 → 2027-01-11 (CV 0.03 · α 0.30)","계획 완료 2027-01-15 대비 P50 2027-01-11 — 기준 이내(지연 0일)","관측 4주(<5) 표본 한계 — 상위 공종 평균 배율을 혼합 적용, \"(표본 한계 4주)\" 명시","W7 0주 → W8 몰림 입력(130) 확인 → Reporting Lag 1주 유예 후 65/65 재분배 → N_active 4주로 재계산","생산성 3면: 계획 54.8 / Net(활성 주간) 63.8 / Gross(작업 가능 주간) 63.8 m²/주 · W_qty(계획÷Net) 0.86 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A4010","name":"기계설비 덕트 설치","trade":"기계","zone":"지하·지상","uom":"m","status":"delay","isCritical":false,"plannedTotal":1320,"actualTotal":800,"remaining":520,"unitPrice":68000,"plannedAmount":89760000,"actualAmount":54400000,"remainingAmount":35360000,"plannedFinish":"2027-01-08","actualStartWeek":1,"actualStart":"2026-10-19","weekly":[0,95,100,90,0,105,110,100,95,105],"planWeekly":[0,85,90,95,0,100,105,105,110,110],"reportingLagWeeks":[],"sampleN":8,"nActive":8,"duty":1.0,"pActive":100.0,"grossWeeklyRate":100.0,"rEff":100.0,"plannedWeeklyRate":114.1,"wQty":1.141,"cv":0.061,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"8주 연속 가동(CV 0.06 안정)이나 소화 속도가 계획에 못 미쳐 P50이 계획 완료일보다 15일 늦음.","stalled":null,"p50Weeks":5.2,"p50Date":"2027-01-23","p80Weeks":5.3,"p80Date":"2027-01-24","p80Approx":true,"delayDays":15,"delayLabel":"+15일","confidence":"안정 (연속 가동) (CV 0.06) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 100.0 × 1.000 = 100.0 m/주 (N_work 8주(비근로 주간 W5 1주 제외 · 유효 8주) · N_active 8주 · p_active 100.0)","P50 = 잔여 520 ÷ R_eff 100.0 = 5.20주 → 5.2주 → 2027-01-23","P80 = 5.2 × (1 + 0.30 × 0.06) = 5.3주 → 2027-01-24경 (CV 0.06 · α 0.30)","지연일수 = P50 2027-01-23 − 계획 완료 2027-01-08 = +15일","생산성 3면: 계획 114.1 / Net(활성 주간) 100.0 / Gross(작업 가능 주간) 100.0 m/주 · W_qty(계획÷Net) 1.14 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A4020","name":"전기 배관·배선","trade":"전기","zone":"지상","uom":"m","status":"normal","isCritical":false,"plannedTotal":850,"actualTotal":670,"remaining":180,"unitPrice":26000,"plannedAmount":22100000,"actualAmount":17420000,"remainingAmount":4680000,"plannedFinish":"2027-01-08","actualStartWeek":2,"actualStart":"2026-10-26","weekly":[0,0,85,95,0,90,100,105,95,100],"planWeekly":[0,0,75,80,0,85,90,95,100,110],"reportingLagWeeks":[],"sampleN":7,"nActive":7,"duty":1.0,"pActive":95.7,"grossWeeklyRate":95.7,"rEff":95.7,"plannedWeeklyRate":80.4,"wQty":0.84,"cv":0.065,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"W3 착수 후 연속 가동 — CV 0.07 안정, 잔여 1.9주로 계획 완료일 이내.","stalled":null,"p50Weeks":1.9,"p50Date":"2026-12-31","p80Weeks":1.9,"p80Date":"2026-12-31","p80Approx":false,"delayDays":0,"delayLabel":"0일","confidence":"안정 (연속 가동) (CV 0.07) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 95.7 × 1.000 = 95.7 m/주 (N_work 7주(비근로 주간 W5 1주 제외 · 유효 7주) · N_active 7주 · p_active 95.7)","P50 = 잔여 180 ÷ R_eff 95.7 = 1.88주 → 1.9주 → 2026-12-31","P80 = 1.9 × (1 + 0.30 × 0.07) = 1.9주 → 2026-12-31 (CV 0.07 · α 0.30)","계획 완료 2027-01-08 대비 P50 2026-12-31 — 기준 이내(지연 0일)","생산성 3면: 계획 80.4 / Net(활성 주간) 95.7 / Gross(작업 가능 주간) 95.7 m/주 · W_qty(계획÷Net) 0.84 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]},{"id":"A4030","name":"소방설비 배관","trade":"소방","zone":"지하·지상","uom":"m","status":"stalled","isCritical":false,"plannedTotal":510,"actualTotal":90,"remaining":420,"unitPrice":58000,"plannedAmount":29580000,"actualAmount":5220000,"remainingAmount":24360000,"plannedFinish":"2027-01-22","actualStartWeek":5,"actualStart":"2026-11-16","weekly":[0,0,0,0,0,50,40,0,0,0],"planWeekly":[0,0,0,0,0,60,60,70,70,70],"reportingLagWeeks":[],"sampleN":5,"nActive":2,"duty":0.4,"pActive":45.0,"grossWeeklyRate":18.0,"rEff":18.0,"plannedWeeklyRate":53.3,"wQty":1.184,"cv":1.237,"alpha":1.0,"cvLabel":"심한 간헐","reportForm":"P50 · P80 + 정체 스캔 강제 + 최악 시나리오","note":"W6 착수(Actual Start) 후 W8~W10 3주 연속 Δ=0 → 정체(Stalled) 판정, R_eff·잔여 공기 계산에서 제외.","stalled":{"consecutiveZeroWeeks":3,"zeroFromWeek":7,"zeroToWeek":9,"cause":"자재·발주","causeDetail":"소방 배관 자재 입고 지연 — 납기 2027-01-08 예정(확인 필요)","resumeNote":"재개 예상 주 미정 — 자재 입고일 확정 후 조건부 시나리오로만 재산입","riskGrade":"지연 확정 리스크(임계 경로 편입 시)"},"p50Weeks":null,"p50Date":null,"p80Weeks":null,"p80Date":null,"p80Approx":false,"delayDays":null,"confidence":"정체(Stalled) — 예측식 제외, 준공일 미확정","delayLabel":"미확정","calcNotes":["W8·W9·W10 3주 연속 Δ=0 → 2주 컷오프 초과, 정체(Stalled) 판정","정체 Activity는 R_eff·잔여 공기 계산에서 제외 — 0을 넣어 희석하거나 빼서 낙관 예측을 만들지 않음","원인 태그: 자재·발주 — 소방 배관 자재 입고 지연 — 납기 2027-01-08 예정(확인 필요)","재개 조건: 재개 예상 주 미정 — 자재 입고일 확정 후 조건부 시나리오로만 재산입 → 준공일 미확정","잔여 420 m · 지연 확정 리스크(임계 경로 편입 시)"]},{"id":"A4040","name":"스프링클러 배관","trade":"소방","zone":"지상","uom":"m","status":"stalled","isCritical":false,"plannedTotal":445,"actualTotal":65,"remaining":380,"unitPrice":47000,"plannedAmount":20915000,"actualAmount":3055000,"remainingAmount":17860000,"plannedFinish":"2027-01-29","actualStartWeek":6,"actualStart":"2026-11-23","weekly":[0,0,0,0,0,0,35,30,0,0],"planWeekly":[0,0,0,0,0,0,55,60,65,65],"reportingLagWeeks":[],"sampleN":4,"nActive":2,"duty":0.5,"pActive":32.5,"grossWeeklyRate":16.2,"rEff":16.2,"plannedWeeklyRate":46.5,"wQty":1.431,"cv":1.006,"alpha":1.0,"cvLabel":"심한 간헐","reportForm":"P50 · P80 + 정체 스캔 강제 + 최악 시나리오","note":"W7 착수 후 W9~W10 2주 연속 Δ=0 → 정체(Stalled) 판정, 예측식 제외.","stalled":{"consecutiveZeroWeeks":2,"zeroFromWeek":8,"zeroToWeek":9,"cause":"인허가","causeDetail":"소방 설계 변경 승인 대기 — 소방서 협의 2027-01-04 예정","resumeNote":"재개 예상 주 미정 — 승인 완료 후 조건부 시나리오로만 재산입","riskGrade":"지연 확정 리스크(임계 경로 편입 시)"},"p50Weeks":null,"p50Date":null,"p80Weeks":null,"p80Date":null,"p80Approx":false,"delayDays":null,"confidence":"정체(Stalled) — 예측식 제외, 준공일 미확정","delayLabel":"미확정","calcNotes":["W9·W10 2주 연속 Δ=0 → 2주 컷오프 초과, 정체(Stalled) 판정","정체 Activity는 R_eff·잔여 공기 계산에서 제외 — 0을 넣어 희석하거나 빼서 낙관 예측을 만들지 않음","원인 태그: 인허가 — 소방 설계 변경 승인 대기 — 소방서 협의 2027-01-04 예정","재개 조건: 재개 예상 주 미정 — 승인 완료 후 조건부 시나리오로만 재산입 → 준공일 미확정","잔여 380 m · 지연 확정 리스크(임계 경로 편입 시)"]},{"id":"A5010","name":"엘리베이터 설치","trade":"승강기","zone":"코어","uom":"m","status":"normal","isCritical":false,"plannedTotal":620,"actualTotal":425,"remaining":195,"unitPrice":950000,"plannedAmount":589000000,"actualAmount":403750000,"remainingAmount":185250000,"plannedFinish":"2027-01-15","actualStartWeek":2,"actualStart":"2026-10-26","weekly":[0,0,50,60,0,55,65,70,60,65],"planWeekly":[0,0,55,60,0,65,70,70,75,75],"reportingLagWeeks":[],"sampleN":7,"nActive":7,"duty":1.0,"pActive":60.7,"grossWeeklyRate":60.7,"rEff":60.7,"plannedWeeklyRate":53.6,"wQty":0.882,"cv":0.103,"alpha":0.3,"cvLabel":"안정 (연속 가동)","reportForm":"단일 점(P50) + 꼬리 위험 1줄","note":"W3 착수 후 연속 가동 — CV 0.10 안정, 잔여 195m로 계획 완료일 이내.","stalled":null,"p50Weeks":3.2,"p50Date":"2027-01-09","p80Weeks":3.3,"p80Date":"2027-01-10","p80Approx":true,"delayDays":0,"delayLabel":"0일","confidence":"안정 (연속 가동) (CV 0.10) — 단일 점(P50) + 꼬리 위험 1줄","calcNotes":["R_eff = p_active × duty = 60.7 × 1.000 = 60.7 m/주 (N_work 7주(비근로 주간 W5 1주 제외 · 유효 7주) · N_active 7주 · p_active 60.7)","P50 = 잔여 195 ÷ R_eff 60.7 = 3.21주 → 3.2주 → 2027-01-09","P80 = 3.2 × (1 + 0.30 × 0.10) = 3.3주 → 2027-01-10경 (CV 0.10 · α 0.30)","계획 완료 2027-01-15 대비 P50 2027-01-09 — 기준 이내(지연 0일)","생산성 3면: 계획 53.6 / Net(활성 주간) 60.7 / Gross(작업 가능 주간) 60.7 m/주 · W_qty(계획÷Net) 0.88 — duty가 이미 R_eff에 반영되어 W_qty를 R_eff에 다시 곱하지 않음"]}],"projectChart":{"unit":"원","unitLabel":"금액(원) 기준 — 물량 × 물량 단가 가중","totalAmount":2186380000,"actualAmountToDate":1405220000.0,"forecastableRemainingAmount":738940000,"stalledRemainingAmount":42220000,"planRemainingAmount":632160000.0,"p50Weeks":7.6,"p80Weeks":12.5,"p50Date":"2027-02-09","p80Date":"2027-03-15","p80Approx":true,"driverActivityId":"A3010","note":"전체 보기는 UOM이 다른 공종을 합산할 수 없으므로 물량 × 물량 단가(금액, 원)로 가중해 합산한다. 정체(Stalled) 2건의 잔여 금액은 예측 밴드에서 제외(미확정)한다."},"metricHistory":[{"week":"12/11 (W9)","nWork":8,"nActive":5,"duty":0.62,"cv":0.78,"stalled":1,"rEff":95.0,"p50":"2027-02-23","p80":"2027-04-09경","p50Weeks":9.5,"p80Weeks":16.1},{"week":"12/18 (W10·기준일)","nWork":9,"nActive":6,"duty":0.67,"cv":0.71,"stalled":2,"rEff":100.0,"p50":"2027-02-09","p80":"2027-03-15경","p50Weeks":7.6,"p80Weeks":12.5}],"backtest":{"window":"최근 4회 Update (W7–W10) 롤링 백테스트","mape":8.4,"bias":1.9,"threshold":10.0,"verdict":"기준 이내 (MAPE 8.4% ≤ 10%, Bias +1.9%) — 예측 신뢰도 유지(등급 B)","note":"주 단위로 R_eff·CV·P80 폭을 재현한 샘플 값. 편향은 같은 방향 3회 연속 5% 초과 시 경보."},"routes":[{"no":"1","name":"현재 경로 (그대로 진행)","kind":"P6 공정표 논리 기준","finish":"2027-01-15","delta":"기준","deltaTone":"neutral","risk":"논리만 반영 — 간헐(CV 0.71)·정체 2건 미반영. 임계 경로 A3010, Near Critical A3020(여유 3일)"},{"no":"2","name":"현실 예측 (물량·생산성 반영)","kind":"Forecast · 논리 변경 없음","finish":"2027-02-09 (P50) / 2027-03-15경 (P80)","delta":"+25일 / +59일","deltaTone":"warn","risk":"A3010 간헐(CV 0.71, α 0.90) · 정체 2건 준공일 미확정 · A2030·A3020·A4010 생산성 저하"},{"no":"3","name":"추천 우회 (조건부 회복)","kind":"Recovery · 시나리오 검증안(승인 상정)","finish":"2027-01-22","delta":"−21일","deltaTone":"good","risk":"전제: A3010 Zone 1/2 분할 병렬화(FS→SS+8d), 작업면 확보·양중장비 1대 추가·품질 검측 2회 — 승인 전 P6 원본 무변경"}],"checklist":[{"no":1,"action":"1순위 병목 A3010(커튼월 Zone 1) 작업면·자원 확보","basis":"현실 예측 +25일, CV 0.71 간헐","owner":"현장소장","due":"차주 수요일","criteria":"착수 인원·장비 확보 확인","status":"진행"},{"no":2,"action":"정체 2건 원인 확정·재개 계획(A4030 자재, A4040 인허가)","basis":"정체 2건, 재개 예상 주 미정","owner":"공정담당","due":"차주 월요일","criteria":"원인 태그·재개 예상 주 확정","status":"신규"},{"no":3,"action":"A2030·A3020 가동률 회복 확인(duty 0.88 / 0.63)","basis":"P50 +21일 / +17일","owner":"공정담당","due":"매주 금요일","criteria":"duty 0.85 이상 회복","status":"대기"},{"no":4,"action":"표본부족 2건(A3030 3주·A3040 4주) 관측 주수 확보","basis":"N<5, 신뢰도 낮음","owner":"공정담당","due":"차주 금요일","criteria":"N≥5 확보 또는 상위 공종 배율 확정","status":"대기"},{"no":5,"action":"누락 실적 입력 마감(미입력 12건)","basis":"0단계 게이트 주의","owner":"기성담당","due":"매주 목요일","criteria":"미입력 0건","status":"경보"},{"no":6,"action":"추천 우회안(A3010 Zone 1/2 분할 병렬화) 승인 상정","basis":"기대 −21일, 전제 조건 3건","owner":"공정팀장","due":"차주 월요일","criteria":"승인 / 보류 결정","status":"대기"}]}</script>
 <script>
 (function () {
   'use strict';
@@ -658,19 +662,19 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
      헤더 · 요약
   ==================================================================== */
   function renderHeader() {
-    var r = DATA.report, s = DATA.summary;
+    var r = DATA.report, s = DATA.summary, g = DATA.gate;
     document.getElementById('reportTitle').textContent = r.title;
     document.getElementById('projectLine').textContent = r.projectName + ' · ' + r.projectId;
     document.getElementById('brandName').textContent = r.title;
+    var gateCls = (g.status.indexOf('보류') !== -1) ? 'st-danger' : (g.status.indexOf('통과') !== -1 && g.status.indexOf('부분') === -1 ? 'st-ok' : 'st-warn');
     var meta = [
-      ['기준일(Data Date)', r.dataDate + ' (' + dowKr(r.dataDate) + ')'],
-      ['목표 준공일', r.targetFinish],
-      ['Update 주기', r.updateCycle],
-      ['예측 레이어', r.preparedBy + ' · ' + r.specVersion],
-      ['스케줄 옵션', r.scheduleOptions],
-      ['문서번호', r.id]
+      ['기준일', r.dataDate + ' (' + dowKr(r.dataDate) + ')'],
+      ['목표일', r.targetFinish],
+      ['게이트', '<span class="badge ' + gateCls + '">' + esc(g.status) + '</span>'],
+      ['버전', r.specVersion],
+      ['문서', r.id]
     ];
-    $('#metaRow').innerHTML = meta.map(function (m) { return '<span>' + esc(m[0]) + ' <b>' + esc(m[1]) + '</b></span>'; }).join('');
+    $('#metaRow').innerHTML = meta.map(function (m) { return '<span>' + esc(m[0]) + ' <b>' + m[1] + '</b></span>'; }).join('');
     if (r.isSample) {
       var sn = $('#sampleNote');
       sn.hidden = false;
@@ -680,57 +684,62 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
     $('#printSub').textContent = r.projectName + ' · ' + r.projectId + ' · Data Date ' + r.dataDate;
     $('#printMeta').innerHTML = esc(r.specVersion) + '<br>Data Date ' + esc(r.dataDate) + (r.isSample ? ' · 샘플 데이터' : '');
     $('#reportFoot').innerHTML =
-      '<b>' + esc(r.title) + '</b> · ' + esc(r.projectName) + ' · Data Date ' + esc(r.dataDate) + ' · ' + esc(r.specVersion) + '<br>' +
-      '예측치는 P50~P80 전망치이며 P6 확정 준공일이 아닙니다. · 단일 파일(Standalone HTML) · 외부 CDN·네트워크 무의존 · 생성 도구: p6-interactive-report' +
+      '<b>' + esc(r.title) + '</b> · ' + esc(r.projectName) + ' · Data Date ' + esc(r.dataDate) + ' · ' + esc(r.specVersion) +
+      ' · 예측치는 P50~P80 전망치이며 P6 확정 준공일이 아닙니다. · 단일 파일(Standalone HTML) · 외부 CDN 무의존 · p6-interactive-report' +
       (r.isSample ? ' · <b>샘플 데이터(검증용)</b>' : '');
-    $('#printFoot').textContent = '본 보고서의 예측치는 P50~P80 전망치이며 확정 준공일이 아닙니다. 스킬 버전 ' + r.specVersion + ' · Data Date ' + r.dataDate + (r.isSample ? ' · 샘플 데이터' : '');
+    $('#printFoot').textContent = '예측치는 P50~P80 전망치이며 확정 준공일이 아닙니다. ' + r.specVersion + ' · Data Date ' + r.dataDate + (r.isSample ? ' · 샘플 데이터' : '');
     $('#eyebrow').textContent = 'P6 NAVIGATION FORECAST REPORT · ' + (r.specVersion || '');
   }
 
+  function signedDays(d) { return (d > 0 ? '+' : '') + d + '일'; }
+
   function renderSummary() {
-    var s = DATA.summary, r = DATA.report, g = DATA.gate, c = s.counts, inter = s.intermittent;
+    var s = DATA.summary, r = DATA.report, g = DATA.gate, c = s.counts, inter = s.intermittent, pc = DATA.projectChart;
     var gold = ACT_BY_ID[inter.activityId] || { uom: '' };
-    var gateCls = (g.status.indexOf('보류') !== -1) ? 'st-danger' : (g.status.indexOf('통과') !== -1 && g.status.indexOf('부분') === -1 ? 'st-ok' : 'st-warn');
+    var amtPct = pc.totalAmount ? (pc.actualAmountToDate / pc.totalAmount * 100) : 0;
+    var cvCnt = DATA.activities.filter(function (a) { return a.status !== 'completed' && a.cv >= 0.5; }).length;
+
+    $('#verdictLine').innerHTML = '현행 속도(R_eff ' + num(inter.rEff) + ' ' + esc(gold.uom) + '/주)로는 <b>P50 ' + esc(s.projectP50Date) + ' · P80 ' + esc(s.projectP80Date) + (s.projectP80Approx ? '경' : '') + '</b> — 목표 ' + esc(s.targetFinish) + ' 대비 <b>' + signedDays(s.delayVsBaselineP50Days) + ' / ' + signedDays(s.delayVsBaselineP80Days) + '</b>' +
+      (c.stalled ? ' · 정체 ' + c.stalled + '건은 준공일 <b>미확정</b>' : '');
 
     var html = '';
-    html += '<div class="card kpi accent-navy">' +
-      '<div class="kpi-label">기준일 (Data Date)</div>' +
-      '<div class="kpi-value">' + esc(r.dataDate) + ' <span class="unit">(' + dowKr(r.dataDate) + ')</span></div>' +
-      '<div class="kpi-sub">' + esc(r.updateCycle) + '<br>0단계 게이트 <span class="badge ' + gateCls + '">' + esc(g.status) + '</span></div>' +
-      '</div>';
     html += '<div class="card kpi accent-amber">' +
-      '<div class="kpi-label">프로젝트 예상 완료 — 현실 예측</div>' +
+      '<div class="kpi-label">프로젝트 예상 완료 — P50 / P80</div>' +
       '<div class="kpi-value"><span class="kpi-tag">P50</span>' + esc(s.projectP50Date) + '</div>' +
       '<div class="kpi-value sub-value"><span class="kpi-tag amber">P80</span>' + esc(s.projectP80Date) + (s.projectP80Approx ? '경' : '') + '</div>' +
-      '<div class="kpi-sub">목표·계획 ' + esc(s.targetFinish) + ' 대비 <b>+' + s.delayVsBaselineP50Days + '일 / +' + s.delayVsBaselineP80Days + '일</b><br>' +
-      '지배 공정 ' + esc(s.driverActivityId) + ' ' + esc(s.driverActivityName) + '</div>' +
+      '<div class="kpi-sub">지배 공정 ' + esc(s.driverActivityId) + ' · P50 ' + n1(s.projectP50Weeks) + '주 / P80 ' + n1(s.projectP80Weeks) + '주</div>' +
+      '</div>';
+    html += '<div class="card kpi accent-navy">' +
+      '<div class="kpi-label">목표·계획 대비 차이</div>' +
+      '<div class="kpi-value">' + signedDays(s.delayVsBaselineP50Days) + ' <span class="unit">P50</span></div>' +
+      '<div class="kpi-value sub-value">' + signedDays(s.delayVsBaselineP80Days) + ' <span class="unit">P80</span></div>' +
+      '<div class="kpi-sub">목표·계획 ' + esc(s.targetFinish) + ' · 차이 양수 = 지연</div>' +
       '</div>';
     html += '<div class="card kpi accent-blue">' +
-      '<div class="kpi-label">실효 주간 생산성(R_eff) — ' + esc(inter.activityId) + '</div>' +
-      '<div class="kpi-value">R_eff ' + num(inter.rEff) + ' <span class="unit">' + esc(gold.uom) + '/주</span></div>' +
-      '<div class="kpi-sub">N_work ' + inter.nWork + '주' + (nwLabelText() ? ' <span class="muted">(' + nwLabelText() + ')</span>' : '') + ' · N_active ' + inter.nActive + '주 · 가동률 ' + n2(inter.duty) + '<br>' +
-      'p_active ' + num(inter.pActive) + ' · CV ' + n2(inter.cv) + ' (α ' + n2(inter.alpha) + ')' +
-      (inter.p50Weeks ? ' · P50 ' + n1(inter.p50Weeks) + '주 / P80 ' + n1(inter.p80Weeks) + '주' : '') + '</div>' +
+      '<div class="kpi-label">금액 진도 — 실적 ÷ 계획 (물량 × 물량 단가)</div>' +
+      '<div class="kpi-value">' + n1(amtPct) + '<span class="unit">%</span></div>' +
+      '<div class="kpi-sub">실적 <b>' + num(Math.round(pc.actualAmountToDate)) + ' 원</b> / 계획 ' + num(pc.totalAmount) + ' 원<br>잔여 ' + num(Math.round(pc.forecastableRemainingAmount)) + ' 원(예측 대상) · R_eff ' + num(inter.rEff) + ' ' + esc(gold.uom) + '/주</div>' +
       '</div>';
     html += '<div class="card kpi accent-red">' +
-      '<div class="kpi-label">경보 현황 — 무실적 정체(Stalled) · 지연</div>' +
-      '<div class="kpi-value mid">무실적 정체(Stalled) ' + c.stalled + '</div>' +
-      '<div class="kpi-sub">지연 ' + c.delay + '건 · 표본부족 N&lt;5 ' + c.lowSample + ' · 정상 ' + c.normal + ' · 완료 ' + c.completed + '<br>전체 ' + c.total + '개 공정 · CV≥0.5 ' +
-      DATA.activities.filter(function (a) { return a.status !== 'completed' && a.cv >= 0.5; }).length + '건(정체 포함)</div>' +
+      '<div class="kpi-label">경보 — 무실적 정체(Stalled) · 지연</div>' +
+      '<div class="kpi-value mid">정체 ' + c.stalled + ' · 지연 ' + c.delay + '</div>' +
+      '<div class="kpi-sub">표본부족 N&lt;5 ' + c.lowSample + ' · 정상 ' + c.normal + ' · 완료 ' + c.completed + ' · 전체 ' + c.total + '공정<br>CV≥0.5 ' + cvCnt + '건(정체 포함)</div>' +
       '</div>';
     $('#kpiGrid').innerHTML = html;
 
     var nwFoot = document.getElementById('nwFootNote');
-    if (nwFoot && nwLabelText()) nwFoot.textContent = '비근로 주간은 시계열 ' + HIST_N + '개 값에 NW로 표시되며, N_work·CV 계산에서는 제외합니다(' + nwLabelText() + ').';
+    if (nwFoot && nwLabelText()) nwFoot.textContent = '비근로 주간은 시계열 ' + HIST_N + '개 값에 NW로 표시되며 N_work·CV에서 제외합니다(' + nwLabelText() + ').';
 
-    $('#summarySub').textContent = '기준일 ' + r.dataDate + ' · ' + r.updateCycle + ' · ' + r.specVersion;
-    $('#gateLine').innerHTML = '<b>0단계 게이트</b> <span class="badge ' + gateCls + '">' + esc(g.status) + '</span> <span>' + esc(g.summary) + '</span>';
+    $('#summarySub').textContent = 'Data Date ' + r.dataDate + ' · ' + r.specVersion;
 
-    var iconMap = { danger: '!', warn: '△', info: 'i' };
-    $('#alertList').innerHTML = (s.alerts || []).map(function (al) {
-      return '<div class="alert ' + esc(al.level) + '"><span class="a-icon">' + (iconMap[al.level] || '·') + '</span>' +
-        '<div><span class="a-title">' + esc(al.title) + '</span><span class="a-detail">' + esc(al.detail) + '</span></div></div>';
-    }).join('');
+    var al = s.alerts || [];
+    if (al.length) {
+      var hasDanger = al.some(function (x) { return x.level === 'danger'; });
+      var hasWarn = al.some(function (x) { return x.level === 'warn'; });
+      var alEl = $('#alertLine');
+      alEl.className = 'alert-line ' + (hasDanger ? 'danger' : (hasWarn ? 'warn' : ''));
+      alEl.innerHTML = '<b>경보</b> — ' + al.map(function (x) { return esc(x.title); }).join(' · ');
+    }
 
     $('#formulaLine').innerHTML = '<span class="fl-tag">◆</span> ' + esc(inter.line);
 
@@ -852,16 +861,18 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
     var isDone = a.status === 'completed', isStall = a.status === 'stalled';
     var pctDone = a.plannedTotal ? Math.round(a.actualTotal / a.plannedTotal * 100) : 0;
     var nwT = activityNWText(a);
-    var h = '<tr class="detail-row" id="detail-' + esc(a.id) + '"' + (state.open[a.id] ? '' : ' hidden') + '><td colspan="9"><div class="detail">';
+    var h = '<tr class="detail-row" id="detail-' + esc(a.id) + '"' + (state.open[a.id] ? '' : ' hidden') + '><td colspan="7"><div class="detail">';
     h += '<div class="detail-grid">';
 
     h += '<div class="dblock"><h4>물량 · 일정</h4><dl class="dl">' +
       drow('계획 물량', esc(num(a.plannedTotal)) + ' ' + esc(a.uom)) +
       drow('누적 실적', esc(num(a.actualTotal)) + ' ' + esc(a.uom) + ' (' + pctDone + '%)') +
       drow('잔여 물량', '<b>' + esc(num(a.remaining)) + ' ' + esc(a.uom) + '</b>') +
+      drow('물량 단가', esc(num(a.unitPrice)) + ' 원/' + esc(a.uom)) +
+      drow('계획 금액', esc(num(Math.round(a.plannedAmount))) + ' 원') +
+      drow('잔여 금액', '<b>' + esc(num(Math.round(a.remainingAmount))) + ' 원</b>') +
       drow('계획 완료', esc(a.plannedFinish)) +
       drow('실제 착수', 'W' + (a.actualStartWeek + 1) + ' · ' + esc(a.actualStart)) +
-      drow('계획 공수', esc(num(a.plannedManHours)) + ' MH') +
       '</dl></div>';
 
     h += '<div class="dblock"><h4>주간 통계 (V3.1)</h4><dl class="dl">' +
@@ -928,11 +939,8 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
       '<div><div class="cell-id">' + esc(a.id) + '</div><div class="cell-name">' + esc(a.name) + '</div>' +
       '<div class="cell-meta">' + esc(a.trade) + ' · ' + esc(a.zone) + ' · ' + esc(a.uom) + badgesHTML(a) + '</div></div></div></td>';
     h += '<td><span class="badge ' + sm.cls + '">' + esc(sm.label) + '</span></td>';
-    h += '<td class="num"><b>' + num(a.remaining) + '</b> <span class="u">' + esc(a.uom) + '</span></td>';
-    h += '<td class="num">' + (isDone || isStall ? '<span class="muted">—</span>' : '<b>' + n1(a.rEff) + '</b> <span class="u">' + esc(a.uom) + '/주</span>') + '</td>';
-    h += '<td class="num">' + (isDone ? '<span class="muted">—</span>' : '<span class="' + (a.cv >= 0.5 ? 'cv-hi' : '') + '">' + n2(a.cv) + '</span>') + '</td>';
-    var nwT = activityNWText(a);
-    h += '<td class="num">' + a.sampleN + '주' + (a.status === 'low_sample' ? ' <span class="tag n5">한계</span>' : '') + (nwT ? '<div class="cell-sub">(' + nwT + ')</div>' : '') + '</td>';
+    h += '<td class="num"><b>' + num(a.remaining) + '</b> <span class="u">' + esc(a.uom) + '</span><div class="cell-sub">' + num(Math.round(a.remainingAmount)) + ' 원</div></td>';
+    h += '<td class="num">' + (isDone ? '<span class="muted">—</span>' : (isStall ? '<span class="muted">—</span><div class="cell-sub">CV ' + n2(a.cv) + '</div>' : '<b>' + n1(a.rEff) + '</b> <span class="u">' + esc(a.uom) + '/주</span><div class="cell-sub">CV ' + n2(a.cv) + '</div>')) + '</td>';
     h += '<td class="num">' + p50Cell(a) + '</td>';
     h += '<td class="num">' + p80Cell(a) + '</td>';
     h += '<td class="num">' + delayCell(a) + '</td>';
@@ -946,7 +954,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
     var body = $('#actBody');
     $('#tableCount').textContent = '표시 ' + list.length + ' / ' + DATA.activities.length + '건';
     if (!list.length) {
-      body.innerHTML = '<tr class="empty-row"><td colspan="9">조건에 맞는 공정이 없습니다. 검색어나 상태 필터를 바꿔 보세요.</td></tr>';
+      body.innerHTML = '<tr class="empty-row"><td colspan="7">조건에 맞는 공정이 없습니다. 검색어나 상태 필터를 바꿔 보세요.</td></tr>';
       return;
     }
     body.innerHTML = list.map(rowHTML).join('');
@@ -994,7 +1002,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
   /* ====================================================================
      03 차트 — 순수 인라인 SVG + 툴팁
   ==================================================================== */
-  var CH = { W: 960, H: 430, L: 64, R: 20, T: 30, B: 54 };
+  var CH = { W: 960, H: 300, L: 56, R: 14, T: 20, B: 38 };
 
   function niceMax(v) {
     if (!(v > 0)) return 1;
@@ -1006,18 +1014,23 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
     for (var i = 0; i < steps.length; i++) { if (f <= steps[i] + 1e-9) { nf = steps[i]; break; } }
     return nf * base;
   }
-  function tickLabel(v) {
+  function tickLabel(v, unit) {
+    if (unit === '원') {
+      if (v >= 100000000) { var e = v / 100000000; return (Math.round(e * 10) / 10) + '억'; }
+      if (v >= 10000) { var m = v / 10000; return (Math.round(m * 10) / 10) + '만'; }
+      return num(Math.round(v));
+    }
     if (v >= 10000) { var k = v / 1000; return (Math.round(k * 10) / 10) + 'k'; }
     return num(Math.round(v));
   }
   function fmtQty(v, unit) {
-    if (unit === 'MH') return num(Math.round(v)) + ' MH';
+    if (unit === '원') return num(Math.round(v)) + ' 원';
     return num(Math.round(v * 10) / 10) + ' ' + unit;
   }
 
   function buildChartSelect() {
     var sel = $('#chartSelect');
-    var opts = '<option value="__all__">전체 — 공수(MH) 기준 (획득 공수 EV)</option>';
+    var opts = '<option value="__all__">전체 — 금액(원) 기준 (물량 × 물량 단가)</option>';
     DATA.activities.forEach(function (a) {
       var sm = STATUS[a.status] || { label: a.status };
       opts += '<option value="' + esc(a.id) + '">' + esc(a.id + ' ' + a.name + ' · ' + sm.label + ' (' + a.uom + ')') + '</option>';
@@ -1036,7 +1049,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
       var pc = DATA.projectChart;
       for (i = 0; i < HIST_N; i++) { hist.push(0); planHist.push(0); }
       DATA.activities.forEach(function (x) {
-        var f = x.plannedManHours / x.plannedTotal;
+        var f = x.unitPrice;
         for (var j = 0; j < HIST_N; j++) { hist[j] += x.weekly[j] * f; planHist[j] += x.planWeekly[j] * f; }
         var remPlan = x.plannedTotal - sum(x.planWeekly);
         if (remPlan > 0) {
@@ -1046,11 +1059,11 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
         }
       });
       out.hasForecast = true;
-      out.base = pc.earnedToDate; out.rem = pc.forecastableRemaining;
-      out.p50w = pc.p50Weeks; out.p80w = pc.p80Weeks; out.yTotal = pc.totalManHours;
-      out.unit = 'MH'; out.unitLabel = 'MH (획득 공수)';
+      out.base = pc.actualAmountToDate; out.rem = pc.forecastableRemainingAmount;
+      out.p50w = pc.p50Weeks; out.p80w = pc.p80Weeks; out.yTotal = pc.totalAmount;
+      out.unit = '원'; out.unitLabel = '금액(원) — 물량 × 물량 단가';
       out.p50Date = pc.p50Date; out.p80Date = pc.p80Date; out.p80Approx = pc.p80Approx;
-      out.stalledNote = '정체(Stalled) 잔여 공수 ' + num(Math.round(pc.stalledRemaining)) + ' MH는 예측 밴드에서 제외(미확정)';
+      out.stalledNote = '정체(Stalled) 잔여 금액 ' + num(Math.round(pc.stalledRemainingAmount)) + ' 원은 예측 밴드에서 제외(미확정)';
     } else {
       hist = a.weekly.slice(); planHist = a.planWeekly.slice();
       out.isStalled = a.status === 'stalled'; out.isCompleted = a.status === 'completed';
@@ -1112,7 +1125,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
     for (var g = 0; g <= 4; g++) {
       var v = yMax * g / 4, yy = sy(v);
       s.push('<line x1="' + L + '" y1="' + yy + '" x2="' + (L + plotW) + '" y2="' + yy + '" stroke="' + (g === 0 ? '#94a3b8' : '#e2e8f0') + '" stroke-width="' + (g === 0 ? 1.2 : 1) + '"/>');
-      s.push('<text x="' + (L - 8) + '" y="' + (yy + 3.5) + '" text-anchor="end" font-size="10.5" fill="#64748b">' + tickLabel(v) + '</text>');
+      s.push('<text x="' + (L - 8) + '" y="' + (yy + 3.5) + '" text-anchor="end" font-size="10.5" fill="#64748b">' + tickLabel(v, S.unit) + '</text>');
     }
     s.push('<text x="' + L + '" y="' + (T - 12) + '" font-size="11" fill="#64748b">단위: ' + esc(S.unitLabel) + '</text>');
 
@@ -1221,8 +1234,8 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
     var sumEl = $('#chartSummary'), noteEl = $('#chartUnitNote');
     if (!S.a) {
       var pc2 = DATA.projectChart;
-      sumEl.innerHTML = '<b>전체</b> — ' + esc(pc2.unitLabel) + ' · 계획 공수 <b>' + num(pc2.totalManHours) + ' MH</b> · 누적 획득 <b>' + num(Math.round(pc2.earnedToDate)) + ' MH</b>' +
-        ' · 예측 대상 잔여 <b>' + num(Math.round(pc2.forecastableRemaining)) + ' MH</b> · 정체 제외 <b>' + num(Math.round(pc2.stalledRemaining)) + ' MH</b>' +
+      sumEl.innerHTML = '<b>전체</b> — ' + esc(pc2.unitLabel) + ' · 계획 금액 <b>' + num(pc2.totalAmount) + ' 원</b> · 누적 실적 금액 <b>' + num(Math.round(pc2.actualAmountToDate)) + ' 원</b>' +
+        ' · 예측 대상 잔여 <b>' + num(Math.round(pc2.forecastableRemainingAmount)) + ' 원</b> · 정체 제외 <b>' + num(Math.round(pc2.stalledRemainingAmount)) + ' 원</b>' +
         ' · P50 <b>' + pc2.p50Date + '</b>(' + n1(pc2.p50Weeks) + '주) · P80 <b>' + pc2.p80Date + (pc2.p80Approx ? '경' : '') + '</b>(' + n1(pc2.p80Weeks) + '주) · 지배 ' + esc(pc2.driverActivityId);
       noteEl.textContent = pc2.note;
     } else {
@@ -1236,9 +1249,9 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
           ' · P50 <b>' + esc(a.p50Date) + '</b>(' + n1(a.p50Weeks) + '주) · P80 <b>' + esc(a.p80Date) + (a.p80Approx ? '경' : '') + '</b>(' + n1(a.p80Weeks) + '주)' +
           ' · CV <b>' + n2(a.cv) + '</b> (α ' + n2(a.alpha) + ') · ' + (a.delayDays > 0 ? '지연 <b>+' + a.delayDays + '일</b>' : '지연 0일');
       }
-      var baseNote = '막대 = 주간 실적(Δ_w), 실선 = 누적 실적, 점선 = 계획 누적. Data Date 이후 밴드는 잔여 물량을 R_eff(P50)와 완화 계수 P80으로 선형 소화한다는 가정의 예측 구간이다. NW = 비근로 주간(W5, N_work·CV 계산 제외).';
-      if (a.status === 'low_sample') baseNote += ' 표본 한계 N=' + a.sampleN + '주(<5) — 예측값은 상위 공종 평균 배율을 혼합한 참고치다.';
-      if (a.reportingLagWeeks && a.reportingLagWeeks.length) baseNote += ' Reporting Lag 1주 유예·재분배 주간: ' + a.reportingLagWeeks.map(function (ix) { return 'W' + (ix + 1); }).join(', ') + '.';
+      var baseNote = '막대 주간 실적 · 실선 누적 실적 · 점선 계획 누적 · 밴드는 잔여 금액을 R_eff(P50)·P80으로 선형 소화한 예측 구간. NW = 비근로 주간.';
+      if (a.status === 'low_sample') baseNote += ' 표본한계 N=' + a.sampleN + '주(<5) — 참고치.';
+      if (a.reportingLagWeeks && a.reportingLagWeeks.length) baseNote += ' Reporting Lag 유예: ' + a.reportingLagWeeks.map(function (ix) { return 'W' + (ix + 1); }).join(', ') + '.';
       noteEl.textContent = baseNote;
     }
     // 툴팁 닫기
@@ -1507,6 +1520,7 @@ W_qty    = 계획 생산성 ÷ 실적 생산성       # active week 생산성에
     renderTable();
     renderEvidence();
     buildChartSelect();
+    var csub = document.getElementById('chartSub'); if (csub) csub.textContent = '전체 보기 = 물량 × 물량 단가(금액) 기준';
     renderChart();
     bindEvents();
     bindPrint();
