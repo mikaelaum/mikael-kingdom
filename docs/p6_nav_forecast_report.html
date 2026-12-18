@@ -318,17 +318,19 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   .toolbar{display:none !important}
   .table-wrap{overflow:visible}
   .table-gloss{font-size:7pt;padding:4px 6px}
-  table.act{min-width:0;width:100%;font-size:7.6pt}
+  table.act{min-width:0;width:100%;font-size:6.1pt}
   table.act thead{display:table-header-group}
   table.act tr{break-inside:avoid;page-break-inside:avoid}
-  table.act thead th{font-size:6.9pt}
-  .th-sort{padding:3px 4px}
-  td{padding:3px 4px}
+  table.act thead th{font-size:5.8pt}
+  table.act .badge{font-size:5.7pt;padding:0 3px}
+  .cell-name{font-size:6.3pt}
+  .th-sort{padding:2px 2px}
+  td{padding:2px 2px}
   .th-sort .arrow{display:none}
-  .cell-id{font-size:7pt}
-  .cell-meta,.cell-sub,.u{font-size:6.8pt}
+  .cell-id{font-size:5.8pt}
+  .cell-meta,.cell-sub,.u{font-size:5.4pt}
   .row-toggle{display:none}
-  .tag{font-size:6.4pt;margin-left:2px}
+  .tag{font-size:5pt;margin-left:2px;padding:0 2px}
   tr.detail-row{display:none !important}
   .table-foot{font-size:7pt;padding:4px 6px}
   .chart-card{padding:6px 8px;break-inside:avoid;page-break-inside:avoid}
@@ -443,7 +445,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
           <caption class="chart-live">공정별 계획·실적 물량·금액, 계획·실적 공정률, 주간 평균 속도, 원래 계획 완료일·예상 완료일·차이, 진행 멈춤 상태 표. 행을 누르면 계산 근거가 펼쳐집니다.</caption>
           <thead>
             <tr>
-              <th scope="col" data-key="id"><button type="button" class="th-sort" data-sort="id">공정 (Activity) <span class="arrow">▲</span></button></th>
+              <th scope="col" data-key="id"><button type="button" class="th-sort" data-sort="id">공정 <span class="arrow">▲</span></button></th>
               <th scope="col" data-key="status"><button type="button" class="th-sort" data-sort="status">상태 <span class="arrow">▲</span></button></th>
               <th scope="col" class="num" data-key="planned"><button type="button" class="th-sort" data-sort="planned">계획 물량 · 금액 <span class="arrow">▲</span></button></th>
               <th scope="col" class="num" data-key="remaining"><button type="button" class="th-sort" data-sort="remaining">실적 / 잔여 <span class="arrow">▲</span></button></th>
