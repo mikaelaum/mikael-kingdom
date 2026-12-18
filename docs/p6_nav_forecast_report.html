@@ -274,13 +274,11 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   .print-only{display:block !important}
   .page{max-width:none;padding:0;margin:0}
   .report-head{padding:0 0 4px}
-  .eyebrow{font-size:7.6pt}
-  h1{font-size:18pt;margin:1px 0 2px}
-  .project-line{font-size:10.2pt;margin-bottom:5px}
+  .report-head .eyebrow,.report-head h1,.report-head .project-line{display:none}  /* 인쇄 머리글(#printHead)과 중복 방지 */
   .meta-row{font-size:8.2pt;gap:3px 12px}
   .sample-note{font-size:7.8pt;padding:2px 6px;margin-top:5px}
   .section{margin-top:12px;scroll-margin-top:0}
-  .sec-head{margin-bottom:5px}
+  .sec-head{margin-bottom:5px;break-after:avoid;page-break-after:avoid}
   .sec-title{font-size:11.5pt}
   .sec-num{font-size:8pt}
   .sec-sub{font-size:8pt}
