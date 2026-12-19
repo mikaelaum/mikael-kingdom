@@ -75,7 +75,7 @@ button,input,select{font-family:inherit}
 
 /* ---------- layout ---------- */
 .page{max-width:1320px;margin:0 auto;padding:0 22px 44px}
-.report-head{padding:30px 4px 6px}
+.report-head{padding:24px 4px 4px}
 h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-0.03em;font-weight:800}
 .date-line{font-size:15.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sample-pill{display:inline-flex;align-items:center;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);font-size:13px;font-weight:700;padding:2px 11px;border-radius:999px;line-height:1.6}
@@ -97,8 +97,8 @@ h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-0.03em;font-wei
 .card::before,.acc::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98) 14%,rgba(190,226,255,.96) 48%,rgba(255,255,255,.98) 84%,transparent);pointer-events:none}
 
 /* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
-.hero-card{padding:22px 24px 20px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.hero-card{padding:20px 22px 18px;display:flex;flex-direction:column;gap:11px;min-width:0;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
 .hero-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 18px 38px rgba(15,23,42,.12),0 44px 84px rgba(59,130,246,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
 .hero-verdict{grid-column:span 5}
 .hero-timeline{grid-column:span 7}
@@ -144,9 +144,9 @@ h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-0.03em;font-wei
 .tl-note{font-size:13px;color:var(--muted);font-weight:600}
 
 /* priority list */
-.prio-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.prio-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .prio-item{display:flex;flex-direction:column;gap:3px}
-.prio-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.62);border-radius:14px;padding:8px 12px;cursor:pointer;color:var(--ink);transition:background .2s,transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.prio-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.62);border-radius:14px;padding:6px 12px;cursor:pointer;color:var(--ink);transition:background .2s,transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
 .prio-row:hover{background:#fff;transform:translateY(-1px);box-shadow:0 8px 18px rgba(15,23,42,.10)}
 .prio-rank{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#2b2b2f,#111113);color:#fff;font-family:var(--mono);font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.2)}
 .prio-main{display:flex;flex-direction:column;min-width:0;flex:1}
@@ -156,7 +156,7 @@ h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-0.03em;font-wei
 .prio-nf{flex:0 0 auto;text-align:right;white-space:nowrap;line-height:1.15}
 .prio-nf b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .prio-nf span{font-size:12.5px;color:var(--muted);font-weight:700;display:block}
-.prio-action{font-size:13px;color:var(--ink-2);padding-left:42px;line-height:1.45}
+.prio-action{font-size:12.5px;color:var(--ink-2);padding-left:42px;line-height:1.4}
 .prio-action b{font-weight:800;color:var(--ink)}
 .prio-foot{margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .link-btn{appearance:none;border:0;background:var(--danger-bg);border:1px solid var(--danger-line);color:var(--danger);font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:999px;cursor:pointer}
@@ -176,8 +176,7 @@ h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-0.03em;font-wei
 .hbar-row.adopt .hbar-fill{background:linear-gradient(90deg,#5eead4,#10b981 55%,#059669)}
 .hbar-row.backup .hbar-fill{background:linear-gradient(90deg,#93c5fd,#60a5fa 55%,#3b82f6)}
 .hbar-row.impossible .hbar-fill{background:repeating-linear-gradient(135deg,#cbd5e1 0 5px,#e2e8f0 5px 10px);width:6px !important}
-.hbar-ref{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
-.hbar-ref::after{content:"";position:absolute;left:50%;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.hbar-ref{position:absolute;top:-3px;bottom:-3px;width:2px;background:repeating-linear-gradient(180deg,var(--ink) 0 4px,transparent 4px 7px);border-radius:2px;transform:translateX(-1px);opacity:.75}
 
 /* badges & states */
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.6}
@@ -895,7 +894,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     ];
     rows.forEach(function (r) {
       var cy = r.y + r.hgt / 2;
-      s += '<text x="4" y="' + (cy + 4.5) + '" font-size="13.5" font-weight="800" fill="#3a3a3c">' + esc(r.label) + '</text>';
+      s += '<text x="4" y="' + (cy + 5) + '" font-size="14.5" font-weight="800" fill="#3a3a3c">' + esc(r.label) + '</text>';
       // track
       s += '<rect x="' + X0 + '" y="' + r.y + '" width="' + (X1 - X0) + '" height="' + r.hgt + '" rx="' + (r.hgt / 2) + '" fill="rgba(15,23,42,.06)"/>';
       var wpx = Math.max(3, X(r.wd) - X0);
@@ -906,9 +905,9 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
         var mid = ox + ow / 2;
         var txt = '+' + num(gap) + ' 작업일';
         if (ow >= 54) {
-          s += '<text x="' + mid + '" y="' + (r.y - 6) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c4161c">' + esc(txt) + '</text>';
+          s += '<text x="' + mid + '" y="' + (r.y - 6) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c4161c">' + esc(txt) + '</text>';
         } else {
-          s += '<text x="' + X(fcWd) + '" y="' + (r.y - 6) + '" text-anchor="end" font-size="12.5" font-weight="800" fill="#c4161c">' + esc(txt) + '</text>';
+          s += '<text x="' + X(fcWd) + '" y="' + (r.y - 6) + '" text-anchor="end" font-size="13.5" font-weight="800" fill="#c4161c">' + esc(txt) + '</text>';
         }
       }
       if (r.key === 'rec' && recGap > 0) {
@@ -918,14 +917,14 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
       var lx = Math.min(X1 + 6, X(r.wd) + 8);
       var anchor = (lx > X1 - 30) ? 'end' : 'start';
       var full = r.val + (r.key === 'rec' ? (recGap > 0 ? ' · ' + num(recGap) + '일 남음' : ' · 충족') : (r.key === 'cur' && gap > 0 ? ' · +' + num(gap) + '일' : ''));
-      if (anchor === 'end') s += '<text x="' + (X1 - 4) + '" y="' + (cy + 4.5) + '" text-anchor="end" font-size="13" font-weight="800" fill="' + r.ink + '">' + esc(full) + '</text>';
-      else s += '<text x="' + lx + '" y="' + (cy + 4.5) + '" font-size="13" font-weight="800" fill="' + r.ink + '">' + esc(full) + '</text>';
+      if (anchor === 'end') s += '<text x="' + (X1 - 4) + '" y="' + (cy + 5) + '" text-anchor="end" font-size="14" font-weight="800" fill="' + r.ink + '">' + esc(full) + '</text>';
+      else s += '<text x="' + lx + '" y="' + (cy + 5) + '" font-size="14" font-weight="800" fill="' + r.ink + '">' + esc(full) + '</text>';
     });
 
-    // 기준일 세로선
+    // 기준일 세로선 + 라벨(위쪽)
     var x0 = X(0);
-    s += '<line x1="' + x0 + '" y1="20" x2="' + x0 + '" y2="' + 132 + '" stroke="rgba(15,23,42,.35)" stroke-width="1.5" stroke-dasharray="3 3"/>';
-    s += '<text x="' + (x0 + 5) + '" y="' + 148 + '" font-size="11.5" font-weight="700" fill="#6e6e73">기준일 ' + mmdd(R.dataDate) + '</text>';
+    s += '<line x1="' + x0 + '" y1="24" x2="' + x0 + '" y2="' + 132 + '" stroke="rgba(15,23,42,.35)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<text x="' + (x0 + 5) + '" y="' + 17 + '" font-size="12" font-weight="800" fill="#6e6e73">기준일 ' + mmdd(R.dataDate) + '</text>';
 
     // 축
     s += '<line x1="' + X0 + '" y1="132" x2="' + X1 + '" y2="132" stroke="rgba(15,23,42,.16)" stroke-width="1.5"/>';
@@ -933,10 +932,10 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     for (var wd = 0; wd <= maxWd; wd += stepWd) {
       var xx = X(wd);
       s += '<line x1="' + xx + '" y1="132" x2="' + xx + '" y2="138" stroke="rgba(15,23,42,.25)" stroke-width="1.2"/>';
-      s += '<text x="' + xx + '" y="154" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8e8e93">' + wd + '</text>';
+      s += '<text x="' + xx + '" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#8e8e93">' + wd + '</text>';
     }
     var lastX = X(maxWd);
-    s += '<text x="' + (Math.min(X1, lastX + 24)) + '" y="154" text-anchor="end" font-size="11.5" font-weight="600" fill="#8e8e93">작업일</text>';
+    s += '<text x="' + (Math.min(X1, lastX + 34)) + '" y="154" text-anchor="end" font-size="12" font-weight="600" fill="#8e8e93">작업일</text>';
     s += '</svg>';
 
     var h = '<div class="hero-head"><span class="hero-title">일정 비교 — 목표일 vs 현재 예상 vs 복구 후</span><span class="hero-meta">가로축 = 기준일 ' + mmdd(R.dataDate) + '부터 작업일 수(주말·공휴일 제외)</span></div>';
@@ -1025,7 +1024,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
       var sv = SCEN_VERDICT[sc.verdict] || SCEN_VERDICT.backup;
       var days = Number(sc.recoveryDays || 0);
       var w = sc.verdict === 'impossible' ? 0 : clamp(days / maxScale * 100, 0, 100);
-      var valTxt = sc.verdict === 'impossible' ? '불가' : (num(days) + ' 작업일');
+      var valTxt = sc.verdict === 'impossible' ? '단축 없음' : (num(days) + ' 작업일');
       h += '<div class="hbar-row ' + esc(sc.verdict) + '">' +
         '<div class="hbar-top"><span class="hb-rank">' + esc(sc.id || ('S' + sc.rank)) + '</span><span class="hb-name">' + esc(sc.name) + '</span><span class="badge ' + sv.cls + '">' + esc(sv.label) + '</span><span class="hb-val">' + esc(valTxt) + '</span></div>' +
         '<div class="hbar-track" role="img" aria-label="' + esc(sc.name + ' 단축 ' + valTxt) + '">' +
@@ -1041,7 +1040,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   /* ====================================================================
      02 복구 작업 — 표 · 탭 · 검색 · 페이지
   ==================================================================== */
-  var state = { view: 'priority', q: '', filter: 'all', trade: null, sortKey: 'nf', sortDir: -1, page: 1, open: null, printing: false, allReady: false };
+  var state = { view: 'priority', q: '', filter: 'all', trade: null, sortKey: 'nf', sortDir: 1, page: 1, open: null, printing: false, allReady: false };
   var PAGE_SIZE = 50, PRINT_MAX_ROWS = 500;
 
   function rvTone(v) { return (VERDICT[v] || VERDICT.excluded).tone; }
