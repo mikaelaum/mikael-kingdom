@@ -395,7 +395,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   .hero-card:hover{transform:none !important;box-shadow:none !important}
   .rg-fill,.hbar-fill{animation:none !important}
   body{font-size:9.2pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .no-print{display:none !important}
+  .no-print,.link-btn,.report-foot{display:none !important}
   .print-only{display:block !important}
   .page{max-width:none;padding:0;margin:0}
   .report-head{display:none !important}
@@ -445,6 +445,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
   .acc h4{font-size:8.4pt;margin:6px 0 3px}
   table.simple{font-size:7.4pt;margin:4px 0 6px}
   table.simple th,table.simple td{padding:2px 4px}
+  table.simple tr{break-inside:avoid;page-break-inside:avoid}
   .verdict-def{grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0 6px}
   .vdef{padding:4px 5px;border-radius:5px}
   .vdef b{font-size:7pt} .vdef span{font-size:6.2pt}
@@ -754,6 +755,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
     return c;
   }
   function signedWd(n) { return (n > 0 ? '+' : (n < 0 ? '−' : '')) + num(Math.abs(n)) + ' 작업일'; }
+  function signedInt(n) { var v = Number(n); return (v < 0 ? '−' : '') + num(Math.abs(v)); }
 
   var VERDICT = {
     tier1: { full: '① 생산성 조정 가능', short: '① 생산성 조정', cls: 'st-t1', tone: 't1', color: '#1f7a3a' },
@@ -1311,7 +1313,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
         '</div>';
     }
     return '<div class="drawer-hero">' +
-      tile('만회 필요 작업일', num(a.negativeFloat), '작업일', '가용 ' + num(a.availableWorkdays) + ' 작업일 · 여유 ' + num(a.totalFloat) + '일') +
+      tile('만회 필요 작업일', num(a.negativeFloat), '작업일', '가용 ' + num(a.availableWorkdays) + ' 작업일 · 여유 ' + signedInt(a.totalFloat) + '일') +
       tile('필요 인상률', num(Math.round(a.increasePct)), '%', '현재 ' + fmtProd(a.currentDailyProd) + ' → 필요 ' + fmtProd(a.needDailyProd) + ' ' + esc(a.uom) + '/일') +
       tile('실적 공정률', n1(a.officialPct), '%', '최초 승인 물량 ' + num(a.baselineQty) + ' ' + esc(a.uom) + ' 기준') +
       '</div>';
@@ -1344,7 +1346,7 @@ table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:ta
       '<dt>늦은 시작</dt><dd>' + esc(a.lateStart) + '</dd>' +
       '<dt>늦은 완료</dt><dd>' + esc(a.lateFinish) + '</dd>' +
       '<dt>잔여 기간</dt><dd>' + num(a.remainingDuration) + ' 작업일</dd>' +
-      '<dt>여유 작업일</dt><dd>' + num(a.totalFloat) + ' 작업일</dd>' +
+      '<dt>여유 작업일</dt><dd>' + signedInt(a.totalFloat) + ' 작업일</dd>' +
       '<dt>만회 필요</dt><dd>' + num(a.negativeFloat) + ' 작업일</dd>' +
       '<dt>가용 작업일</dt><dd>' + num(a.availableWorkdays) + ' 작업일</dd>' +
       '<dt>캘린더</dt><dd>' + esc(a.calendar) + '</dd>' +
