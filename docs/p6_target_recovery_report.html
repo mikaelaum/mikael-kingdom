@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="generator" content="p6-target-recovery-report / render_recovery_report.py">
+<title>P6 목표일 역산 보고서 — 평택 고덕 A1블록 신축공사 (목표일 2027-01-15)</title>
+<style>
+:root{
+  --bg:#edf0f5;
+  --glass-line:rgba(255,255,255,.78);
+  --line:rgba(15,23,42,.09); --line-strong:rgba(15,23,42,.16);
+  --ink:#1d1d1f; --ink-2:#3a3a3c; --muted:#6e6e73; --faint:#8e8e93;
+  --brand:#0071e3; --brand-600:#0066cc; --brand-50:rgba(0,113,227,.09); --brand-line:rgba(0,113,227,.28);
+  --ok:#1f7a3a; --ok-bg:rgba(52,199,89,.13); --ok-line:rgba(52,199,89,.35);
+  --warn:#9a5b00; --warn-bg:rgba(255,159,10,.15); --warn-line:rgba(255,159,10,.4);
+  --danger:#c4161c; --danger-bg:rgba(255,59,48,.11); --danger-line:rgba(255,59,48,.32);
+  --info:#6b3fa0; --info-bg:rgba(175,82,222,.12); --info-line:rgba(175,82,222,.32);
+  --done:#4b5563; --done-bg:rgba(120,120,128,.14); --done-line:rgba(120,120,128,.3);
+  --radius:26px; --radius-sm:16px;
+  --blur:blur(28px) saturate(190%);
+  --shadow:0 1px 1px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.08),0 26px 64px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06),0 6px 16px rgba(15,23,42,.07),inset 0 1px 0 rgba(255,255,255,.9);
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;background:transparent}
+html{
+  background:
+    radial-gradient(1100px 760px at 8% -10%, rgba(96,165,250,.30), transparent 60%),
+    radial-gradient(980px 700px at 96% 4%, rgba(167,139,250,.26), transparent 58%),
+    radial-gradient(900px 720px at 54% 108%, rgba(52,211,153,.20), transparent 60%),
+    radial-gradient(720px 540px at 26% 56%, rgba(244,114,182,.08), transparent 62%),
+    linear-gradient(180deg,#f5f7fc 0%,#e8ecf6 100%);
+  background-attachment:fixed;
+}
+body::before{content:"";position:fixed;left:-20%;top:-20%;width:140%;height:140%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(34% 38% at 24% 26%, rgba(125,211,252,.30), transparent 70%),
+    radial-gradient(32% 36% at 76% 28%, rgba(196,181,253,.30), transparent 70%),
+    radial-gradient(36% 42% at 56% 76%, rgba(110,231,183,.20), transparent 70%),
+    radial-gradient(24% 28% at 14% 80%, rgba(253,186,116,.12), transparent 70%);
+  filter:blur(26px);
+  animation:auroraDrift 28s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{
+  0%{transform:translate3d(-1.2%,-0.8%,0) rotate(0deg) scale(1)}
+  50%{transform:translate3d(1.2%,1%,0) rotate(1.4deg) scale(1.05)}
+  100%{transform:translate3d(-0.6%,1.4%,0) rotate(-0.8deg) scale(1.03)}
+}
+button,input,select{font-family:inherit}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:0 0 10px 0;z-index:99;font-size:14px}
+.skip-link:focus{left:0}
+.print-only{display:none}
+
+/* ---------- top bar (glass) ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.55);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom:1px solid rgba(255,255,255,.65);box-shadow:0 1px 0 rgba(15,23,42,.05)}
+.topbar-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;white-space:nowrap;letter-spacing:-0.01em}
+.brand-mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(180deg,#2b2b2f,#111113);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;font-family:var(--mono);box-shadow:0 2px 6px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25)}
+.topnav{display:flex;gap:4px;margin-left:8px;flex:1;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{color:var(--ink-2);text-decoration:none;font-size:14.5px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.8);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.72));color:var(--ink);cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-sm);transition:background .28s cubic-bezier(.22,1,.36,1),box-shadow .32s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+.btn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+.btn:active{transform:translateY(1px) scale(.985);box-shadow:inset 0 1px 2px rgba(15,23,42,.12)}
+.btn:focus-visible,.chip:focus-visible,.vtab:focus-visible,.pg-btn:focus-visible,.prio-row:focus-visible,.link-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn-primary{background:linear-gradient(180deg,#2f95ff,#0071e3);border-color:rgba(0,113,227,.6);color:#fff;box-shadow:0 6px 16px rgba(0,113,227,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{background:linear-gradient(180deg,#2289f5,#0066cc)}
+.btn-sm{font-size:13.5px;padding:7px 12px;border-radius:10px}
+
+/* ---------- layout ---------- */
+.page{max-width:1320px;margin:0 auto;padding:0 22px 44px}
+.report-head{padding:30px 4px 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-0.03em;font-weight:800}
+.date-line{font-size:15.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sample-pill{display:inline-flex;align-items:center;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);font-size:13px;font-weight:700;padding:2px 11px;border-radius:999px;line-height:1.6}
+.section{margin-top:26px;scroll-margin-top:72px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 4px 12px;flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--brand-600);background:rgba(255,255,255,.65);border:1px solid rgba(0,113,227,.22);border-radius:8px;padding:1px 7px}
+.sec-title{font-size:20px;font-weight:800;letter-spacing:-0.02em;margin:0}
+.sec-sub{font-size:13.5px;color:var(--muted);margin-left:auto}
+
+/* ---------- liquid glass cards ---------- */
+.card,.acc{
+  position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.58) 100%);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--glass-line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.card::before,.acc::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98) 14%,rgba(190,226,255,.96) 48%,rgba(255,255,255,.98) 84%,transparent);pointer-events:none}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.hero-card{padding:22px 24px 20px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.hero-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 18px 38px rgba(15,23,42,.12),0 44px 84px rgba(59,130,246,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+.hero-verdict{grid-column:span 5}
+.hero-timeline{grid-column:span 7}
+.hero-priority{grid-column:span 7}
+.hero-bars{grid-column:span 5}
+.hero-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-title{font-size:17px;font-weight:800;letter-spacing:-0.01em;color:var(--ink)}
+.hero-meta{font-size:13px;color:var(--muted);font-weight:600}
+
+/* verdict card */
+.verdict-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.verdict-big{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.vb-num{font-size:52px;line-height:1;font-weight:800;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.vb-unit{font-size:17px;font-weight:800;color:var(--ink-2)}
+.verdict-pill{display:inline-flex;align-items:center;gap:6px;font-size:20px;font-weight:800;padding:7px 18px;border-radius:16px;border:1px solid;letter-spacing:-0.01em;white-space:nowrap}
+.verdict-pill.v-ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line)}
+.verdict-pill.v-cond{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.verdict-pill.v-no{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-line)}
+.date-pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.dp-item{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:14px;padding:9px 12px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dp-k{font-size:12.5px;font-weight:800;color:var(--muted)}
+.dp-v{font-size:19px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dp-v.warn{color:var(--warn)}
+.dp-v.ok{color:var(--ok)}
+.dp-s{font-size:12.5px;color:var(--muted);font-weight:600}
+.dp-arrow{font-size:18px;color:var(--faint);font-weight:800}
+.recov-gauge{display:flex;flex-direction:column;gap:6px}
+.rg-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rg-k{font-size:13px;font-weight:800;color:var(--muted)}
+.rg-v{font-size:14px;color:var(--ink-2);font-weight:700;font-variant-numeric:tabular-nums}
+.rg-v b{font-size:20px;font-weight:800;color:var(--ink)}
+.rg-track{position:relative;height:14px;border-radius:999px;background:rgba(15,23,42,.08);box-shadow:inset 0 1px 3px rgba(15,23,42,.14);overflow:hidden}
+.rg-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#3b82f6 46%,#0071e3 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);animation:gaugeGrow 1.15s cubic-bezier(.22,1,.36,1) both}
+.rg-fill.ok{background:linear-gradient(90deg,#5eead4,#10b981 58%,#059669 100%)}
+.rg-fill.short{background:linear-gradient(90deg,#fde047,#f59e0b 60%,#ef4444 100%)}
+@keyframes gaugeGrow{from{transform:scaleX(.03);opacity:.45}to{transform:scaleX(1);opacity:1}}
+.rg-note{font-size:13px;color:var(--ink-2);font-weight:600}
+.verdict-note{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2);background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:12px;padding:9px 13px}
+
+/* timeline bars svg */
+.timeline-wrap{flex:1;display:flex;align-items:center;min-width:0}
+.timeline-wrap svg{display:block;width:100%;height:auto}
+.tl-note{font-size:13px;color:var(--muted);font-weight:600}
+
+/* priority list */
+.prio-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.prio-item{display:flex;flex-direction:column;gap:3px}
+.prio-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.62);border-radius:14px;padding:8px 12px;cursor:pointer;color:var(--ink);transition:background .2s,transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.prio-row:hover{background:#fff;transform:translateY(-1px);box-shadow:0 8px 18px rgba(15,23,42,.10)}
+.prio-rank{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#2b2b2f,#111113);color:#fff;font-family:var(--mono);font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.2)}
+.prio-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.prio-id{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--brand-600);line-height:1.3}
+.prio-name{font-size:15.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prio-meta{font-size:12.5px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prio-nf{flex:0 0 auto;text-align:right;white-space:nowrap;line-height:1.15}
+.prio-nf b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.prio-nf span{font-size:12.5px;color:var(--muted);font-weight:700;display:block}
+.prio-action{font-size:13px;color:var(--ink-2);padding-left:42px;line-height:1.45}
+.prio-action b{font-weight:800;color:var(--ink)}
+.prio-foot{margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.link-btn{appearance:none;border:0;background:var(--danger-bg);border:1px solid var(--danger-line);color:var(--danger);font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.link-btn:hover{background:#fff}
+.link-btn.info{background:var(--brand-50);border-color:var(--brand-line);color:var(--brand-600)}
+
+/* hero bars */
+.hbar-scale{font-size:12.5px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+.hbar-list{display:flex;flex-direction:column;gap:11px}
+.hbar-row{display:flex;flex-direction:column;gap:4px}
+.hbar-top{display:flex;align-items:center;gap:8px;min-width:0}
+.hb-rank{flex:0 0 auto;font-family:var(--mono);font-size:12px;font-weight:800;color:var(--muted);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:6px;padding:0 5px;line-height:1.7}
+.hb-name{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.hb-val{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbar-track{position:relative;height:14px;border-radius:999px;background:rgba(15,23,42,.08);box-shadow:inset 0 1px 2px rgba(15,23,42,.12)}
+.hbar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#93c5fd,#3b82f6 55%,#0071e3);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.hbar-row.adopt .hbar-fill{background:linear-gradient(90deg,#5eead4,#10b981 55%,#059669)}
+.hbar-row.backup .hbar-fill{background:linear-gradient(90deg,#93c5fd,#60a5fa 55%,#3b82f6)}
+.hbar-row.impossible .hbar-fill{background:repeating-linear-gradient(135deg,#cbd5e1 0 5px,#e2e8f0 5px 10px);width:6px !important}
+.hbar-ref{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
+.hbar-ref::after{content:"";position:absolute;left:50%;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+
+/* badges & states */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.6}
+.st-t1{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.st-t2{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
+.st-t3{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+.st-enough{background:rgba(120,150,200,.13);border-color:rgba(120,150,200,.32);color:#3a5580}
+.st-done{background:var(--done-bg);border-color:var(--done-line);color:var(--done)}
+.st-ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.st-warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
+.st-danger{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+.st-info{background:var(--info-bg);border-color:var(--info-line);color:var(--info)}
+
+/* ---------- activities table ---------- */
+.table-card{overflow:hidden}
+.view-panel[hidden]{display:none}
+.view-tabs{display:flex;gap:4px;padding:10px 14px 0;flex-wrap:wrap;align-items:flex-end;border-bottom:1px solid var(--line);background:rgba(255,255,255,.35)}
+.vtab{appearance:none;border:1px solid transparent;border-bottom:0;background:transparent;font-size:15.5px;font-weight:800;color:var(--muted);padding:11px 16px 12px;border-radius:14px 14px 0 0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;position:relative;top:1px;letter-spacing:-0.01em;transition:background .28s cubic-bezier(.22,1,.36,1),color .28s cubic-bezier(.22,1,.36,1),box-shadow .32s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+.vtab:hover{color:var(--ink)}
+.vtab[aria-selected="true"]{background:rgba(255,255,255,.9);border-color:var(--line);color:var(--ink);box-shadow:0 -2px 10px rgba(15,23,42,.06);transform:translateY(-1px)}
+.vtab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.vtab .cnt{font-family:var(--mono);font-size:12.5px;font-weight:800;padding:0 7px;border-radius:999px;background:rgba(15,23,42,.08);color:var(--ink-2);min-width:24px;text-align:center}
+.vtab[aria-selected="true"] .cnt{background:var(--ink);color:#fff}
+.view-note{padding:11px 18px 10px;font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--line);background:rgba(255,255,255,.4);line-height:1.5}
+.view-note b{font-weight:800;color:var(--ink)}
+.group-filter{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 12px;border-radius:999px;background:var(--brand-50);border:1px solid var(--brand-line);color:var(--brand-600);font-weight:800;font-size:13.5px;margin-left:8px}
+.group-filter b{color:var(--brand-600)}
+.group-filter button{appearance:none;border:0;background:rgba(0,113,227,.16);color:var(--brand-600);border-radius:999px;font-size:12.5px;font-weight:800;padding:2px 8px;cursor:pointer}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.35)}
+.search{position:relative;flex:0 1 300px;min-width:200px}
+.search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line-strong);border-radius:12px;font-size:14.5px;background:rgba(255,255,255,.88);color:var(--ink)}
+.search input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.search .s-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:220px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(15,23,42,.1);background:rgba(255,255,255,.8);font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap;box-shadow:0 1px 1px rgba(15,23,42,.04);transition:background .28s cubic-bezier(.22,1,.36,1),color .28s,box-shadow .32s,transform .3s}
+.chip:hover{background:#fff;transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(15,23,42,.22),inset 0 1px 0 rgba(255,255,255,.25);transform:translateY(-1px)}
+.chip .cnt{font-family:var(--mono);font-size:12px;font-weight:800;padding:0 7px;border-radius:999px;background:rgba(15,23,42,.08);color:var(--ink-2);min-width:22px;text-align:center}
+.chip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.24);color:#fff}
+.count-note{font-size:13.5px;color:var(--muted);white-space:nowrap;font-weight:600}
+.sort-sel{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sort-sel select{font-size:13.5px;font-weight:700;padding:8px 10px;border:1px solid var(--line-strong);border-radius:11px;background:rgba(255,255,255,.88);color:var(--ink)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.act5{width:100%;border-collapse:collapse;font-size:15px}
+table.act5 thead th{background:rgba(255,255,255,.55);border-bottom:1px solid var(--line);text-align:left;font-size:13px;font-weight:800;color:var(--muted);padding:11px 16px;white-space:nowrap}
+table.act5 thead th.num{text-align:right}
+table.act5 tbody tr.act-row{cursor:pointer;border-bottom:1px solid var(--line);transition:background .1s}
+table.act5 tbody tr.act-row:hover{background:rgba(255,255,255,.62)}
+table.act5 tbody tr.act-row.is-open{background:rgba(0,113,227,.08)}
+table.act5 tbody tr.act-row:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+table.act5 tbody tr.wbs-row{cursor:pointer;border-bottom:1px solid var(--line)}
+table.act5 tbody tr.wbs-row:hover{background:rgba(255,255,255,.62)}
+table.act5 tbody tr.wbs-row:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+table.act5 td{padding:14px 16px;vertical-align:middle}
+table.act5 td.c-act{min-width:250px}
+table.act5 td.c-status{white-space:nowrap;width:1%}
+table.act5 td.c-nf{white-space:nowrap;min-width:120px}
+table.act5 td.c-r{min-width:225px}
+table.act5 td.c-reason{min-width:215px}
+.v8-id{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--brand-600);line-height:1.35}
+.v8-name{font-weight:800;font-size:16px;line-height:1.3;color:var(--ink);word-break:keep-all}
+.v8-meta{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.nf-big{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.nf-big b{font-size:22px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:var(--danger)}
+.nf-big span{font-size:13px;font-weight:700;color:var(--muted)}
+.nf-zero{font-size:20px;font-weight:800;color:var(--faint)}
+.r-nums{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.r-big{font-size:20px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.r-big.t1{color:var(--ok)} .r-big.t2{color:var(--warn)} .r-big.t3{color:var(--danger)} .r-big.en{color:#4b5563}
+.rbar{position:relative;height:7px;border-radius:999px;background:rgba(15,23,42,.08);margin:5px 0 3px;overflow:hidden;max-width:210px}
+.rbar-fill{display:block;height:100%;border-radius:999px}
+.rbar-fill.t1{background:linear-gradient(90deg,#5eead4,#10b981)}
+.rbar-fill.t2{background:linear-gradient(90deg,#fde047,#f59e0b)}
+.rbar-fill.t3{background:linear-gradient(90deg,#fb7185,#ef4444)}
+.rbar-fill.en{background:linear-gradient(90deg,#cbd5e1,#94a3b8)}
+.rbar-tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:rgba(29,29,31,.55);border-radius:2px}
+.reason-main{font-size:15px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
+.reason-main.t1{color:var(--ok)} .reason-main.t2{color:var(--warn)} .reason-main.t3{color:var(--danger)} .reason-main.en{color:var(--ink-2)} .reason-main.ex{color:var(--muted)}
+.reason-sub{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px;word-break:keep-all}
+table.act5.wbs td.num,table.act5.wbs th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.act5.wbs td.c-act{font-weight:800;font-size:16px}
+.wbs-counts{display:flex;gap:5px;flex-wrap:wrap}
+.empty-row td{text-align:center;padding:34px 12px !important;color:var(--muted);font-size:15px}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 18px;border-top:1px solid var(--line);background:rgba(255,255,255,.4)}
+.pager-info{font-size:13.5px;color:var(--muted);font-weight:700}
+.pager-btns{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.pg-btn{appearance:none;min-width:36px;padding:7px 10px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.88);font-size:13.5px;font-weight:800;color:var(--ink-2);cursor:pointer;line-height:1.3;transition:background .28s,transform .3s,box-shadow .32s}
+.pg-btn:hover:not(:disabled){background:#fff;transform:translateY(-1px)}
+.pg-btn[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pg-btn:disabled{opacity:.38;cursor:default}
+.pg-gap{padding:0 2px;color:var(--faint);font-weight:800}
+.table-foot{padding:11px 18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:rgba(255,255,255,.4);line-height:1.5}
+
+/* ---------- detail drawer ---------- */
+.drawer-backdrop{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s}
+.drawer-backdrop.open{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(660px,100vw);display:flex;flex-direction:column;background:rgba(250,251,253,.94);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-left:1px solid rgba(255,255,255,.85);box-shadow:-28px 0 70px rgba(15,23,42,.24),inset 1px 0 0 rgba(255,255,255,.9);transform:translateX(102%);transition:transform .22s cubic-bezier(.22,.8,.26,1)}
+.drawer.open{transform:translateX(0)}
+.drawer[hidden],.drawer-backdrop[hidden]{display:none}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px 15px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.66)}
+.drawer-id{font-family:var(--mono);font-size:13.5px;font-weight:800;color:var(--brand-600)}
+.drawer-title{margin:3px 0 0;font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;word-break:keep-all}
+.drawer-head-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.drawer-close{flex:0 0 auto}
+.drawer-body{flex:1 1 auto;overflow-y:auto;padding:16px 22px 30px;-webkit-overflow-scrolling:touch}
+.drawer-callout{padding:11px 14px;border-radius:13px;font-size:14.5px;line-height:1.5;margin-bottom:12px;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--ink-2)}
+.drawer-callout b{font-weight:800;color:var(--ink)}
+.drawer-callout.danger{border-color:var(--danger-line);background:var(--danger-bg)}
+.drawer-callout.danger b{color:var(--danger)}
+.drawer-callout.warn{border-color:var(--warn-line);background:var(--warn-bg)}
+.drawer-callout.warn b{color:var(--warn)}
+.drawer-callout.ok{border-color:var(--ok-line);background:var(--ok-bg)}
+.drawer-callout.ok b{color:var(--ok)}
+.drawer-callout.muted{border-color:var(--line);background:rgba(255,255,255,.6)}
+.drawer-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.dhero-tile{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:15px;padding:12px 14px;min-width:0}
+.dhero-k{font-size:12.5px;font-weight:800;color:var(--muted)}
+.dhero-v{font-size:24px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dhero-u{font-size:14px;font-weight:700;color:var(--muted);margin-left:1px}
+.dhero-sub{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.drawer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dblock{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:15px;padding:13px 15px;min-width:0}
+.dblock h4{margin:0 0 7px;font-size:13px;color:var(--muted);letter-spacing:.02em;font-weight:800}
+.dblock.wide{grid-column:1 / -1}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;margin:0}
+.dl dt{color:var(--muted)}
+.dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.dblock .hint{font-size:12.5px;color:var(--muted);margin:7px 0 0;line-height:1.45}
+.gatechecks{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.gatechecks li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.45}
+.gdot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--faint)}
+.gdot.ok{background:#34c759} .gdot.warn{background:#ff9f0a} .gdot.block{background:#ff3b30} .gdot.na{background:#c7c7cc}
+.gatechecks b{font-weight:800;color:var(--ink);white-space:nowrap}
+.calc-notes{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.calc-notes li{margin:2px 0}
+body.drawer-open{overflow:hidden}
+
+/* ---------- evidence accordions (closed by default) ---------- */
+.acc{border-radius:20px;margin-bottom:12px;overflow:hidden}
+.acc summary{cursor:pointer;padding:16px 22px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:12px;list-style:none;user-select:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"+";font-family:var(--mono);font-weight:800;color:var(--brand-600);font-size:16px;width:28px;height:28px;flex:0 0 auto;display:inline-grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.85);border:1px solid rgba(15,23,42,.08);box-shadow:inset 0 1px 0 #fff}
+.acc[open] summary::before{content:"−"}
+.acc summary .sum-note{margin-left:auto;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc .acc-body{padding:2px 22px 18px;font-size:14.5px;color:var(--ink-2)}
+.acc h4{margin:16px 0 7px;font-size:15.5px;color:var(--ink)}
+.formula{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre-wrap;color:#1d1d1f;margin:6px 0 10px;overflow-x:auto}
+.acc ul{margin:6px 0 8px;padding-left:20px;line-height:1.65}
+.acc p{margin:6px 0;line-height:1.6}
+.gate-line{margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.6);font-size:13.5px;color:var(--ink-2)}
+.gate-line b{font-weight:800;color:var(--ink)}
+table.simple{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 10px}
+table.simple th,table.simple td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+table.simple th{background:rgba(255,255,255,.6);font-weight:800;color:var(--ink-2);white-space:nowrap}
+table.simple td.num,table.simple th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl-scroll{overflow-x:auto}
+.note-meta{font-size:13px;color:var(--muted);margin:6px 0 0}
+.blocker-box{margin-top:12px;padding:12px 14px;border:1px solid var(--danger-line);background:var(--danger-bg);border-radius:12px}
+.blocker-box h4{margin:0 0 6px;color:var(--danger);font-size:14px}
+.blocker-box table.simple{background:rgba(255,255,255,.7)}
+.tone-legend{display:flex;flex-wrap:wrap;gap:8px}
+.verdict-def{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.vdef{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:rgba(255,255,255,.68)}
+.vdef b{display:block;font-size:14.5px;margin-bottom:3px}
+.vdef span{font-size:13px;color:var(--ink-2);line-height:1.5;display:block}
+.vdef.t1 b{color:var(--ok)} .vdef.t2 b{color:var(--warn)} .vdef.t3 b{color:var(--danger)}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:4px 12px;font-size:13.5px;margin:4px 0 10px}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+.report-foot{margin-top:26px;padding:14px 4px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+.report-foot b{color:var(--ink-2)}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1040px){
+  .hero-verdict,.hero-timeline,.hero-priority,.hero-bars{grid-column:span 12}
+  .topnav{display:none}
+  .sec-sub{margin-left:0;width:100%}
+  .verdict-def{grid-template-columns:1fr}
+  .drawer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  body{font-size:15px}
+  .page{padding:0 14px 36px}
+  h1{font-size:27px}
+  .report-head{padding-top:22px}
+  .hero{gap:14px}
+  .hero-card{padding:18px 16px 16px}
+  .vb-num{font-size:44px}
+  .verdict-pill{font-size:18px;padding:6px 14px}
+  .timeline-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .timeline-wrap svg{min-width:600px}
+  .drawer-hero{grid-template-columns:1fr 1fr}
+  .drawer-grid{grid-template-columns:1fr}
+  .drawer-body{padding:14px 14px 26px}
+  .drawer-head{padding:16px 14px 12px}
+  .toolbar{padding:12px}
+  .search{flex:1 1 100%}
+  .topbar-inner{padding:9px 14px}
+  .brand span:last-child{display:none}
+  .btn{padding:8px 12px;font-size:13.5px}
+  .acc summary{padding:14px 16px;font-size:15px}
+  .acc .acc-body{padding:2px 16px 16px}
+  .view-tabs{padding:8px 10px 0}
+  .vtab{font-size:14px;padding:10px 10px 11px}
+  table.act5{min-width:820px}
+  .pager{flex-direction:column;align-items:flex-start}
+  .kv{grid-template-columns:1fr}
+  .kv dt{margin-top:6px}
+}
+
+/* ---------- print (A4 portrait) ---------- */
+@media print{
+  @page{size:A4 portrait;margin:12mm 10mm 12mm 10mm;}
+  html,body{background:#fff !important}
+  body::before{display:none !important}
+  .hero-card:hover{transform:none !important;box-shadow:none !important}
+  .rg-fill,.hbar-fill{animation:none !important}
+  body{font-size:9.2pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none !important}
+  .print-only{display:block !important}
+  .page{max-width:none;padding:0;margin:0}
+  .report-head{display:none !important}
+  .card,.acc{background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important;border:1px solid #d5d8de !important}
+  .card::before,.acc::before{display:none !important}
+  .section{margin-top:10px;scroll-margin-top:0}
+  .sec-head{margin-bottom:5px;break-after:avoid;page-break-after:avoid}
+  #activities{break-before:page;page-break-before:always}
+  #evidence{break-before:page;page-break-before:always}
+  .sec-title{font-size:11.5pt}
+  .sec-num{font-size:8pt}
+  .sec-sub{font-size:8pt}
+  .hero{grid-template-columns:repeat(12,1fr);gap:6px}
+  .hero-card{padding:8px 9px;border-radius:9px;gap:5px;break-inside:avoid;page-break-inside:avoid}
+  .hero-verdict{grid-column:span 5}
+  .hero-timeline{grid-column:span 7}
+  .hero-priority{grid-column:span 7}
+  .hero-bars{grid-column:span 5}
+  .hero-title{font-size:8.6pt}
+  .hero-meta{font-size:6.8pt}
+  .vb-num{font-size:20pt}
+  .vb-unit{font-size:8pt}
+  .verdict-pill{font-size:9pt;padding:2px 8px}
+  .dp-k,.dp-s{font-size:6.4pt}
+  .dp-v{font-size:8.4pt}
+  .rg-k,.rg-note,.verdict-note{font-size:6.8pt}
+  .rg-v b{font-size:9pt}
+  .rg-track{height:6px}
+  .prio-row{padding:3px 5px;border-radius:5px}
+  .prio-rank{width:13px;height:13px;font-size:6.4pt}
+  .prio-name{font-size:7.4pt}
+  .prio-id,.prio-meta{font-size:5.6pt}
+  .prio-nf b{font-size:8.4pt}
+  .prio-nf span{font-size:5.6pt}
+  .prio-action{font-size:6pt;padding-left:20px}
+  .badge{font-size:5.7pt;padding:0 3px}
+  .hbar-track{height:6px}
+  .hb-name,.hb-val{font-size:6.4pt}
+  .hb-rank{font-size:5.4pt}
+  .acc{border-radius:9px;margin-bottom:5px}
+  .acc summary{padding:5px 8px;font-size:8.6pt}
+  .acc summary::before{width:14px;height:14px;font-size:8pt;border-radius:4px}
+  .acc summary .sum-note{font-size:7pt}
+  .acc .acc-body{padding:0 8px 6px;font-size:8pt}
+  .formula{font-size:7.2pt;padding:5px 7px;margin:4px 0 6px}
+  .acc ul{margin:3px 0 6px;font-size:8pt;line-height:1.55}
+  .acc h4{font-size:8.4pt;margin:6px 0 3px}
+  table.simple{font-size:7.4pt;margin:4px 0 6px}
+  table.simple th,table.simple td{padding:2px 4px}
+  .verdict-def{grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0 6px}
+  .vdef{padding:4px 5px;border-radius:5px}
+  .vdef b{font-size:7pt} .vdef span{font-size:6.2pt}
+  .kv{grid-template-columns:100px 1fr;font-size:7.2pt}
+  .toolbar{display:none !important}
+  .view-tabs,.pager,.view-note{display:none !important}
+  .view-panel[hidden]{display:block !important}
+  #viewPriority,#viewWbs{display:none !important}
+  #viewAll{display:block !important}
+  .table-wrap{overflow:visible}
+  table.act5{min-width:0;width:100%;font-size:6.4pt;table-layout:fixed}
+  table.act5 thead{display:table-header-group}
+  table.act5 tr{break-inside:avoid;page-break-inside:avoid}
+  table.act5 thead th{font-size:5.9pt;padding:3px 4px}
+  table.act5 td{padding:3px 4px}
+  table.act5 th:nth-child(1),table.act5 td:nth-child(1){width:27%}
+  table.act5 th:nth-child(2),table.act5 td:nth-child(2){width:12%}
+  table.act5 th:nth-child(3),table.act5 td:nth-child(3){width:10%}
+  table.act5 th:nth-child(4),table.act5 td:nth-child(4){width:20%}
+  table.act5 th:nth-child(5),table.act5 td:nth-child(5){width:31%}
+  table.act5 td.c-act,table.act5 td.c-nf,table.act5 td.c-r,table.act5 td.c-reason{min-width:0}
+  .v8-name{font-size:7pt}
+  .v8-id{font-size:6pt}
+  .v8-meta,.reason-sub{font-size:5.4pt}
+  .nf-big b,.r-big{font-size:8pt}
+  .nf-big span{font-size:5.4pt}
+  .rbar{height:4px;margin:2px 0}
+  .reason-main{font-size:6.4pt}
+  .table-foot{font-size:7pt;padding:4px 6px}
+  .drawer,.drawer-backdrop{display:none !important}
+  a{color:inherit;text-decoration:none}
+  .print-head{display:flex !important;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:1.6px solid #1d1d1f;padding-bottom:5px;margin-bottom:8px}
+  .print-head .ph-title{font-size:12.5pt;font-weight:800}
+  .print-head .ph-sub{font-size:8pt;color:#4b5563}
+  .print-head .ph-meta{font-size:7.6pt;color:#4b5563;text-align:right;white-space:nowrap}
+  .print-foot{border-top:1px solid #d2d2d7;padding-top:4px;margin-top:10px;font-size:7pt;color:#6e6e73;line-height:1.5}
+  .report-foot{margin-top:10px;font-size:7pt;padding-top:5px}
+}
+@media (prefers-reduced-motion: reduce){
+  body::before{animation:none}
+  .rg-fill{animation:none}
+  .hbar-fill{transition:none}
+  .hero-card,.btn,.chip,.vtab,.prio-row,.pg-btn{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="print-only print-head" id="printHead">
+  <div><div class="ph-title" id="printTitle">P6 목표일 역산 보고서</div><div class="ph-sub" id="printSub"></div></div>
+  <div class="ph-meta" id="printMeta"></div>
+</div>
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark">P6</span><span id="brandName">목표일 역산 보고서</span></div>
+    <nav class="topnav" aria-label="목차">
+      <a href="#summary">핵심 요약</a>
+      <a href="#activities">복구 작업</a>
+      <a href="#evidence">계산 근거</a>
+    </nav>
+    <button type="button" class="btn btn-primary" id="printBtn" title="인쇄 대화상자에서 PDF로 저장할 수 있습니다">PDF로 저장</button>
+  </div>
+</header>
+
+<main class="page" id="main">
+  <div class="report-head">
+    <h1 id="reportTitle">P6 목표일 역산 보고서</h1>
+    <div class="date-line" id="dateLine"></div>
+  </div>
+
+  <section class="section" id="summary" aria-labelledby="secSummaryTitle">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title" id="secSummaryTitle">핵심 요약</h2>
+      <span class="sec-sub" id="summarySub"></span>
+    </div>
+    <div class="hero">
+      <article class="card hero-card hero-verdict" id="cardVerdict" aria-label="목표일 달성 판정"></article>
+      <article class="card hero-card hero-timeline" id="cardTimeline" aria-label="목표일·현재 예상 완료·복구 후 비교"></article>
+      <article class="card hero-card hero-priority" id="cardPriority" aria-label="우선 복구 작업"></article>
+      <article class="card hero-card hero-bars" id="cardBars" aria-label="처방별 단축 작업일 비교"></article>
+    </div>
+  </section>
+
+  <section class="section" id="activities" aria-labelledby="secActTitle">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title" id="secActTitle">복구 작업</h2>
+      <span class="sec-sub" id="actSub"></span>
+    </div>
+    <div class="card table-card">
+      <div class="view-tabs no-print" role="tablist" aria-label="복구 작업 보기">
+        <button type="button" class="vtab" id="tabPriority" role="tab" aria-selected="true" aria-controls="viewPriority" data-view="priority">우선 복구 대상 <span class="cnt" id="cntPriority">0</span></button>
+        <button type="button" class="vtab" id="tabWbs" role="tab" aria-selected="false" aria-controls="viewWbs" data-view="wbs" tabindex="-1">공종 요약 <span class="cnt" id="cntWbs">0</span></button>
+        <button type="button" class="vtab" id="tabAll" role="tab" aria-selected="false" aria-controls="viewAll" data-view="all" tabindex="-1">전체 검색 <span class="cnt" id="cntAll">0</span></button>
+      </div>
+      <div class="view-panel" id="viewPriority" role="tabpanel" aria-labelledby="tabPriority">
+        <div class="view-note" id="priorityNote"></div>
+        <div class="table-wrap">
+          <table class="act5" id="prioTable">
+            <thead><tr>
+              <th scope="col" class="c-act">공정</th>
+              <th scope="col" class="c-status">판정</th>
+              <th scope="col" class="c-nf">만회 필요</th>
+              <th scope="col" class="c-r">필요 인상률</th>
+              <th scope="col" class="c-reason">핵심 처방 · 사유</th>
+            </tr></thead>
+            <tbody id="prioBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="view-panel" id="viewWbs" role="tabpanel" aria-labelledby="tabWbs" hidden>
+        <div class="view-note" id="wbsNote"></div>
+        <div class="table-wrap">
+          <table class="act5 wbs" id="wbsTable">
+            <thead><tr>
+              <th scope="col" class="c-act">공종</th>
+              <th scope="col" class="num">공정 수</th>
+              <th scope="col" class="num">만회 대상</th>
+              <th scope="col" class="num">합계 만회 필요(작업일)</th>
+              <th scope="col" class="num">평균 인상률</th>
+              <th scope="col" class="c-status">판정 분포</th>
+            </tr></thead>
+            <tbody id="wbsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">행을 누르면 그 공종만 전체 검색에 걸어 보여줍니다.</div>
+      </div>
+      <div class="view-panel" id="viewAll" role="tabpanel" aria-labelledby="tabAll" hidden>
+        <div class="toolbar no-print">
+          <div class="search"><span class="s-ico" aria-hidden="true">⌕</span><input type="search" id="searchInput" placeholder="공정 ID · 이름 · 공종 · 구역 검색" aria-label="공정 검색" autocomplete="off"></div>
+          <div class="chips" id="filterChips" role="group" aria-label="판정 필터"></div>
+          <label class="sort-sel">정렬
+            <select id="sortSelect" aria-label="정렬 기준">
+              <option value="nf">만회 필요 많은 순</option>
+              <option value="r">필요 인상률 높은 순</option>
+              <option value="pct">실적 공정률 낮은 순</option>
+              <option value="id">공정 ID 순</option>
+            </select>
+          </label>
+          <span class="count-note" id="tableCount"></span>
+        </div>
+        <div class="view-note" id="allNote"></div>
+        <div class="table-wrap">
+          <table class="act5" id="allTable">
+            <thead><tr>
+              <th scope="col" class="c-act">공정</th>
+              <th scope="col" class="c-status">판정</th>
+              <th scope="col" class="c-nf">만회 필요</th>
+              <th scope="col" class="c-r">필요 인상률</th>
+              <th scope="col" class="c-reason">핵심 처방 · 사유</th>
+            </tr></thead>
+            <tbody id="allBody"></tbody>
+          </table>
+        </div>
+        <div class="pager no-print" id="pager"></div>
+      </div>
+      <div class="table-foot">
+        만회 필요 = 목표일 기준 부족 작업일(작업일 캘린더 기준) · 필요 인상률 = 필요 일일 생산성 ÷ 현재 실증 생산성 × 100 · 행을 누르면 상세 근거가 열립니다.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="secEvTitle">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title" id="secEvTitle">계산 근거 · 기준</h2>
+      <span class="sec-sub" id="evSub"></span>
+    </div>
+
+    <details class="acc" id="accBackward">
+      <summary>목표일 기준 역산 상세 <span class="sum-note" id="backAccNote"></span></summary>
+      <div class="acc-body">
+        <div class="formula">늦은 완료일 = min( 후속 공정의 늦은 시작일 − 관계 여유 , 목표일 , 제약일 )
+늦은 시작일 = 늦은 완료일 − 잔여 기간
+여유 작업일 = 늦은 완료일 − 이른 완료일
+만회 필요 작업일 = 이른 완료일 − 늦은 완료일 (음수인 경우의 절댓값)
+가용 작업일 = 늦은 완료일 − 이른 시작일   (모두 작업일 캘린더 기준)</div>
+        <div class="tbl-scroll">
+          <table class="simple" id="backTable">
+            <thead><tr><th>공정</th><th>판정</th><th class="num">만회 필요</th><th class="num">가용 작업일</th><th class="num">잔여 기간</th><th>이른 시작</th><th>이른 완료</th><th>늦은 시작</th><th>늦은 완료</th></tr></thead>
+            <tbody id="backBody"></tbody>
+          </table>
+        </div>
+        <p class="note-meta" id="backNote"></p>
+      </div>
+    </details>
+
+    <details class="acc" id="accMatrix">
+      <summary>로직·생산성 복합 처방 비교 <span class="sum-note" id="matrixAccNote"></span></summary>
+      <div class="acc-body">
+        <div class="tbl-scroll">
+          <table class="simple" id="matrixTable">
+            <thead><tr><th>순위</th><th>처방 조합</th><th>전술</th><th>대상 공정</th><th class="num">단축(작업일)</th><th>추가 투입 자원</th><th>품질·안전 리스크</th><th>전제 조건</th><th>승인권자 · 기한</th><th>판정</th></tr></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+        <p class="note-meta" id="matrixNote"></p>
+      </div>
+    </details>
+
+    <details class="acc" id="accGates">
+      <summary>캘린더·자원·제약 게이트 통과 여부 <span class="sum-note" id="gateAccNote"></span></summary>
+      <div class="acc-body">
+        <div class="gate-line" id="gateLine"></div>
+        <div class="tbl-scroll"><table class="simple" id="gateTable"><thead><tr><th>점검 항목</th><th>상태</th><th>내용</th></tr></thead><tbody id="gateBody"></tbody></table></div>
+        <h4>캘린더 기준</h4>
+        <div class="tbl-scroll"><table class="simple" id="calTable"><tbody id="calBody"></tbody></table></div>
+        <div id="blockerBox"></div>
+        <div id="correctionBox"></div>
+      </div>
+    </details>
+
+    <details class="acc" id="accThresholds">
+      <summary>판정 기준 · 임계값 · 용어 <span class="sum-note" id="thAccNote"></span></summary>
+      <div class="acc-body" id="thresholdBody"></div>
+    </details>
+
+    <details class="acc" id="accChecklist">
+      <summary>주간 체크리스트 <span class="sum-note" id="checkAccNote"></span></summary>
+      <div class="acc-body">
+        <div class="tbl-scroll">
+          <table class="simple" id="checkTable">
+            <thead><tr><th>#</th><th>조치 항목</th><th>근거</th><th>담당자</th><th>조치 기한</th><th>판정 기준</th><th>상태</th></tr></thead>
+            <tbody id="checkBody"></tbody>
+          </table>
+        </div>
+        <p class="note-meta">담당자·기한이 비어 있는 항목은 체크리스트로 인정하지 않습니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer class="report-foot" id="reportFoot"></footer>
+</main>
+<div class="print-only print-foot" id="printFoot"></div>
+
+<div class="drawer-backdrop no-print" id="drawerBackdrop" hidden></div>
+<aside class="drawer no-print" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-id" id="drawerId"></div>
+      <h3 class="drawer-title" id="drawerTitle"></h3>
+      <div class="drawer-head-meta" id="drawerMeta"></div>
+    </div>
+    <button type="button" class="btn btn-sm drawer-close" id="drawerClose" aria-label="상세 패널 닫기">✕ 닫기</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script type="application/json" id="report-data">{"schemaVersion":"1.0","report":{"id":"P6-TR-GDC-A1-2026-1218","title":"P6 목표일 역산 보고서","projectName":"평택 고덕 A1블록 신축공사","projectId":"GDC-A1-2026","dataDate":"2026-12-18","updateCycle":"주간 Update (Weekly)","specVersion":"p6-target-recovery V1.0","generatedAt":"2026-12-18","targetFinish":"2027-01-15","targetFinishSource":"발주처 지정 준공일","baselineFinish":"2027-01-15","calcCalendar":"Activity 캘린더 우선 · 주 5일 · 1일 8시간 · 공휴일 12-25, 1-1 제외","ossOption":"Retained Logic","holidays":["2026-12-25","2027-01-01"],"isSample":true,"sampleNote":"가상 샘플 데이터(검증용)","thresholds":{"tier1MaxPct":120,"tier2MaxPct":140,"nearCriticalWorkdays":5,"adjusted":false,"adjustReason":""}},"gate":{"status":"partial","headline":"목표일·캘린더 정상 · 입력 지연 3건(황색) — 확보 범위로 역산·처방 진행","checks":[{"key":"target","label":"목표일 확정","state":"green","note":"발주처 지정 준공일 2027-01-15 (금) · 후보 1개"},{"key":"calendar","label":"캘린더 정합성","state":"green","note":"Activity 캘린더 우선 · 주 5일 8시간 · 공휴일 12-25, 1-1 반영"},{"key":"datadate","label":"기준일·실적 마감","state":"yellow","note":"기준일 2026-12-18 일치 · 입력 지연 3건(5일 이내)"},{"key":"exclusions","label":"제외 대상 분리","state":"green","note":"완료 10건 · LOE 1건 · 마일스톤 1건 제외"},{"key":"constraints","label":"제약·옵션","state":"green","note":"Retained Logic · Must Finish By 2027-01-15 · 강제 제약 없음"}],"correctionItems":[],"calendarRows":[{"label":"기본 작업 주","value":"월~금 · 1일 8시간"},{"label":"비근로일","value":"주말 · 공휴일 12-25(성탄절), 1-1(신정)"},{"label":"예외 근무일","value":"등록 없음"},{"label":"캘린더 적용","value":"Activity 전용 캘린더 우선(전 공정 동일 캘린더)"},{"label":"Lag 캘린더","value":"선행 작업 캘린더 기준"},{"label":"역산 구간 작업일","value":"기준일 2026-12-18 → 목표일 2027-01-15: 18 작업일"}],"blockers":[{"activityId":"A3050","gate":"필요 인상률","code":"P-CAP","detail":"R 167% > 140% (필요 50 m²/일 ÷ 현재 30 m²/일)"},{"activityId":"A3050","gate":"자원 한도","code":"P-MAX","detail":"타일공 최대 4명 × 10 m²/일 = 40 m²/일 < 필요 50 m²/일"},{"activityId":"A4030","gate":"자재 리드타임","code":"P-MAT","detail":"리드타임 21일 · 필요 반입 목표일 D-5 → 16일 부족"}]},"summary":{"verdict":"conditional","verdictNote":"로직 병행(②) 승인과 작업면 인계가 되면 목표일을 맞출 수 있습니다.","shortfallWorkdays":4,"currentForecastFinish":"2027-01-21","recoveredFinish":"2027-01-15","recoveredGapWorkdays":0,"recoverableWorkdays":5,"counts":{"total":29,"target":7,"tier1":3,"tier2":2,"tier3":2,"enough":10,"excluded":12,"completed":10,"loe":1,"milestone":1},"priority":["A2020","A3010","A3020","A4010","A2030","A3050","A4030"]},"prescriptions":{"requiredWorkdays":4,"note":"상위 3개 조합을 정밀 비교했습니다. 처방은 승인 상정 안건입니다.","scenarios":[{"id":"S1","rank":1,"name":"A2020 겹치기·보강 + A3010 작업조 보강","tactics":["T2","T6"],"activityIds":["A2020","A3010"],"recoveryDays":5,"addedResources":"인력 3명 × 10작업일, 장비 1대 × 9작업일","risk":"구간 인계 검측 강화 · 야간 작업 없음","precondition":"Zone 1 작업면 인계, 배관 자재 반입 D-3","approver":"공정팀장·현장소장","decisionDue":"2026-12-22","verdict":"adopt","pathSwitching":false,"note":"CPM 재계산 시 새 Negative Float 없음 — 만회 4 작업일 충족"},{"id":"S2","rank":2,"name":"생산성 상향만 (작업조 증원)","tactics":["T6"],"activityIds":["A3010","A3020","A4010"],"recoveryDays":3,"addedResources":"인력 3명 × 10작업일","risk":"인원 증원에 따른 작업면 간섭","precondition":"작업면·양중 시간 확인","approver":"현장소장","decisionDue":"2026-12-23","verdict":"backup","pathSwitching":false,"note":"1 작업일 부족 — A2020 겹치기 보완 필요"},{"id":"S3","rank":3,"name":"로직만 변경 (대기 축소·겹치기·제약 해제)","tactics":["T1","T2","T4"],"activityIds":["A2020","A2030"],"recoveryDays":3,"addedResources":"없음","risk":"승인·검측 일정 조정 필요","precondition":"발주처 승인 대기 단축 합의","approver":"공정팀장","decisionDue":"2026-12-23","verdict":"backup","pathSwitching":false,"note":"1 작업일 부족 — 생산성 상향 병행 필요"},{"id":"S4","rank":4,"name":"A3050 타일 작업조 보강","tactics":["T6"],"activityIds":["A3050"],"recoveryDays":0,"addedResources":"최대 4명 한도 초과로 추가 불가","risk":"—","precondition":"—","approver":"—","decisionDue":"2026-12-22","verdict":"impossible","pathSwitching":false,"note":"자원 한도 초과(P-MAX)로 단축 불가 · 목표일 재협상 안건"},{"id":"S5","rank":5,"name":"A4030 긴급 조달 (특수 커튼월)","tactics":["T1"],"activityIds":["A4030"],"recoveryDays":0,"addedResources":"긴급 조달(대체 자재만)","risk":"품질·계약 조건 변경","precondition":"대체 자재 승인","approver":"발주처·품질팀","decisionDue":"2026-12-23","verdict":"impossible","pathSwitching":false,"note":"리드타임 21일 > 필요 반입일 · 16 작업일 부족(P-MAT)"},{"id":"S6","rank":6,"name":"커튼월 유닛화 공법 변경 + 일정 재수립","tactics":["T7"],"activityIds":["A3010","A3050"],"recoveryDays":4,"addedResources":"공법 승인·엔지니어링","risk":"설계·시방 적합성 검토 필요","precondition":"엔지니어링·품질 승인","approver":"설계·품질팀·발주처","decisionDue":"2027-01-08","verdict":"backup","pathSwitching":false,"note":"장기 검토 필요 — 단기 처방 아님"}]},"checklist":[{"n":1,"item":"A2020 로직 변경(앞뒤 겹치기) + 작업조 보강 승인 상정","basis":"R 133% · ② · 단축 3작업일","owner":"공정팀장","due":"2026-12-22","criteria":"승인 / 보류","state":"대기"},{"n":2,"item":"A3010 작업조 1개 추가 확보","basis":"R 120% · ① · 단축 2작업일","owner":"현장소장","due":"2026-12-23","criteria":"인원 확보 확인","state":"대기"},{"n":3,"item":"A3050 타일 목표일 재협상 안건 상정","basis":"③ P-MAX · 필요 50 m²/일 vs 한도 40 m²/일","owner":"공정팀장","due":"2026-12-22","criteria":"목표 조정 결정","state":"경보"},{"n":4,"item":"A4030 특수 커튼월 대체 자재·긴급 조달 검토","basis":"③ P-MAT · 리드타임 21일 · 16일 부족","owner":"자재팀","due":"2026-12-23","criteria":"조달 가능 여부","state":"경보"},{"n":5,"item":"입력 지연 3건 실적 보정","basis":"기준일 마감 후 입력 · 입력 지연 5일 이내","owner":"공정담당","due":"2026-12-21","criteria":"입력 0건","state":"대기"},{"n":6,"item":"승인 시 P6 반영 후 재역산 검증","basis":"Path Switching · 새 Negative Float 확인","owner":"공정팀","due":"승인 후 1일","criteria":"새 Negative Float 0건","state":"대기"}],"activities":[{"id":"A2020","name":"배관 설치 Zone 2","trade":"배관","zone":"Zone 2","activityType":"task","status":"in_progress","uom":"m","calendar":"주 5일 · 1일 8시간","baselineQty":1350,"plannedQty":1350,"actualQty":945,"remainingQty":405,"qtyOverrideApplied":false,"officialPct":70.0,"earlyStart":"2026-12-18","earlyFinish":"2027-01-07","lateStart":"2026-12-15","lateFinish":"2027-01-04","remainingDuration":12,"totalFloat":-3,"negativeFloat":3,"availableWorkdays":9,"needDailyProd":45.0,"currentDailyProd":33.8,"increasePct":133.1,"verdict":"tier2","reason":"앞뒤 작업을 겹치고 작업조를 보강해야 합니다.","action":"앞뒤 작업 겹치기 + 작업조 2명 보강","recoveryDays":3,"reasonCodes":[],"tactics":["T2","T6"],"addedResources":"인력 2명 × 9작업일, 장비 1대 × 9작업일","risk":"구간 인계 검측 강화","precondition":"Zone 1 작업면 인계, 배관 자재 반입 D-3","approver":"공정팀장·현장소장","decisionDue":"2026-12-22","gateChecks":[{"name":"자원 한도","state":"ok","note":"배관공 2명 추가 가능 · 장비 1대 유휴"},{"name":"작업 공간","state":"ok","note":"Zone 1 작업면 인계 가능"},{"name":"자재 리드타임","state":"ok","note":"배관 자재 반입 D-3 확정"},{"name":"강제 제약","state":"ok","note":"해당 없음"}],"calcNotes":["가용 작업일 9일 = 늦은 완료일 − 조기 시작일 (작업일 기준)","필요 일일 생산성 45.0 m/일 = 잔여 물량 405 m ÷ 가용 9 작업일","현재 실증 생산성 33.8 m/일 (최근 정상 구간 증분, 표본 4주)","필요 인상률 133% = 45.0 ÷ 33.8 × 100 → 120% 초과·140% 이하: ② 로직 병행 필요"]},{"id":"A3010","name":"외벽 커튼월 설치 Zone 1","trade":"커튼월","zone":"Zone 1","activityType":"task","status":"in_progress","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":1200,"plannedQty":1200,"actualQty":440,"remainingQty":760,"qtyOverrideApplied":false,"officialPct":36.7,"earlyStart":"2026-12-18","earlyFinish":"2027-01-07","lateStart":"2026-12-16","lateFinish":"2027-01-05","remainingDuration":12,"totalFloat":-2,"negativeFloat":2,"availableWorkdays":10,"needDailyProd":76.0,"currentDailyProd":63.5,"increasePct":119.7,"verdict":"tier1","reason":"작업조 1개 추가로 만회할 수 있습니다.","action":"작업조 1개 추가(4명→5명)","recoveryDays":2,"reasonCodes":[],"tactics":["T6"],"addedResources":"인력 1명 × 10작업일","risk":"검측 1회 추가","precondition":"커튼월 패널 현장 반입 유지","approver":"현장소장","decisionDue":"2026-12-23","gateChecks":[{"name":"자원 한도","state":"ok","note":"작업조 4명 → 5명 증원 가능(한도 6명)"},{"name":"작업 공간","state":"ok","note":"Zone 1 작업면 2개 확보"},{"name":"자재 리드타임","state":"ok","note":"커튼월 패널 현장 반입 완료"},{"name":"강제 제약","state":"ok","note":"해당 없음"}],"calcNotes":["가용 작업일 10일 = 늦은 완료일 − 조기 시작일","필요 일일 생산성 76.0 m²/일 = 잔여 물량 760 m² ÷ 가용 10 작업일","현재 실증 생산성 63.5 m²/일 (최근 정상 구간 증분, 표본 5주)","필요 인상률 120% = 76.0 ÷ 63.5 × 100 → 120% 이하: ① 생산성 조정 가능"]},{"id":"A3020","name":"알루미늄 창호 설치 Zone 2","trade":"창호","zone":"Zone 2","activityType":"task","status":"in_progress","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":640,"plannedQty":640,"actualQty":320,"remainingQty":320,"qtyOverrideApplied":false,"officialPct":50.0,"earlyStart":"2026-12-18","earlyFinish":"2027-01-04","lateStart":"2026-12-16","lateFinish":"2026-12-30","remainingDuration":9,"totalFloat":-2,"negativeFloat":2,"availableWorkdays":7,"needDailyProd":45.7,"currentDailyProd":40.0,"increasePct":114.2,"verdict":"tier1","reason":"작업조 1개 추가로 만회할 수 있습니다.","action":"작업조 1개 추가(3명→4명)","recoveryDays":2,"reasonCodes":[],"tactics":["T6"],"addedResources":"인력 1명 × 7작업일","risk":"양중 간섭 확인","precondition":"Zone 2 양중 시간 확보","approver":"현장소장","decisionDue":"2026-12-23","gateChecks":[{"name":"자원 한도","state":"ok","note":"창호공 1명 증원 가능"},{"name":"작업 공간","state":"warn","note":"Zone 2 양중 간섭 시간 확인 필요"},{"name":"자재 리드타임","state":"ok","note":"창호 자재 현장 반입 완료"},{"name":"강제 제약","state":"ok","note":"해당 없음"}],"calcNotes":["가용 작업일 7일 = 늦은 완료일 − 조기 시작일","필요 일일 생산성 45.7 m²/일 = 잔여 물량 320 m² ÷ 가용 7 작업일","현재 실증 생산성 40.0 m²/일 (최근 정상 구간 증분, 표본 4주)","필요 인상률 114% = 45.7 ÷ 40.0 × 100 → 120% 이하: ① 생산성 조정 가능"]},{"id":"A4010","name":"철골 보강 Zone 3","trade":"철골","zone":"Zone 3","activityType":"task","status":"in_progress","uom":"ton","calendar":"주 5일 · 1일 8시간","baselineQty":96,"plannedQty":96,"actualQty":48,"remainingQty":48,"qtyOverrideApplied":false,"officialPct":50.0,"earlyStart":"2026-12-18","earlyFinish":"2027-01-05","lateStart":"2026-12-16","lateFinish":"2026-12-31","remainingDuration":10,"totalFloat":-2,"negativeFloat":2,"availableWorkdays":8,"needDailyProd":6.0,"currentDailyProd":5.7,"increasePct":105.3,"verdict":"tier1","reason":"작업조 1개 추가로 만회할 수 있습니다.","action":"작업조 1개 추가(3명→4명)","recoveryDays":2,"reasonCodes":[],"tactics":["T6"],"addedResources":"인력 1명 × 8작업일","risk":"용접 검사 1회 추가","precondition":"양중 장비 일정 확인","approver":"현장소장","decisionDue":"2026-12-23","gateChecks":[{"name":"자원 한도","state":"ok","note":"철골공 3명 → 4명 증원 가능"},{"name":"작업 공간","state":"ok","note":"Zone 3 양중 시간 확보"},{"name":"자재 리드타임","state":"ok","note":"보강재 반입 완료"},{"name":"강제 제약","state":"ok","note":"해당 없음"}],"calcNotes":["가용 작업일 8일 = 늦은 완료일 − 조기 시작일","필요 일일 생산성 6.0 ton/일 = 잔여 물량 48 ton ÷ 가용 8 작업일","현재 실증 생산성 5.7 ton/일 (최근 정상 구간 증분, 표본 4주)","필요 인상률 105% = 6.0 ÷ 5.7 × 100 → 120% 이하: ① 생산성 조정 가능"]},{"id":"A2030","name":"펌프실 배관 설치","trade":"배관","zone":"지하 펌프실","activityType":"task","status":"in_progress","uom":"m","calendar":"주 5일 · 1일 8시간","baselineQty":420,"plannedQty":420,"actualQty":210,"remainingQty":210,"qtyOverrideApplied":false,"officialPct":50.0,"earlyStart":"2026-12-18","earlyFinish":"2026-12-29","lateStart":"2026-12-17","lateFinish":"2026-12-28","remainingDuration":6,"totalFloat":-1,"negativeFloat":1,"availableWorkdays":5,"needDailyProd":42.0,"currentDailyProd":32.5,"increasePct":129.2,"verdict":"tier2","reason":"대기 기간을 줄이고 작업조를 보강해야 합니다.","action":"대기 기간 2일 축소 + 작업조 보강","recoveryDays":2,"reasonCodes":[],"tactics":["T1","T6"],"addedResources":"인력 1명 × 5작업일","risk":"검측 일정 조정 필요","precondition":"승인 대기 단축 합의","approver":"공정팀장","decisionDue":"2026-12-23","gateChecks":[{"name":"자원 한도","state":"ok","note":"배관공 1명 증원 가능"},{"name":"작업 공간","state":"ok","note":"펌프실 단독 작업면 확보"},{"name":"자재 리드타임","state":"ok","note":"밸브류 반입 완료"},{"name":"강제 제약","state":"ok","note":"승인 대기 2 작업일 축소 합의 필요"}],"calcNotes":["가용 작업일 5일 = 늦은 완료일 − 조기 시작일","필요 일일 생산성 42.0 m/일 = 잔여 물량 210 m ÷ 가용 5 작업일","현재 실증 생산성 32.5 m/일 (최근 정상 구간 증분, 표본 4주)","필요 인상률 129% = 42.0 ÷ 32.5 × 100 → 120% 초과·140% 이하: ② 로직 병행 필요"]},{"id":"A3050","name":"타일 설치 Zone 1","trade":"타일","zone":"Zone 1","activityType":"task","status":"in_progress","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":500,"plannedQty":500,"actualQty":200,"remainingQty":300,"qtyOverrideApplied":false,"officialPct":40.0,"earlyStart":"2026-12-18","earlyFinish":"2027-01-05","lateStart":"2026-12-14","lateFinish":"2026-12-29","remainingDuration":10,"totalFloat":-4,"negativeFloat":4,"availableWorkdays":6,"needDailyProd":50.0,"currentDailyProd":30.0,"increasePct":166.7,"verdict":"tier3","reason":"타일공 최대 인원 한도로 지금 논리로는 불가합니다.","action":"목표일 재협상·범위 조정 안건","recoveryDays":0,"reasonCodes":["P-CAP","P-MAX"],"firstVerdict":"tier3","tactics":[],"addedResources":"—","risk":"—","precondition":"—","approver":"—","decisionDue":"2026-12-22","gateChecks":[{"name":"필요 인상률","state":"block","note":"R 167% > 140% (필요 50 m²/일 ÷ 현재 30 m²/일)"},{"name":"자원 한도","state":"block","note":"타일공 최대 4명 × 10 m²/일 = 40 m²/일 < 필요 50 m²/일"},{"name":"작업 공간","state":"ok","note":"Zone 1 작업면 1개"},{"name":"강제 제약","state":"ok","note":"해당 없음"}],"calcNotes":["가용 작업일 6일 = 늦은 완료일 − 조기 시작일","필요 일일 생산성 50.0 m²/일 = 잔여 물량 300 m² ÷ 가용 6 작업일","현재 실증 생산성 30.0 m²/일 (최근 정상 구간 증분, 표본 5주)","필요 인상률 167% > 140% → ③ 물리적 불가 (P-CAP)","필요 자원 5명 = 50 m²/일 ÷ 1인 10 m²/일 → 현장 최대 4명(40 m²/일) → P-MAX"]},{"id":"A4030","name":"특수 커튼월 반입 대기","trade":"커튼월","zone":"Zone 3","activityType":"task","status":"not_started","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":300,"plannedQty":300,"actualQty":0,"remainingQty":300,"qtyOverrideApplied":false,"officialPct":0.0,"earlyStart":"2026-12-21","earlyFinish":"2026-12-29","lateStart":"2026-12-18","lateFinish":"2026-12-28","remainingDuration":5,"totalFloat":-1,"negativeFloat":1,"availableWorkdays":4,"needDailyProd":75.0,"currentDailyProd":60.0,"increasePct":125.0,"verdict":"tier3","reason":"자재 리드타임이 길어 지금 일정으로는 불가합니다.","action":"대체 자재·긴급 조달만 검토 가능","recoveryDays":0,"reasonCodes":["P-MAT"],"firstVerdict":"tier2","tactics":[],"addedResources":"—","risk":"—","precondition":"—","approver":"발주처·자재팀","decisionDue":"2026-12-23","gateChecks":[{"name":"자재 리드타임","state":"block","note":"리드타임 21일 · 필요 반입 D-5 → 16일 부족"},{"name":"자원 한도","state":"ok","note":"시공 작업조 확보 가능"},{"name":"작업 공간","state":"ok","note":"Zone 3 반입 동선 확보"},{"name":"강제 제약","state":"ok","note":"해당 없음"}],"calcNotes":["가용 작업일 4일 = 늦은 완료일 − 조기 시작일","필요 일일 생산성 75.0 m²/일 = 잔여 물량 300 m² ÷ 가용 4 작업일","현재 실증 생산성 60.0 m²/일 (유사 공종 중앙값 상속, 표본 한계 3건)","필요 인상률 125% → 1차 판정 ② 로직 병행 필요","자재 리드타임 21일 > 필요 반입일까지 5일 → 최종 ③ 물리적 불가 (P-MAT)"]},{"id":"A2010","name":"배관 압력시험 Zone 2","trade":"배관","zone":"Zone 2","activityType":"task","status":"in_progress","uom":"m","calendar":"주 5일 · 1일 8시간","baselineQty":600,"plannedQty":600,"actualQty":480,"remainingQty":120,"qtyOverrideApplied":false,"officialPct":80.0,"earlyStart":"2026-12-18","earlyFinish":"2026-12-23","lateStart":"2026-12-30","lateFinish":"2027-01-05","remainingDuration":3,"totalFloat":7,"negativeFloat":0,"availableWorkdays":10,"needDailyProd":12.0,"currentDailyProd":13.0,"increasePct":92,"verdict":"enough","reason":"여유 작업일 7일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A2040","name":"설비 기초","trade":"토공","zone":"지하 펌프실","activityType":"task","status":"in_progress","uom":"m³","calendar":"주 5일 · 1일 8시간","baselineQty":400,"plannedQty":400,"actualQty":240,"remainingQty":160,"qtyOverrideApplied":false,"officialPct":60.0,"earlyStart":"2026-12-18","earlyFinish":"2026-12-24","lateStart":"2026-12-29","lateFinish":"2027-01-05","remainingDuration":4,"totalFloat":6,"negativeFloat":0,"availableWorkdays":10,"needDailyProd":16.0,"currentDailyProd":18.2,"increasePct":88,"verdict":"enough","reason":"여유 작업일 6일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A2050","name":"덕트 설치 Zone 2","trade":"공조","zone":"Zone 2","activityType":"task","status":"in_progress","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":1200,"plannedQty":1200,"actualQty":720,"remainingQty":480,"qtyOverrideApplied":false,"officialPct":60.0,"earlyStart":"2026-12-18","earlyFinish":"2026-12-31","lateStart":"2026-12-30","lateFinish":"2027-01-12","remainingDuration":8,"totalFloat":7,"negativeFloat":0,"availableWorkdays":15,"needDailyProd":32.0,"currentDailyProd":36.8,"increasePct":87,"verdict":"enough","reason":"여유 작업일 7일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A3030","name":"단열재 시공 Zone 1","trade":"단열","zone":"Zone 1","activityType":"task","status":"not_started","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":800,"plannedQty":800,"actualQty":0,"remainingQty":800,"qtyOverrideApplied":false,"officialPct":0.0,"earlyStart":"2026-12-21","earlyFinish":"2026-12-29","lateStart":"2026-12-29","lateFinish":"2027-01-06","remainingDuration":5,"totalFloat":5,"negativeFloat":0,"availableWorkdays":10,"needDailyProd":80.0,"currentDailyProd":84.2,"increasePct":95,"verdict":"enough","reason":"여유 작업일 5일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A3040","name":"도어 설치 Zone 2","trade":"창호","zone":"Zone 2","activityType":"task","status":"not_started","uom":"개","calendar":"주 5일 · 1일 8시간","baselineQty":48,"plannedQty":48,"actualQty":0,"remainingQty":48,"qtyOverrideApplied":false,"officialPct":0.0,"earlyStart":"2026-12-21","earlyFinish":"2026-12-28","lateStart":"2027-01-04","lateFinish":"2027-01-08","remainingDuration":4,"totalFloat":8,"negativeFloat":0,"availableWorkdays":12,"needDailyProd":4.0,"currentDailyProd":4.4,"increasePct":90,"verdict":"enough","reason":"여유 작업일 8일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A4020","name":"지붕 방수","trade":"방수","zone":"옥상","activityType":"task","status":"in_progress","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":900,"plannedQty":900,"actualQty":480,"remainingQty":420,"qtyOverrideApplied":false,"officialPct":53.3,"earlyStart":"2026-12-18","earlyFinish":"2026-12-29","lateStart":"2027-01-04","lateFinish":"2027-01-12","remainingDuration":6,"totalFloat":9,"negativeFloat":0,"availableWorkdays":15,"needDailyProd":28.0,"currentDailyProd":33.3,"increasePct":84,"verdict":"enough","reason":"여유 작업일 9일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A4040","name":"외부 조경 기초","trade":"조경","zone":"외부","activityType":"task","status":"not_started","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":600,"plannedQty":600,"actualQty":0,"remainingQty":600,"qtyOverrideApplied":false,"officialPct":0.0,"earlyStart":"2026-12-21","earlyFinish":"2026-12-30","lateStart":"2027-01-08","lateFinish":"2027-01-18","remainingDuration":6,"totalFloat":12,"negativeFloat":0,"availableWorkdays":18,"needDailyProd":33.3,"currentDailyProd":34.7,"increasePct":96,"verdict":"enough","reason":"여유 작업일 12일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A4050","name":"외벽 석재 마감 Zone 3","trade":"석공","zone":"Zone 3","activityType":"task","status":"in_progress","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":500,"plannedQty":500,"actualQty":190,"remainingQty":310,"qtyOverrideApplied":false,"officialPct":38.0,"earlyStart":"2026-12-18","earlyFinish":"2026-12-30","lateStart":"2026-12-29","lateFinish":"2027-01-08","remainingDuration":7,"totalFloat":6,"negativeFloat":0,"availableWorkdays":13,"needDailyProd":23.8,"currentDailyProd":26.2,"increasePct":91,"verdict":"enough","reason":"여유 작업일 6일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A5010","name":"준공 청소","trade":"마감","zone":"전층","activityType":"task","status":"not_started","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":3000,"plannedQty":3000,"actualQty":0,"remainingQty":3000,"qtyOverrideApplied":false,"officialPct":0.0,"earlyStart":"2026-12-28","earlyFinish":"2027-01-05","lateStart":"2027-01-12","lateFinish":"2027-01-19","remainingDuration":5,"totalFloat":10,"negativeFloat":0,"availableWorkdays":15,"needDailyProd":200.0,"currentDailyProd":215.1,"increasePct":93,"verdict":"enough","reason":"여유 작업일 10일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A5020","name":"급수·급탕 시운전","trade":"기계","zone":"전층","activityType":"task","status":"not_started","uom":"회","calendar":"주 5일 · 1일 8시간","baselineQty":24,"plannedQty":24,"actualQty":0,"remainingQty":24,"qtyOverrideApplied":false,"officialPct":0.0,"earlyStart":"2026-12-28","earlyFinish":"2027-01-05","lateStart":"2027-01-04","lateFinish":"2027-01-11","remainingDuration":5,"totalFloat":4,"negativeFloat":0,"availableWorkdays":9,"needDailyProd":2.7,"currentDailyProd":3.0,"increasePct":89,"verdict":"enough","reason":"여유 작업일 4일 — 만회 대상 아님","action":"—","recoveryDays":0},{"id":"A1010","name":"터파기","trade":"토공","zone":"외부","activityType":"task","status":"completed","uom":"m³","calendar":"주 5일 · 1일 8시간","baselineQty":3200,"plannedQty":3200,"actualQty":3200,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-09-01","earlyFinish":"2026-09-22","lateStart":"2026-09-01","lateFinish":"2026-09-22","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1020","name":"기초 콘크리트","trade":"콘크리트","zone":"기초","activityType":"task","status":"completed","uom":"m³","calendar":"주 5일 · 1일 8시간","baselineQty":1850,"plannedQty":1850,"actualQty":1850,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-09-22","earlyFinish":"2026-10-08","lateStart":"2026-09-22","lateFinish":"2026-10-08","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1030","name":"지하 벽체","trade":"콘크리트","zone":"지하","activityType":"task","status":"completed","uom":"m³","calendar":"주 5일 · 1일 8시간","baselineQty":1240,"plannedQty":1240,"actualQty":1240,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-10-05","earlyFinish":"2026-10-21","lateStart":"2026-10-05","lateFinish":"2026-10-21","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1040","name":"지하 골조","trade":"콘크리트","zone":"지하","activityType":"task","status":"completed","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":2600,"plannedQty":2600,"actualQty":2600,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-10-19","earlyFinish":"2026-11-02","lateStart":"2026-10-19","lateFinish":"2026-11-02","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1050","name":"1층 골조","trade":"콘크리트","zone":"Zone 1","activityType":"task","status":"completed","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":2400,"plannedQty":2400,"actualQty":2400,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-10-26","earlyFinish":"2026-11-09","lateStart":"2026-10-26","lateFinish":"2026-11-09","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1060","name":"2층 골조","trade":"콘크리트","zone":"Zone 1","activityType":"task","status":"completed","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":2400,"plannedQty":2400,"actualQty":2400,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-11-02","earlyFinish":"2026-11-16","lateStart":"2026-11-02","lateFinish":"2026-11-16","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1070","name":"3층 골조","trade":"콘크리트","zone":"Zone 2","activityType":"task","status":"completed","uom":"m²","calendar":"주 5일 · 1일 8시간","baselineQty":2400,"plannedQty":2400,"actualQty":2400,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-11-09","earlyFinish":"2026-11-23","lateStart":"2026-11-09","lateFinish":"2026-11-23","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1080","name":"지붕 골조","trade":"철골","zone":"옥상","activityType":"task","status":"completed","uom":"ton","calendar":"주 5일 · 1일 8시간","baselineQty":96,"plannedQty":96,"actualQty":96,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-11-16","earlyFinish":"2026-11-26","lateStart":"2026-11-16","lateFinish":"2026-11-26","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1090","name":"외벽 골조","trade":"철골","zone":"Zone 3","activityType":"task","status":"completed","uom":"ton","calendar":"주 5일 · 1일 8시간","baselineQty":128,"plannedQty":128,"actualQty":128,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-11-16","earlyFinish":"2026-11-30","lateStart":"2026-11-16","lateFinish":"2026-11-30","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"A1100","name":"지하 배수 배관","trade":"배관","zone":"지하","activityType":"task","status":"completed","uom":"m","calendar":"주 5일 · 1일 8시간","baselineQty":640,"plannedQty":640,"actualQty":640,"remainingQty":0,"qtyOverrideApplied":false,"officialPct":100.0,"earlyStart":"2026-11-02","earlyFinish":"2026-11-16","lateStart":"2026-11-02","lateFinish":"2026-11-16","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"완료 공정 — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"L001","name":"현장 안전관리·정리","trade":"안전","zone":"전층","activityType":"loe","status":"in_progress","uom":"일","calendar":"주 5일 · 1일 8시간","baselineQty":45,"plannedQty":45,"actualQty":30,"remainingQty":15,"qtyOverrideApplied":false,"officialPct":66.7,"earlyStart":"2026-11-01","earlyFinish":"2027-01-05","lateStart":"2026-11-01","lateFinish":"2027-01-05","remainingDuration":45,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"LOE — 역산·생산성 계산 제외","action":"—","recoveryDays":0},{"id":"M900","name":"준공","trade":"마일스톤","zone":"전층","activityType":"milestone","status":"not_started","uom":"건","calendar":"주 5일 · 1일 8시간","baselineQty":1,"plannedQty":1,"actualQty":0,"remainingQty":1,"qtyOverrideApplied":false,"officialPct":0.0,"earlyStart":"2027-01-15","earlyFinish":"2027-01-15","lateStart":"2027-01-15","lateFinish":"2027-01-15","remainingDuration":0,"totalFloat":0,"negativeFloat":0,"availableWorkdays":0,"needDailyProd":0,"currentDailyProd":0,"increasePct":100.0,"verdict":"excluded","reason":"마일스톤 — 역산·생산성 계산 제외","action":"—","recoveryDays":0}]}</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('report-data').textContent);
+  var R = DATA.report, S = DATA.summary, G = DATA.gate, P = DATA.prescriptions;
+  var ACTS = DATA.activities;
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function num(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return '—';
+    return v.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+  }
+  function n1(n) { return Number(n).toFixed(1); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function parseISO(s) { var p = String(s).split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function mmdd(s) { var d = parseISO(s); return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()); }
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  function dowKr(iso) { return DOW[parseISO(iso).getDay()]; }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  var HOLIDAYS = {};
+  (R.holidays || []).forEach(function (h) { HOLIDAYS[h] = 1; });
+  var DATA_DATE = R.dataDate;
+
+  function isWorkday(d) {
+    var wd = d.getDay();
+    if (wd === 0 || wd === 6) return false;
+    return !HOLIDAYS[isoDate(d)];
+  }
+  function workdaysFromDataDate(isoStr) {
+    var a = parseISO(DATA_DATE), b = parseISO(isoStr);
+    if (b.getTime() === a.getTime()) return 0;
+    var step = b > a ? 1 : -1, c = 0, d = new Date(a.getTime());
+    while ((step > 0 && d < b) || (step < 0 && d > b)) {
+      d.setDate(d.getDate() + step);
+      if (isWorkday(d)) c += step;
+    }
+    return c;
+  }
+  function workdaysBetween(fromISO, toISO) {
+    var a = parseISO(fromISO), b = parseISO(toISO);
+    if (b.getTime() === a.getTime()) return 0;
+    var step = b > a ? 1 : -1, c = 0, d = new Date(a.getTime());
+    while ((step > 0 && d < b) || (step < 0 && d > b)) {
+      d.setDate(d.getDate() + step);
+      if (isWorkday(d)) c += step;
+    }
+    return c;
+  }
+  function signedWd(n) { return (n > 0 ? '+' : (n < 0 ? '−' : '')) + num(Math.abs(n)) + ' 작업일'; }
+
+  var VERDICT = {
+    tier1: { full: '① 생산성 조정 가능', short: '① 생산성 조정', cls: 'st-t1', tone: 't1', color: '#1f7a3a' },
+    tier2: { full: '② 로직 병행 필요', short: '② 로직 병행', cls: 'st-t2', tone: 't2', color: '#9a5b00' },
+    tier3: { full: '③ 물리적 불가', short: '③ 물리적 불가', cls: 'st-t3', tone: 't3', color: '#c4161c' },
+    enough: { full: '여유 있음', short: '여유 있음', cls: 'st-enough', tone: 'en', color: '#3a5580' },
+    excluded: { full: '제외', short: '제외', cls: 'st-done', tone: 'ex', color: '#4b5563' }
+  };
+  var SUMMARY_VERDICT = {
+    achievable: { label: '달성 가능', cls: 'v-ok', line: '현재 처방으로 목표일을 맞출 수 있습니다.' },
+    conditional: { label: '조건부 가능', cls: 'v-cond', line: '조건을 충족하면 목표일을 맞출 수 있습니다.' },
+    impossible: { label: '달성 불가', cls: 'v-no', line: '현재 논리와 자원으로는 목표일을 맞출 수 없습니다.' }
+  };
+  var SCEN_VERDICT = {
+    adopt: { label: '채택', cls: 'st-t1', tone: 'ok' },
+    backup: { label: '차선', cls: 'st-warn', tone: 'warn' },
+    impossible: { label: '불가', cls: 'st-t3', tone: 'danger' }
+  };
+  var CODE_KO = {
+    'P-CAP': '필요 인상률 초과', 'P-MAX': '자원 한도 초과', 'P-MAT': '자재 리드타임 부족',
+    'P-SPACE': '작업 공간 한계', 'P-CON': '강제 제약 충돌', 'P-LAG': '단축 불가 기간 침범',
+    'P-DATA': '근거 자료 없음'
+  };
+  var TACTIC_KO = {
+    T1: '대기 기간 줄이기', T2: '앞뒤 작업 겹치기', T3: '구역 나누기', T4: '불필요한 제약 풀기',
+    T5: '인력·장비 추가', T6: '작업조·교대 늘리기', T7: '공법·순서 바꾸기'
+  };
+  var GATE_STATE = {
+    green: { label: '정상', cls: 'st-ok' }, yellow: { label: '주의', cls: 'st-warn' }, red: { label: '경보', cls: 'st-danger' }
+  };
+  var GATE_STATUS = {
+    pass: { label: '통과', cls: 'st-ok' }, partial: { label: '부분 통과', cls: 'st-warn' }, hold: { label: '보류', cls: 'st-danger' }
+  };
+  var CHECK_STATE = { ok: '통과', warn: '주의', block: '걸림', na: '해당 없음' };
+  var TH = R.thresholds || {};
+  var T1_MAX = Number(TH.tier1MaxPct != null ? TH.tier1MaxPct : 120);
+  var T2_MAX = Number(TH.tier2MaxPct != null ? TH.tier2MaxPct : 140);
+
+  var ACT_BY_ID = {};
+  ACTS.forEach(function (a) { ACT_BY_ID[a.id] = a; });
+
+  function verdictRank(v) {
+    return v === 'tier1' ? 0 : (v === 'tier2' ? 1 : (v === 'tier3' ? 2 : (v === 'enough' ? 3 : 4)));
+  }
+  function fmtProd(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '0';
+    return (Math.round(n * 100) / 100).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+  }
+  function statusKo(s) { return s === 'in_progress' ? '진행 중' : (s === 'not_started' ? '미착수' : '완료'); }
+  function typeKo(t) { return t === 'loe' ? 'LOE' : (t === 'milestone' ? '마일스톤' : '공정'); }
+
+  /* ====================================================================
+     헤더
+  ==================================================================== */
+  function renderHeader() {
+    document.getElementById('reportTitle').textContent = R.title;
+    document.getElementById('brandName').textContent = R.title.replace(/^P6\s*/, '');
+    var line = '기준일 ' + R.dataDate + ' (' + dowKr(R.dataDate) + ') · 목표일 ' + R.targetFinish + ' (' + dowKr(R.targetFinish) + ')';
+    if (R.isSample) line += '<span class="sample-pill">샘플 데이터</span>';
+    document.getElementById('dateLine').innerHTML = line;
+    document.title = R.title + ' — ' + R.projectName + ' (기준일 ' + R.dataDate + ')';
+    $('#printTitle').textContent = R.title;
+    $('#printSub').textContent = R.projectName + ' · ' + R.projectId + ' · 기준일 ' + R.dataDate + ' · 목표일 ' + R.targetFinish;
+    $('#printMeta').innerHTML = esc(R.specVersion) + '<br>기준일 ' + esc(R.dataDate) + (R.isSample ? ' · 샘플 데이터' : '');
+    $('#reportFoot').innerHTML =
+      '처방은 승인 상정 안건이며 확정 일정이 아닙니다. · 모든 계산은 공정 단위, 작업일 캘린더 기준 · ' +
+      esc(R.specVersion) + ' · 기준일 ' + esc(R.dataDate) + ' · 목표일 ' + esc(R.targetFinish) +
+      (R.isSample ? ' · <b>샘플 데이터(검증용)</b>' : '');
+    $('#printFoot').textContent = '처방은 승인 상정 안건이며 확정 일정이 아닙니다. ' + R.specVersion + ' · 기준일 ' + R.dataDate + ' · 목표일 ' + R.targetFinish + (R.isSample ? ' · 샘플 데이터' : '');
+    $('#evSub').textContent = '접힌 항목을 눌러 상세 계산 · 기준을 확인합니다';
+  }
+
+  /* ====================================================================
+     01 핵심 요약 — 판정 카드
+  ==================================================================== */
+  function renderVerdict() {
+    var vm = SUMMARY_VERDICT[S.verdict] || SUMMARY_VERDICT.conditional;
+    var need = Number(P.requiredWorkdays != null ? P.requiredWorkdays : S.shortfallWorkdays);
+    var have = Number(S.recoverableWorkdays != null ? S.recoverableWorkdays : 0);
+    var short = Number(S.shortfallWorkdays || 0);
+    var h = '<div class="hero-head"><span class="hero-title">목표일 달성 판정</span><span class="hero-meta">기준일 ' + mmdd(R.dataDate) + ' (' + dowKr(R.dataDate) + ') · ' + esc(R.targetFinishSource || '목표일 기준') + '</span></div>';
+    h += '<div class="verdict-top">' +
+      '<div class="verdict-big"><span class="vb-num" data-count="' + short + '" data-dec="0">' + num(short) + '</span><span class="vb-unit">' + (short > 0 ? '작업일 부족' : '부족 없음') + '</span></div>' +
+      '<span class="verdict-pill ' + vm.cls + '">' + esc(vm.label) + '</span></div>';
+    var curGap = workdaysBetween(R.targetFinish, S.currentForecastFinish);
+    var recGap = workdaysBetween(R.targetFinish, S.recoveredFinish);
+    var recNote = recGap > 0 ? ('목표일 ' + signedWd(recGap)) : (recGap < 0 ? ('목표일보다 ' + num(Math.abs(recGap)) + ' 작업일 앞섬') : '목표일 충족');
+    var recCls = recGap > 0 ? 'warn' : 'ok';
+    var curCls = curGap > 0 ? 'warn' : 'ok';
+    h += '<div class="date-pair">' +
+      '<div class="dp-item"><span class="dp-k">현재 예상 완료</span><b class="dp-v ' + curCls + '">' + esc(S.currentForecastFinish) + '</b><span class="dp-s">' + (curGap > 0 ? '목표일 ' + signedWd(curGap) : (curGap < 0 ? '목표일보다 ' + num(Math.abs(curGap)) + ' 작업일 앞섬' : '목표일과 같음')) + '</span></div>' +
+      '<span class="dp-arrow" aria-hidden="true">→</span>' +
+      '<div class="dp-item"><span class="dp-k">복구 후 예상 완료</span><b class="dp-v ' + recCls + '">' + esc(S.recoveredFinish) + '</b><span class="dp-s">' + esc(recNote) + '</span></div>' +
+      '</div>';
+    var pct = need > 0 ? Math.min(100, Math.round(have / need * 100)) : 100;
+    var met = have >= need;
+    h += '<div class="recov-gauge">' +
+      '<div class="rg-head"><span class="rg-k">채택 처방으로 확보</span><span class="rg-v"><b>' + num(have) + '</b> / ' + num(need) + ' 작업일</span></div>' +
+      '<div class="rg-track" role="img" aria-label="확보 ' + num(have) + ' 작업일, 필요 ' + num(need) + ' 작업일"><div class="rg-fill ' + (met ? 'ok' : 'short') + '" style="width:' + pct + '%"></div></div>' +
+      '<div class="rg-note">' + (met ? '필요한 만회 작업일을 채웠습니다.' : (num(Math.max(0, need - have)) + ' 작업일이 더 필요합니다 — 목표일 재협상 안건으로 넘깁니다.')) + '</div>' +
+      '</div>';
+    var note = S.verdictNote || vm.line;
+    if (note) h += '<p class="verdict-note">' + esc(note) + '</p>';
+    $('#cardVerdict').innerHTML = h;
+  }
+
+  /* ====================================================================
+     01 핵심 요약 — 일정 비교(작업일 막대)
+  ==================================================================== */
+  function renderTimeline() {
+    var targetWd = Math.max(0, workdaysFromDataDate(R.targetFinish));
+    var fcWd = Math.max(0, workdaysFromDataDate(S.currentForecastFinish));
+    var recWd = Math.max(0, workdaysFromDataDate(S.recoveredFinish));
+    var maxWd = Math.max(targetWd, fcWd, recWd, 1);
+    var span = maxWd + 4;
+    var W = 720, H = 176, X0 = 98, X1 = 648;
+    function X(wd) { return Math.round((X0 + (Math.max(0, wd) / span) * (X1 - X0)) * 10) / 10; }
+    function dateLabel(iso) { return iso.slice(5); }
+
+    var gap = fcWd - targetWd;
+    var recGap = recWd - targetWd;
+    var aria = '일정 비교: 목표일 ' + R.targetFinish + ' (' + targetWd + ' 작업일), 현재 예상 완료 ' + S.currentForecastFinish +
+      ' (' + signedWd(gap) + '), 복구 후 ' + S.recoveredFinish + ' (' + (recGap > 0 ? signedWd(recGap) + ' 남음' : '목표일 충족') + ')';
+
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<defs>' +
+      '<linearGradient id="tlTarget" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e8e93"/><stop offset="1" stop-color="#3a3a3c"/></linearGradient>' +
+      '<linearGradient id="tlCur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde047"/><stop offset="0.55" stop-color="#f59e0b"/><stop offset="1" stop-color="#ea580c"/></linearGradient>' +
+      '<linearGradient id="tlRec" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#059669"/></linearGradient>' +
+      '<pattern id="tlHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(255,59,48,.20)"/><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(255,59,48,.55)" stroke-width="2.4"/></pattern>' +
+      '</defs>';
+
+    var rows = [
+      { key: 'target', label: '목표일', wd: targetWd, y: 30, hgt: 12, date: R.targetFinish, grad: 'url(#tlTarget)', ink: '#3a3a3c', val: dateLabel(R.targetFinish) },
+      { key: 'cur', label: '현재 예상', wd: fcWd, y: 64, hgt: 18, date: S.currentForecastFinish, grad: 'url(#tlCur)', ink: '#9a5b00', val: dateLabel(S.currentForecastFinish) },
+      { key: 'rec', label: '복구 후', wd: recWd, y: 100, hgt: 18, date: S.recoveredFinish, grad: 'url(#tlRec)', ink: '#1f7a3a', val: dateLabel(S.recoveredFinish) }
+    ];
+    rows.forEach(function (r) {
+      var cy = r.y + r.hgt / 2;
+      s += '<text x="4" y="' + (cy + 4.5) + '" font-size="13.5" font-weight="800" fill="#3a3a3c">' + esc(r.label) + '</text>';
+      // track
+      s += '<rect x="' + X0 + '" y="' + r.y + '" width="' + (X1 - X0) + '" height="' + r.hgt + '" rx="' + (r.hgt / 2) + '" fill="rgba(15,23,42,.06)"/>';
+      var wpx = Math.max(3, X(r.wd) - X0);
+      s += '<rect x="' + X0 + '" y="' + r.y + '" width="' + wpx + '" height="' + r.hgt + '" rx="' + (r.hgt / 2) + '" fill="' + r.grad + '"/>';
+      if (r.key === 'cur' && gap > 0) {
+        var ox = X(targetWd), ow = X(fcWd) - ox;
+        s += '<rect x="' + ox + '" y="' + r.y + '" width="' + ow + '" height="' + r.hgt + '" rx="' + (r.hgt / 2) + '" fill="url(#tlHatch)" stroke="rgba(255,59,48,.55)" stroke-width="1"/>';
+        var mid = ox + ow / 2;
+        var txt = '+' + num(gap) + ' 작업일';
+        if (ow >= 54) {
+          s += '<text x="' + mid + '" y="' + (r.y - 6) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c4161c">' + esc(txt) + '</text>';
+        } else {
+          s += '<text x="' + X(fcWd) + '" y="' + (r.y - 6) + '" text-anchor="end" font-size="12.5" font-weight="800" fill="#c4161c">' + esc(txt) + '</text>';
+        }
+      }
+      if (r.key === 'rec' && recGap > 0) {
+        var ox2 = X(targetWd), ow2 = X(recWd) - ox2;
+        s += '<rect x="' + ox2 + '" y="' + r.y + '" width="' + ow2 + '" height="' + r.hgt + '" rx="' + (r.hgt / 2) + '" fill="url(#tlHatch)" stroke="rgba(255,59,48,.55)" stroke-width="1"/>';
+      }
+      var lx = Math.min(X1 + 6, X(r.wd) + 8);
+      var anchor = (lx > X1 - 30) ? 'end' : 'start';
+      var full = r.val + (r.key === 'rec' ? (recGap > 0 ? ' · ' + num(recGap) + '일 남음' : ' · 충족') : (r.key === 'cur' && gap > 0 ? ' · +' + num(gap) + '일' : ''));
+      if (anchor === 'end') s += '<text x="' + (X1 - 4) + '" y="' + (cy + 4.5) + '" text-anchor="end" font-size="13" font-weight="800" fill="' + r.ink + '">' + esc(full) + '</text>';
+      else s += '<text x="' + lx + '" y="' + (cy + 4.5) + '" font-size="13" font-weight="800" fill="' + r.ink + '">' + esc(full) + '</text>';
+    });
+
+    // 기준일 세로선
+    var x0 = X(0);
+    s += '<line x1="' + x0 + '" y1="20" x2="' + x0 + '" y2="' + 132 + '" stroke="rgba(15,23,42,.35)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<text x="' + (x0 + 5) + '" y="' + 148 + '" font-size="11.5" font-weight="700" fill="#6e6e73">기준일 ' + mmdd(R.dataDate) + '</text>';
+
+    // 축
+    s += '<line x1="' + X0 + '" y1="132" x2="' + X1 + '" y2="132" stroke="rgba(15,23,42,.16)" stroke-width="1.5"/>';
+    var stepWd = maxWd > 30 ? 10 : (maxWd > 14 ? 5 : (maxWd > 6 ? 2 : 1));
+    for (var wd = 0; wd <= maxWd; wd += stepWd) {
+      var xx = X(wd);
+      s += '<line x1="' + xx + '" y1="132" x2="' + xx + '" y2="138" stroke="rgba(15,23,42,.25)" stroke-width="1.2"/>';
+      s += '<text x="' + xx + '" y="154" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8e8e93">' + wd + '</text>';
+    }
+    var lastX = X(maxWd);
+    s += '<text x="' + (Math.min(X1, lastX + 24)) + '" y="154" text-anchor="end" font-size="11.5" font-weight="600" fill="#8e8e93">작업일</text>';
+    s += '</svg>';
+
+    var h = '<div class="hero-head"><span class="hero-title">일정 비교 — 목표일 vs 현재 예상 vs 복구 후</span><span class="hero-meta">가로축 = 기준일 ' + mmdd(R.dataDate) + '부터 작업일 수(주말·공휴일 제외)</span></div>';
+    h += '<div class="timeline-wrap">' + s + '</div>';
+    var n3 = (S.counts && S.counts.tier3) || 0;
+    if (n3 > 0) h += '<div class="tl-note">③ 물리적 불가 ' + num(n3) + '건은 처방 단축에서 빠졌습니다 — 목표일 재협상·범위 조정 안건입니다.</div>';
+    $('#cardTimeline').innerHTML = h;
+  }
+
+  /* ====================================================================
+     01 핵심 요약 — 우선 복구 작업 Top-N
+  ==================================================================== */
+  function tier12Sort(a, b) {
+    if (b.negativeFloat !== a.negativeFloat) return b.negativeFloat - a.negativeFloat;
+    if (b.increasePct !== a.increasePct) return b.increasePct - a.increasePct;
+    if (b.remainingQty !== a.remainingQty) return b.remainingQty - a.remainingQty;
+    return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
+  }
+  function nfOnlySort(a, b) {
+    if (b.negativeFloat !== a.negativeFloat) return b.negativeFloat - a.negativeFloat;
+    return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
+  }
+  function defaultPriorityIds() {
+    var t12 = ACTS.filter(function (a) { return a.verdict === 'tier1' || a.verdict === 'tier2'; }).sort(tier12Sort);
+    var t3 = ACTS.filter(function (a) { return a.verdict === 'tier3'; }).sort(nfOnlySort);
+    return t12.concat(t3).map(function (a) { return a.id; });
+  }
+  function priorityIds() {
+    var ids = (S.priority && S.priority.length) ? S.priority.slice() : defaultPriorityIds();
+    return ids.filter(function (id) { return !!ACT_BY_ID[id]; });
+  }
+
+  function renderPriorityCard() {
+    var ids = priorityIds();
+    var top = ids.slice(0, 5);
+    var h = '<div class="hero-head"><span class="hero-title">우선 복구 작업 Top ' + top.length + '</span><span class="hero-meta">만회 필요 큰 순 · ①·② 판정</span></div>';
+    if (!top.length) {
+      h += '<p class="verdict-note">지금은 만회가 필요한 공정이 없습니다. 목표일 기준 부족 작업일이 0입니다.</p>';
+      $('#cardPriority').innerHTML = h;
+      return;
+    }
+    h += '<ol class="prio-list">';
+    top.forEach(function (id, i) {
+      var a = ACT_BY_ID[id], v = VERDICT[a.verdict];
+      h += '<li class="prio-item"><button type="button" class="prio-row" data-id="' + esc(a.id) + '" aria-haspopup="dialog">' +
+        '<span class="prio-rank">' + (i + 1) + '</span>' +
+        '<span class="prio-main"><span class="prio-id">' + esc(a.id) + '</span><span class="prio-name">' + esc(a.name) + '</span><span class="prio-meta">' + esc(a.trade) + ' · ' + esc(a.zone) + ' · ' + typeKo(a.activityType) + '</span></span>' +
+        '<span class="prio-nf"><b>' + num(a.negativeFloat) + '</b><span>작업일 부족</span></span>' +
+        '<span class="badge ' + v.cls + '">' + esc(v.short) + '</span></button>' +
+        '<div class="prio-action"><b>처방</b> ' + esc(a.action || '—') + '</div></li>';
+    });
+    h += '</ol>';
+    var n3 = ACTS.filter(function (a) { return a.verdict === 'tier3'; }).length;
+    if (n3 > 0) {
+      h += '<div class="prio-foot"><button type="button" class="link-btn" id="showTier3">③ 물리적 불가 ' + num(n3) + '건 → 재협상 안건 보기</button></div>';
+    }
+    $('#cardPriority').innerHTML = h;
+    var btn = document.getElementById('showTier3');
+    if (btn) btn.addEventListener('click', function () {
+      state.view = 'all'; state.filter = 'tier3'; state.q = ''; state.trade = null; state.page = 1;
+      var si = document.getElementById('searchInput'); if (si) si.value = '';
+      renderChips();
+      switchView('all');
+      var sec = document.getElementById('activities');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* ====================================================================
+     01 핵심 요약 — 처방별 단축 작업일 막대
+  ==================================================================== */
+  function renderBars() {
+    var list = (P.scenarios || []).slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+    var top = list.slice(0, 4);
+    var req = Number(P.requiredWorkdays != null ? P.requiredWorkdays : S.shortfallWorkdays) || 0;
+    var maxScale = Math.max(req, 1);
+    top.forEach(function (sc) { if (Number(sc.recoveryDays) > maxScale) maxScale = Number(sc.recoveryDays); });
+    var h = '<div class="hero-head"><span class="hero-title">처방별 단축 작업일</span><span class="hero-meta">점선 = 필요한 ' + num(req) + ' 작업일 · 상위 ' + top.length + '개</span></div>';
+    if (!top.length) {
+      h += '<p class="verdict-note">비교할 처방 시나리오가 없습니다.</p>';
+      $('#cardBars').innerHTML = h;
+      return;
+    }
+    h += '<div class="hbar-list">';
+    top.forEach(function (sc) {
+      var sv = SCEN_VERDICT[sc.verdict] || SCEN_VERDICT.backup;
+      var days = Number(sc.recoveryDays || 0);
+      var w = sc.verdict === 'impossible' ? 0 : clamp(days / maxScale * 100, 0, 100);
+      var valTxt = sc.verdict === 'impossible' ? '불가' : (num(days) + ' 작업일');
+      h += '<div class="hbar-row ' + esc(sc.verdict) + '">' +
+        '<div class="hbar-top"><span class="hb-rank">' + esc(sc.id || ('S' + sc.rank)) + '</span><span class="hb-name">' + esc(sc.name) + '</span><span class="badge ' + sv.cls + '">' + esc(sv.label) + '</span><span class="hb-val">' + esc(valTxt) + '</span></div>' +
+        '<div class="hbar-track" role="img" aria-label="' + esc(sc.name + ' 단축 ' + valTxt) + '">' +
+        '<div class="hbar-fill" style="width:' + w + '%"></div>' +
+        '<div class="hbar-ref" style="left:' + clamp(req / maxScale * 100, 0, 100) + '%"></div>' +
+        '</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="tl-note">전체 ' + list.length + '개 처방 비교는 03 계산 근거 → ‘로직·생산성 복합 처방 비교’에 있습니다.</div>';
+    $('#cardBars').innerHTML = h;
+  }
+
+  /* ====================================================================
+     02 복구 작업 — 표 · 탭 · 검색 · 페이지
+  ==================================================================== */
+  var state = { view: 'priority', q: '', filter: 'all', trade: null, sortKey: 'nf', sortDir: -1, page: 1, open: null, printing: false, allReady: false };
+  var PAGE_SIZE = 50, PRINT_MAX_ROWS = 500;
+
+  function rvTone(v) { return (VERDICT[v] || VERDICT.excluded).tone; }
+
+  function actRowHTML(a) {
+    var v = VERDICT[a.verdict] || VERDICT.excluded;
+    var tone = v.tone;
+    var h = '<tr class="act-row" data-id="' + esc(a.id) + '" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(a.id + ' ' + a.name + ' 상세 보기') + '">';
+    h += '<td class="c-act"><div class="v8-id">' + esc(a.id) + '</div><div class="v8-name">' + esc(a.name) + '</div><div class="v8-meta">' + esc(a.trade) + ' · ' + esc(a.zone) + ' · ' + statusKo(a.status) + (a.activityType !== 'task' ? ' · ' + typeKo(a.activityType) : '') + '</div></td>';
+    h += '<td class="c-status"><span class="badge ' + v.cls + '">' + esc(v.short) + '</span>';
+    if (a.reasonCodes && a.reasonCodes.length) h += '<div class="v8-meta">' + a.reasonCodes.map(esc).join(' · ') + '</div>';
+    h += '</td>';
+    if (a.negativeFloat > 0) {
+      h += '<td class="c-nf"><div class="nf-big"><b>' + num(a.negativeFloat) + '</b><span>작업일</span></div><div class="v8-meta">가용 ' + num(a.availableWorkdays) + ' 작업일</div></td>';
+    } else {
+      var sub = a.verdict === 'excluded' ? '역산 대상 제외' : ('여유 ' + num(a.totalFloat) + ' 작업일');
+      h += '<td class="c-nf"><div class="nf-zero">—</div><div class="v8-meta">' + esc(sub) + '</div></td>';
+    }
+    if (a.verdict === 'excluded') {
+      h += '<td class="c-r"><div class="nf-zero">—</div><div class="v8-meta">실적 공정률 ' + n1(a.officialPct) + '%</div></td>';
+    } else {
+      var rv = Number(a.increasePct);
+      var pw = clamp(rv / T2_MAX * 100, 0, 100);
+      h += '<td class="c-r"><div class="r-nums"><b class="r-big ' + tone + '">' + num(Math.round(rv)) + '%</b></div>' +
+        '<div class="rbar" aria-hidden="true"><span class="rbar-fill ' + tone + '" style="width:' + pw + '%"></span><i class="rbar-tick" style="left:' + clamp(T1_MAX / T2_MAX * 100, 0, 100) + '%"></i></div>' +
+        '<div class="v8-meta">현재 ' + fmtProd(a.currentDailyProd) + ' → 필요 ' + fmtProd(a.needDailyProd) + ' ' + esc(a.uom) + '/일</div></td>';
+    }
+    var main = '', sub2 = '';
+    if (a.verdict === 'tier1' || a.verdict === 'tier2') { main = a.action; sub2 = a.reason; }
+    else if (a.verdict === 'tier3') { main = a.reason; sub2 = '→ ' + a.action; }
+    else { main = a.reason; sub2 = ''; }
+    h += '<td class="c-reason"><div class="reason-main ' + tone + '">' + esc(main) + '</div>' + (sub2 ? '<div class="reason-sub">' + esc(sub2) + '</div>' : '') + '</td>';
+    h += '</tr>';
+    return h;
+  }
+
+  var TARGETS = ACTS.filter(function (a) { return a.verdict === 'tier1' || a.verdict === 'tier2' || a.verdict === 'tier3'; });
+
+  function priorityRows() {
+    var t12 = TARGETS.filter(function (a) { return a.verdict === 'tier1' || a.verdict === 'tier2'; }).sort(tier12Sort).slice(0, 20);
+    var t3 = TARGETS.filter(function (a) { return a.verdict === 'tier3'; }).sort(nfOnlySort).slice(0, 10);
+    return t12.concat(t3);
+  }
+
+  function renderPriorityTab() {
+    var rows = priorityRows();
+    var body = $('#prioBody');
+    if (!rows.length) {
+      body.innerHTML = '<tr class="empty-row"><td colspan="5">목표일 기준으로 만회가 필요한 공정이 없습니다.</td></tr>';
+    } else {
+      body.innerHTML = rows.map(actRowHTML).join('');
+    }
+    var t12n = TARGETS.filter(function (a) { return a.verdict === 'tier1' || a.verdict === 'tier2'; }).length;
+    var t3n = TARGETS.filter(function (a) { return a.verdict === 'tier3'; }).length;
+    $('#priorityNote').innerHTML = '만회 필요 일수 큰 순으로 <b>①·② 판정 상위 ' + num(Math.min(20, t12n)) + '건</b>' + (t3n ? '과 <b>③ 불가 상위 ' + num(Math.min(10, t3n)) + '건</b>(재협상 안건)' : '') + '을 먼저 보여줍니다. 행을 누르면 상세 근거가 열립니다.';
+    $('#cntPriority').textContent = num(TARGETS.length);
+  }
+
+  /* ---------- 공종 요약 ---------- */
+  var TRADES = null;
+  function buildTrades() {
+    if (TRADES) return TRADES;
+    var map = {};
+    ACTS.forEach(function (a) {
+      var k = a.trade || '기타';
+      var g = map[k];
+      if (!g) { g = map[k] = { key: k, count: 0, target: 0, t1: 0, t2: 0, t3: 0, sumNf: 0, maxNf: 0, rSum: 0, rN: 0 }; }
+      g.count += 1;
+      if (a.verdict === 'tier1') { g.target++; g.t1++; }
+      else if (a.verdict === 'tier2') { g.target++; g.t2++; }
+      else if (a.verdict === 'tier3') { g.target++; g.t3++; }
+      if (a.verdict === 'tier1' || a.verdict === 'tier2' || a.verdict === 'tier3') {
+        g.sumNf += Number(a.negativeFloat) || 0;
+        if (a.negativeFloat > g.maxNf) g.maxNf = a.negativeFloat;
+        g.rSum += Number(a.increasePct) || 0; g.rN += 1;
+      }
+    });
+    TRADES = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+      if (b.sumNf !== a.sumNf) return b.sumNf - a.sumNf;
+      if (b.count !== a.count) return b.count - a.count;
+      return String(a.key).localeCompare(String(b.key), 'ko');
+    });
+    return TRADES;
+  }
+  function renderWbsTab() {
+    var rows = buildTrades();
+    var h = '';
+    rows.forEach(function (g) {
+      var avgR = g.rN ? Math.round(g.rSum / g.rN) : null;
+      var dist = '';
+      if (g.t1) dist += '<span class="badge st-t1">① ' + g.t1 + '</span> ';
+      if (g.t2) dist += '<span class="badge st-t2">② ' + g.t2 + '</span> ';
+      if (g.t3) dist += '<span class="badge st-t3">③ ' + g.t3 + '</span> ';
+      if (!dist) dist = '<span class="muted" style="color:var(--faint)">—</span>';
+      h += '<tr class="wbs-row" data-trade="' + esc(g.key) + '" tabindex="0" aria-label="' + esc(g.key + ' 공종만 전체 검색으로 보기') + '">' +
+        '<td class="c-act">' + esc(g.key) + '</td>' +
+        '<td class="num">' + num(g.count) + '</td>' +
+        '<td class="num"><b>' + num(g.target) + '</b></td>' +
+        '<td class="num">' + (g.sumNf > 0 ? '<b>' + num(g.sumNf) + '</b>' : '—') + '</td>' +
+        '<td class="num">' + (avgR != null ? num(avgR) + '%' : '—') + '</td>' +
+        '<td class="c-status"><span class="wbs-counts">' + dist + '</span></td></tr>';
+    });
+    $('#wbsBody').innerHTML = h;
+    $('#cntWbs').textContent = num(rows.length);
+    var targets = TARGETS.length;
+    $('#wbsNote').innerHTML = '공종별 <b>공정 수와 만회 필요 합계</b>를 묶어 보여줍니다. ①·②·③은 판정별 건수입니다. 만회 대상이 있는 공종 ' + num(rows.filter(function (g) { return g.target > 0; }).length) + '개 · 전체 ' + num(rows.length) + '개 공종.';
+  }
+
+  /* ---------- 전체 검색 ---------- */
+  var FILTERS = [
+    { key: 'all', label: '전체' },
+    { key: 'tier1', label: '① 생산성 조정' },
+    { key: 'tier2', label: '② 로직 병행' },
+    { key: 'tier3', label: '③ 물리적 불가' },
+    { key: 'enough', label: '여유 있음' },
+    { key: 'excluded', label: '제외' }
+  ];
+  var FILTER_COUNT = {};
+  (function () {
+    FILTER_COUNT.all = ACTS.length;
+    ACTS.forEach(function (a) { FILTER_COUNT[a.verdict] = (FILTER_COUNT[a.verdict] || 0) + 1; });
+  })();
+
+  function renderChips() {
+    var h = '';
+    FILTERS.forEach(function (f) {
+      var c = FILTER_COUNT[f.key] || 0;
+      h += '<button type="button" class="chip" role="button" data-filter="' + f.key + '" aria-pressed="' + (state.filter === f.key ? 'true' : 'false') + '">' + esc(f.label) + ' <span class="cnt">' + num(c) + '</span></button>';
+    });
+    $('#filterChips').innerHTML = h;
+  }
+
+  function compareAll(a, b) {
+    var sk = state.sortKey, dir = state.sortDir;
+    if (sk === 'r') {
+      if (b.increasePct !== a.increasePct) return (b.increasePct - a.increasePct) * dir;
+    } else if (sk === 'pct') {
+      if (a.officialPct !== b.officialPct) return (a.officialPct - b.officialPct) * dir;
+    } else if (sk === 'id') {
+      return String(a.id).localeCompare(String(b.id), undefined, { numeric: true }) * dir;
+    } else {
+      if (b.negativeFloat !== a.negativeFloat) return (b.negativeFloat - a.negativeFloat) * dir;
+      var vr = verdictRank(a.verdict) - verdictRank(b.verdict);
+      if (vr !== 0) return vr;
+    }
+    return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
+  }
+
+  function filteredAll() {
+    var q = state.q.trim().toLowerCase();
+    var out = ACTS.filter(function (a) {
+      if (state.filter !== 'all' && a.verdict !== state.filter) return false;
+      if (state.trade && (a.trade || '기타') !== state.trade) return false;
+      if (q) {
+        var hay = (a.id + ' ' + a.name + ' ' + a.trade + ' ' + a.zone).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    out.sort(compareAll);
+    return out;
+  }
+
+  function renderAll() {
+    var list = filteredAll();
+    var total = list.length;
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (state.page > pages) state.page = pages;
+    if (state.page < 1) state.page = 1;
+    var rows, from, to;
+    if (state.printing) {
+      rows = list.slice(0, PRINT_MAX_ROWS);
+      from = total ? 1 : 0; to = rows.length;
+    } else {
+      from = (state.page - 1) * PAGE_SIZE;
+      to = Math.min(total, from + PAGE_SIZE);
+      rows = list.slice(from, to);
+    }
+    var body = $('#allBody');
+    if (!total) {
+      body.innerHTML = '<tr class="empty-row"><td colspan="5">조건에 맞는 공정이 없습니다.</td></tr>';
+    } else {
+      body.innerHTML = rows.map(actRowHTML).join('');
+    }
+    var note = '';
+    if (state.trade) note += '<span class="group-filter">선택한 공종: <b>' + esc(state.trade) + '</b> (' + num(total) + '건) <button type="button" id="clearTrade" aria-label="공종 필터 해제">해제 ✕</button></span>';
+    if (state.printing) note += ' 인쇄용 전체 목록' + (total > PRINT_MAX_ROWS ? ' — 상위 ' + num(PRINT_MAX_ROWS) + '건까지 표시' : '');
+    if (note) { $('#allNote').innerHTML = note; $('#allNote').style.display = ''; } else { $('#allNote').innerHTML = ''; $('#allNote').style.display = 'none'; }
+    if (!state.printing) {
+      $('#tableCount').textContent = total ? ('전체 ' + num(total) + '건 중 ' + num(from + 1) + '–' + num(to) + '건') : '0건';
+    }
+    renderPager(total, pages);
+  }
+
+  function renderPager(total, pages) {
+    var el = $('#pager');
+    if (!total) { el.innerHTML = ''; return; }
+    var cur = state.page;
+    var h = '<div class="pager-info">' + num(total) + '건 · ' + cur + ' / ' + num(pages) + ' 페이지 (한 페이지 ' + PAGE_SIZE + '건)</div><div class="pager-btns">';
+    h += '<button type="button" class="pg-btn" data-page="' + (cur - 1) + '"' + (cur <= 1 ? ' disabled' : '') + ' aria-label="이전 페이지">‹</button>';
+    var nums = [];
+    var start = Math.max(1, cur - 2), end = Math.min(pages, cur + 2);
+    if (start > 1) nums.push(1);
+    if (start > 2) nums.push('…');
+    for (var i = start; i <= end; i++) nums.push(i);
+    if (end < pages - 1) nums.push('…');
+    if (end < pages) nums.push(pages);
+    nums.forEach(function (n) {
+      if (n === '…') { h += '<span class="pg-gap">…</span>'; return; }
+      h += '<button type="button" class="pg-btn" data-page="' + n + '"' + (n === cur ? ' aria-current="page"' : '') + '>' + n + '</button>';
+    });
+    h += '<button type="button" class="pg-btn" data-page="' + (cur + 1) + '"' + (cur >= pages ? ' disabled' : '') + ' aria-label="다음 페이지">›</button>';
+    h += '</div>';
+    el.innerHTML = h;
+  }
+
+  function ensureAllRendered() {
+    if (!state.allReady) { renderChips(); state.allReady = true; }
+    renderAll();
+  }
+
+  function switchView(view, skipFocus) {
+    state.view = view;
+    ['priority', 'wbs', 'all'].forEach(function (v) {
+      var cap = v.charAt(0).toUpperCase() + v.slice(1);
+      var tab = document.getElementById('tab' + cap);
+      var panel = document.getElementById('view' + cap);
+      var on = (v === view);
+      if (tab) { tab.setAttribute('aria-selected', on ? 'true' : 'false'); tab.tabIndex = on ? 0 : -1; }
+      if (panel) { if (on) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', ''); }
+    });
+    if (view === 'wbs') renderWbsTab();
+    if (view === 'all') ensureAllRendered();
+  }
+
+  function applyTradeFilter(trade) {
+    state.trade = trade; state.q = ''; state.filter = 'all'; state.page = 1;
+    var si = $('#searchInput'); if (si) si.value = '';
+    var ss = $('#sortSelect'); if (ss) ss.value = state.sortKey;
+    state.view = 'all';
+    renderChips();
+    ensureAllRendered();
+    switchView('all');
+    var sec = document.getElementById('activities');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ====================================================================
+     상세 드로어
+  ==================================================================== */
+  function gateCheckList(a) {
+    var gc = a.gateChecks || [];
+    if (!gc.length) return '<p class="hint">이 공정에 걸린 게이트는 없습니다.</p>';
+    var h = '<ul class="gatechecks">';
+    gc.forEach(function (g) {
+      h += '<li><span class="gdot ' + esc(g.state) + '"></span><div><b>' + esc(g.name) + '</b> — ' + esc(g.note) + '</div></li>';
+    });
+    h += '</ul>';
+    return h;
+  }
+  function drawerHeroTiles(a) {
+    var v = VERDICT[a.verdict];
+    if (a.verdict === 'excluded') {
+      return '<div class="drawer-hero">' +
+        tile('실적 공정률', n1(a.officialPct), '%', '최초 승인 물량 ' + num(a.baselineQty) + ' ' + esc(a.uom) + ' 기준') +
+        tile('실적 물량', num(a.actualQty), esc(a.uom), '계획 물량 ' + num(a.plannedQty) + ' ' + esc(a.uom)) +
+        tile('잔여 물량', num(a.remainingQty), esc(a.uom), typeKo(a.activityType) + ' · ' + statusKo(a.status)) +
+        '</div>';
+    }
+    return '<div class="drawer-hero">' +
+      tile('만회 필요 작업일', num(a.negativeFloat), '작업일', '가용 ' + num(a.availableWorkdays) + ' 작업일 · 여유 ' + num(a.totalFloat) + '일') +
+      tile('필요 인상률', num(Math.round(a.increasePct)), '%', '현재 ' + fmtProd(a.currentDailyProd) + ' → 필요 ' + fmtProd(a.needDailyProd) + ' ' + esc(a.uom) + '/일') +
+      tile('실적 공정률', n1(a.officialPct), '%', '최초 승인 물량 ' + num(a.baselineQty) + ' ' + esc(a.uom) + ' 기준') +
+      '</div>';
+  }
+  function tile(k, v, u, sub) {
+    return '<div class="dhero-tile"><div class="dhero-k">' + esc(k) + '</div><div class="dhero-v">' + v + '<span class="dhero-u">' + u + '</span></div><div class="dhero-sub">' + sub + '</div></div>';
+  }
+
+  function drawerHTML(a) {
+    var v = VERDICT[a.verdict] || VERDICT.excluded;
+    var calloutCls = a.verdict === 'tier1' ? 'ok' : (a.verdict === 'tier2' ? 'warn' : (a.verdict === 'tier3' ? 'danger' : 'muted'));
+    var h = '';
+    h += '<div class="drawer-callout ' + calloutCls + '"><b>' + esc(v.full) + '</b> — ' + esc(a.reason) + '</div>';
+    h += drawerHeroTiles(a);
+    h += '<div class="drawer-grid">';
+
+    // 물량
+    h += '<div class="dblock"><h4>물량 (단위: ' + esc(a.uom) + ')</h4><dl class="dl">' +
+      '<dt>최초 승인 물량 (고정 분모)</dt><dd>' + num(a.baselineQty) + '</dd>' +
+      '<dt>계획 물량</dt><dd>' + num(a.plannedQty) + '</dd>' +
+      '<dt>실적 물량</dt><dd>' + num(a.actualQty) + '</dd>' +
+      '<dt>잔여 물량</dt><dd>' + num(a.remainingQty) + '</dd>' +
+      '<dt>물량 재산정</dt><dd>' + (a.qtyOverrideApplied ? '반영 (예측용 잔여만)' : '없음') + '</dd>' +
+      '</dl><p class="hint">실적 공정률은 최초 승인 물량 고정 분모를 유지합니다.</p></div>';
+
+    // 역산 일정
+    h += '<div class="dblock"><h4>역산 일정 (작업일 기준)</h4><dl class="dl">' +
+      '<dt>이른 시작</dt><dd>' + esc(a.earlyStart) + '</dd>' +
+      '<dt>이른 완료</dt><dd>' + esc(a.earlyFinish) + '</dd>' +
+      '<dt>늦은 시작</dt><dd>' + esc(a.lateStart) + '</dd>' +
+      '<dt>늦은 완료</dt><dd>' + esc(a.lateFinish) + '</dd>' +
+      '<dt>잔여 기간</dt><dd>' + num(a.remainingDuration) + ' 작업일</dd>' +
+      '<dt>여유 작업일</dt><dd>' + num(a.totalFloat) + ' 작업일</dd>' +
+      '<dt>만회 필요</dt><dd>' + num(a.negativeFloat) + ' 작업일</dd>' +
+      '<dt>가용 작업일</dt><dd>' + num(a.availableWorkdays) + ' 작업일</dd>' +
+      '<dt>캘린더</dt><dd>' + esc(a.calendar) + '</dd>' +
+      '</dl></div>';
+
+    // 생산성
+    h += '<div class="dblock"><h4>생산성 · 판정</h4><dl class="dl">' +
+      '<dt>현재 실증 생산성</dt><dd>' + fmtProd(a.currentDailyProd) + ' ' + esc(a.uom) + '/일</dd>' +
+      '<dt>필요 일일 생산성</dt><dd>' + fmtProd(a.needDailyProd) + ' ' + esc(a.uom) + '/일</dd>' +
+      '<dt>필요 인상률</dt><dd>' + num(Math.round(a.increasePct)) + '%</dd>' +
+      (a.firstVerdict && a.firstVerdict !== a.verdict ? '<dt>1차 판정</dt><dd>' + esc((VERDICT[a.firstVerdict] || {}).full || a.firstVerdict) + '</dd>' : '') +
+      '<dt>최종 판정</dt><dd>' + esc(v.full) + '</dd>' +
+      (a.sampleN ? '<dt>표본 수</dt><dd>' + num(a.sampleN) + '건</dd>' : '') +
+      '</dl>' +
+      (a.reasonCodes && a.reasonCodes.length ? '<p class="hint"><b>사유 코드</b> — ' + a.reasonCodes.map(function (c) { return esc((CODE_KO[c] || c) + ' (' + c + ')'); }).join(' · ') + '</p>' : '') +
+      '</div>';
+
+    // 처방
+    var tact = (a.tactics && a.tactics.length) ? a.tactics.map(function (t) { return esc((TACTIC_KO[t] ? TACTIC_KO[t] + ' ' : '') + '(' + t + ')'); }).join(' · ') : '—';
+    h += '<div class="dblock"><h4>복구 처방</h4><dl class="dl">' +
+      '<dt>처방</dt><dd style="text-align:left">' + esc(a.action || '—') + '</dd>' +
+      '<dt>단축 작업일</dt><dd>' + num(a.recoveryDays) + ' 작업일</dd>' +
+      '<dt>전술</dt><dd style="text-align:left">' + tact + '</dd>' +
+      '<dt>추가 투입 자원</dt><dd style="text-align:left">' + esc(a.addedResources || '—') + '</dd>' +
+      '<dt>품질·안전 리스크</dt><dd style="text-align:left">' + esc(a.risk || '—') + '</dd>' +
+      '<dt>전제 조건</dt><dd style="text-align:left">' + esc(a.precondition || '—') + '</dd>' +
+      '<dt>승인권자</dt><dd style="text-align:left">' + esc(a.approver || '—') + '</dd>' +
+      '<dt>결정 기한</dt><dd>' + esc(a.decisionDue || '—') + '</dd>' +
+      '</dl></div>';
+
+    // 게이트
+    h += '<div class="dblock wide"><h4>게이트 확인 — 캘린더 · 자원 · 자재 · 작업 공간 · 제약</h4>' + gateCheckList(a) + '</div>';
+
+    // 계산 근거
+    if (a.calcNotes && a.calcNotes.length) {
+      h += '<div class="dblock wide"><h4>계산 근거</h4><ul class="calc-notes">' + a.calcNotes.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
+    }
+    h += '</div>';
+    h += '<div class="detail-actions no-print" style="margin-top:12px"><button type="button" class="btn btn-sm" data-close="1">닫기</button></div>';
+    return h;
+  }
+
+  function openDrawer(id) {
+    var a = ACT_BY_ID[id];
+    if (!a) return;
+    state.open = id;
+    var v = VERDICT[a.verdict] || VERDICT.excluded;
+    $('#drawerId').textContent = a.id;
+    $('#drawerTitle').textContent = a.name;
+    $('#drawerMeta').innerHTML = '<span class="badge ' + v.cls + '">' + esc(v.full) + '</span><span>' + esc(a.trade) + ' · ' + esc(a.zone) + ' · ' + esc(a.uom) + ' · ' + statusKo(a.status) + '</span>';
+    $('#drawerBody').innerHTML = drawerHTML(a);
+    var d = $('#drawer'), bd = $('#drawerBackdrop');
+    d.hidden = false; bd.hidden = false;
+    window.requestAnimationFrame(function () { d.classList.add('open'); bd.classList.add('open'); });
+    document.body.classList.add('drawer-open');
+    try { $('#drawerClose').focus(); } catch (e) {}
+    $$('.act-row.is-open').forEach(function (r) { r.classList.remove('is-open'); });
+    var row = document.querySelector('.act-row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    if (row) row.classList.add('is-open');
+  }
+  function closeDrawer() {
+    if (!state.open) return;
+    state.open = null;
+    var d = $('#drawer'), bd = $('#drawerBackdrop');
+    d.classList.remove('open'); bd.classList.remove('open');
+    document.body.classList.remove('drawer-open');
+    window.setTimeout(function () { d.hidden = true; bd.hidden = true; }, 220);
+    $$('.act-row.is-open').forEach(function (r) { r.classList.remove('is-open'); });
+  }
+
+  /* ====================================================================
+     03 계산 근거
+  ==================================================================== */
+  function renderBackward() {
+    var rows = TARGETS.slice().sort(nfOnlySort).slice(0, 15);
+    var h = '';
+    rows.forEach(function (a) {
+      var v = VERDICT[a.verdict];
+      h += '<tr><td><b>' + esc(a.id) + '</b> ' + esc(a.name) + '</td><td><span class="badge ' + v.cls + '">' + esc(v.short) + '</span></td>' +
+        '<td class="num"><b>' + num(a.negativeFloat) + '</b></td><td class="num">' + num(a.availableWorkdays) + '</td><td class="num">' + num(a.remainingDuration) + '</td>' +
+        '<td>' + esc(a.earlyStart) + '</td><td>' + esc(a.earlyFinish) + '</td><td>' + esc(a.lateStart) + '</td><td>' + esc(a.lateFinish) + '</td></tr>';
+    });
+    if (!rows.length) h = '<tr><td colspan="9">만회 대상 공정이 없습니다.</td></tr>';
+    $('#backBody').innerHTML = h;
+    $('#backAccNote').textContent = '만회 대상 ' + num(TARGETS.length) + '건 중 상위 ' + num(rows.length) + '건';
+    $('#backNote').textContent = '모든 일수는 목표일을 고정하고 Activity 캘린더의 순수 작업일로 역산했습니다. 전체 목록은 02 복구 작업 → 전체 검색에서 볼 수 있습니다. 적용 옵션: ' + (R.ossOption || '—') + ' · 목표일 출처: ' + (R.targetFinishSource || '—') + '.';
+  }
+
+  function renderMatrix() {
+    var list = (P.scenarios || []).slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+    var h = '';
+    list.forEach(function (sc) {
+      var sv = SCEN_VERDICT[sc.verdict] || SCEN_VERDICT.backup;
+      var tact = (sc.tactics || []).map(function (t) { return esc(TACTIC_KO[t] || t) + ' (' + esc(t) + ')'; }).join(', ') || '—';
+      h += '<tr><td class="num"><b>' + num(sc.rank) + '</b></td><td><b>' + esc(sc.name) + '</b>' + (sc.note ? '<div class="note-meta">' + esc(sc.note) + '</div>' : '') + '</td>' +
+        '<td>' + tact + '</td><td>' + esc((sc.activityIds || []).join(', ') || '—') + '</td>' +
+        '<td class="num"><b>' + num(sc.recoveryDays) + '</b></td><td>' + esc(sc.addedResources || '—') + '</td>' +
+        '<td>' + esc(sc.risk || '—') + '</td><td>' + esc(sc.precondition || '—') + '</td>' +
+        '<td>' + esc((sc.approver || '—') + (sc.decisionDue ? ' · ' + sc.decisionDue : '')) + '</td>' +
+        '<td><span class="badge ' + sv.cls + '">' + esc(sv.label) + '</span>' + (sc.pathSwitching ? '<div class="note-meta">새 임계 경로 발생</div>' : '') + '</td></tr>';
+    });
+    if (!list.length) h = '<tr><td colspan="10">처방 시나리오가 없습니다.</td></tr>';
+    $('#matrixBody').innerHTML = h;
+    $('#matrixAccNote').textContent = '필요 ' + num(P.requiredWorkdays) + ' 작업일 · 시나리오 ' + num(list.length) + '개';
+    $('#matrixNote').textContent = (P.note || '') + ' 처방은 승인 상정 안건이며, 승인 후 P6 반영과 재역산 검증이 필요합니다.';
+  }
+
+  function renderGates() {
+    var gs = GATE_STATUS[G.status] || GATE_STATUS.partial;
+    var h = '<span class="badge ' + gs.cls + '">' + esc(gs.label) + '</span><span>' + esc(G.headline || '') + '</span>';
+    $('#gateLine').innerHTML = h;
+    var rows = '';
+    (G.checks || []).forEach(function (c) {
+      var st = GATE_STATE[c.state] || GATE_STATE.yellow;
+      rows += '<tr><td><b>' + esc(c.label) + '</b></td><td><span class="badge ' + st.cls + '">' + esc(st.label) + '</span></td><td>' + esc(c.note) + '</td></tr>';
+    });
+    $('#gateBody').innerHTML = rows || '<tr><td colspan="3">점검 항목이 없습니다.</td></tr>';
+    var cal = '';
+    (G.calendarRows || []).forEach(function (r) { cal += '<tr><th style="width:180px">' + esc(r.label) + '</th><td>' + esc(r.value) + '</td></tr>'; });
+    $('#calBody').innerHTML = cal;
+
+    var bl = '';
+    if (G.blockers && G.blockers.length) {
+      bl = '<div class="blocker-box"><h4>막힌 게이트 — ③ 판정의 수치 근거</h4><div class="tbl-scroll"><table class="simple"><thead><tr><th>공정</th><th>게이트</th><th>코드</th><th>내용</th></tr></thead><tbody>';
+      G.blockers.forEach(function (b) {
+        bl += '<tr><td><b>' + esc(b.activityId) + '</b></td><td>' + esc(b.gate) + '</td><td><span class="badge st-t3">' + esc(b.code) + '</span> ' + esc(CODE_KO[b.code] || '') + '</td><td>' + esc(b.detail) + '</td></tr>';
+      });
+      bl += '</tbody></table></div></div>';
+    }
+    $('#blockerBox').innerHTML = bl;
+
+    var corr = '';
+    if (G.correctionItems && G.correctionItems.length) {
+      corr = '<h4>데이터 보정 목록</h4><div class="tbl-scroll"><table class="simple"><thead><tr><th>보정 항목</th><th>담당자</th><th>기한</th></tr></thead><tbody>';
+      G.correctionItems.forEach(function (c) {
+        corr += '<tr><td>' + esc(c.item) + '</td><td>' + esc(c.owner || '—') + '</td><td>' + esc(c.due || '—') + '</td></tr>';
+      });
+      corr += '</tbody></table></div>';
+    }
+    $('#correctionBox').innerHTML = corr;
+    $('#gateAccNote').textContent = gs.label + ' · 점검 ' + num((G.checks || []).length) + '항목 · 막힌 게이트 ' + num((G.blockers || []).length) + '건';
+  }
+
+  function renderThresholds() {
+    var c = S.counts || {};
+    var h = '';
+    h += '<h4>3단 실현가능성 판정</h4><div class="verdict-def">' +
+      '<div class="vdef t1"><b>① 생산성 조정 가능</b><span>필요 인상률 ≤ ' + num(T1_MAX) + '% 이고 자원·자재·공간·제약에 걸리지 않음 → 작업조 증원·교대·장비 보강으로 만회</span></div>' +
+      '<div class="vdef t2"><b>② 로직 병행 필요</b><span>' + num(T1_MAX) + '% &lt; 필요 인상률 ≤ ' + num(T2_MAX) + '% → 생산성 상향과 로직 변경(앞뒤 겹치기·구역 분할·제약 해제)을 함께 적용</span></div>' +
+      '<div class="vdef t3"><b>③ 물리적 불가</b><span>필요 인상률 &gt; ' + num(T2_MAX) + '% 이거나 자원 한도·자재 리드타임·작업 공간·강제 제약·단축 불가 기간에 걸림 → 사유 코드와 수치 근거, 목표일 재협상·범위 조정 안건</span></div>' +
+      '</div>';
+    h += '<h4>적용 기준</h4><dl class="kv">' +
+      '<dt>판정 임계값</dt><dd>① ≤ ' + num(T1_MAX) + '% · ② ≤ ' + num(T2_MAX) + '%' + (TH.adjusted ? (' · 조정 사유: ' + esc(TH.adjustReason || '—')) : ' (기본값)') + '</dd>' +
+      '<dt>준임계 여유 작업일</dt><dd>' + num(TH.nearCriticalWorkdays != null ? TH.nearCriticalWorkdays : 5) + ' 작업일 이하</dd>' +
+      '<dt>목표일 출처</dt><dd>' + esc(R.targetFinishSource || '—') + '</dd>' +
+      '<dt>계산 캘린더</dt><dd>' + esc(R.calcCalendar || '—') + '</dd>' +
+      '<dt>스케줄 옵션</dt><dd>' + esc(R.ossOption || '—') + '</dd>' +
+      '<dt>제외 대상</dt><dd>완료 ' + num(c.completed || 0) + '건 · LOE ' + num(c.loe || 0) + '건 · 마일스톤 ' + num(c.milestone || 0) + '건 (역산·생산성 계산에서 제외)</dd>' +
+      '<dt>판정 분포</dt><dd>① ' + num(c.tier1 || 0) + '건 · ② ' + num(c.tier2 || 0) + '건 · ③ ' + num(c.tier3 || 0) + '건 · 여유 있음 ' + num(c.enough || 0) + '건 · 전체 ' + num(c.total || ACTS.length) + '건</dd>' +
+      '</dl>';
+    h += '<h4>용어 — 쉬운 말</h4><ul>' +
+      '<li><b>만회 필요 작업일</b> — 목표일 기준으로 부족한 작업일(음수 여유 작업일의 절댓값).</li>' +
+      '<li><b>가용 작업일</b> — 늦은 완료일에서 이른 시작일까지 남은 작업일.</li>' +
+      '<li><b>여유 작업일</b> — 늦은 완료일 − 이른 완료일. 0보다 작으면 부족합니다.</li>' +
+      '<li><b>필요 인상률</b> — 필요 일일 생산성 ÷ 현재 실증 생산성 × 100(%).</li>' +
+      '<li><b>물량 재산정</b> — 총계획물량이 바뀌어도 실적 공정률의 분모(최초 승인 물량)는 그대로 두고, 예측용 잔여 물량만 따로 보정한 값입니다.</li>' +
+      '</ul>';
+    h += '<h4>처방 전술 코드</h4><ul>' + Object.keys(TACTIC_KO).map(function (k) { return '<li><b>' + k + '</b> — ' + esc(TACTIC_KO[k]) + '</li>'; }).join('') + '</ul>';
+    h += '<h4>불가 사유 코드</h4><ul>' + Object.keys(CODE_KO).map(function (k) { return '<li><b>' + k + '</b> — ' + esc(CODE_KO[k]) + '</li>'; }).join('') + '</ul>';
+    $('#thresholdBody').innerHTML = h;
+    $('#thAccNote').textContent = '임계값 ' + num(T1_MAX) + '% / ' + num(T2_MAX) + '%' + (TH.adjusted ? ' (조정)' : ' (기본)');
+  }
+
+  function renderChecklist() {
+    var list = DATA.checklist || [];
+    var h = '';
+    list.forEach(function (c, i) {
+      var st = String(c.state || '');
+      var cls = st.indexOf('경보') >= 0 || st.indexOf('불가') >= 0 ? 'st-danger' : (st.indexOf('완료') >= 0 ? 'st-ok' : (st.indexOf('진행') >= 0 ? 'st-info' : 'st-done'));
+      h += '<tr><td class="num">' + num(c.n != null ? c.n : (i + 1)) + '</td><td><b>' + esc(c.item) + '</b></td><td>' + esc(c.basis) + '</td><td>' + esc(c.owner || '—') + '</td><td>' + esc(c.due || '—') + '</td><td>' + esc(c.criteria || '—') + '</td><td><span class="badge ' + cls + '">' + esc(st || '대기') + '</span></td></tr>';
+    });
+    if (!list.length) h = '<tr><td colspan="7">등록된 체크리스트 항목이 없습니다.</td></tr>';
+    $('#checkBody').innerHTML = h;
+    $('#checkAccNote').textContent = '항목 ' + num(list.length) + '건';
+  }
+
+  /* ====================================================================
+     이벤트 · 인쇄 · 초기화
+  ==================================================================== */
+  function animateCountUps() {
+    var els = $$('[data-count]');
+    if (!els.length) return;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    els.forEach(function (el) {
+      var to = Number(el.getAttribute('data-count'));
+      var dec = Number(el.getAttribute('data-dec') || '0');
+      if (!isFinite(to) || reduce) return;
+      var dur = 900, start = null;
+      function fmt(v) { return dec > 0 ? v.toFixed(dec) : String(Math.round(v)); }
+      el.textContent = fmt(0);
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e);
+        if (p < 1) window.requestAnimationFrame(step);
+        else el.textContent = fmt(to);
+      }
+      window.requestAnimationFrame(step);
+    });
+  }
+
+  function bindEvents() {
+    $('#printBtn').addEventListener('click', function () { window.print(); });
+
+    $$('.vtab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var view = tab.getAttribute('data-view');
+        switchView(view);
+      });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var tabs = $$('.vtab');
+        var i = tabs.indexOf(tab);
+        var ni = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[ni].focus();
+        switchView(tabs[ni].getAttribute('data-view'));
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var closeBtn = t.closest('[data-close]');
+      if (closeBtn) { closeDrawer(); return; }
+      var prio = t.closest('.prio-row');
+      if (prio) { openDrawer(prio.getAttribute('data-id')); return; }
+      var row = t.closest('tr.act-row');
+      if (row && row.getAttribute('data-id')) { openDrawer(row.getAttribute('data-id')); return; }
+      var wrow = t.closest('tr.wbs-row');
+      if (wrow) { applyTradeFilter(wrow.getAttribute('data-trade')); return; }
+      var chip = t.closest('.chip[data-filter]');
+      if (chip) {
+        state.filter = chip.getAttribute('data-filter'); state.page = 1;
+        renderChips(); renderAll();
+        return;
+      }
+      var pg = t.closest('.pg-btn[data-page]');
+      if (pg && !pg.disabled) {
+        state.page = Number(pg.getAttribute('data-page'));
+        renderAll();
+        var sec = document.getElementById('activities');
+        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      var clear = t.closest('#clearTrade');
+      if (clear) { state.trade = null; state.page = 1; renderAll(); return; }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && state.open) { closeDrawer(); return; }
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.matches && t.matches('.prio-row')) { e.preventDefault(); openDrawer(t.getAttribute('data-id')); return; }
+      if (t.matches && t.matches('tr.act-row')) { e.preventDefault(); openDrawer(t.getAttribute('data-id')); return; }
+      if (t.matches && t.matches('tr.wbs-row')) { e.preventDefault(); applyTradeFilter(t.getAttribute('data-trade')); return; }
+    });
+
+    var si = $('#searchInput');
+    if (si) si.addEventListener('input', function () { state.q = si.value; state.page = 1; renderAll(); });
+    var ss = $('#sortSelect');
+    if (ss) ss.addEventListener('change', function () { state.sortKey = ss.value; state.page = 1; renderAll(); });
+
+    $('#drawerClose').addEventListener('click', closeDrawer);
+    $('#drawerBackdrop').addEventListener('click', closeDrawer);
+    var dbody = $('#drawerBody');
+    if (dbody) dbody.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-close]')) closeDrawer();
+    });
+  }
+
+  var printSaved = null;
+  function enterPrint() {
+    if (printSaved) return;
+    printSaved = { view: state.view, q: state.q, filter: state.filter, trade: state.trade, page: state.page, sortKey: state.sortKey, open: {} };
+    $$('details.acc').forEach(function (d, i) { printSaved.open[i] = d.open; d.open = true; });
+    if (state.open) closeDrawer();
+    state.printing = true;
+    state.view = 'all'; state.q = ''; state.filter = 'all'; state.trade = null; state.page = 1;
+    var si = $('#searchInput'); if (si) si.value = '';
+    renderChips(); renderAll();
+  }
+  function exitPrint() {
+    if (!printSaved) return;
+    state.printing = false;
+    state.view = printSaved.view; state.q = printSaved.q; state.filter = printSaved.filter; state.trade = printSaved.trade;
+    state.page = printSaved.page; state.sortKey = printSaved.sortKey;
+    $$('details.acc').forEach(function (d, i) { d.open = !!printSaved.open[i]; });
+    var si = $('#searchInput'); if (si) si.value = state.q;
+    var ss = $('#sortSelect'); if (ss) ss.value = state.sortKey;
+    printSaved = null;
+    renderChips();
+    if (state.view === 'all') renderAll();
+    switchView(state.view);
+  }
+  function bindPrint() {
+    window.addEventListener('beforeprint', enterPrint);
+    window.addEventListener('afterprint', exitPrint);
+    if (window.matchMedia) {
+      var mq = window.matchMedia('print');
+      var onChange = function (e) { if (e.matches) enterPrint(); else exitPrint(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  }
+
+  function init() {
+    renderHeader();
+    renderVerdict();
+    renderTimeline();
+    renderPriorityCard();
+    renderBars();
+    renderPriorityTab();
+    renderWbsTab();
+    renderChips();
+    renderBackward();
+    renderMatrix();
+    renderGates();
+    renderThresholds();
+    renderChecklist();
+    switchView('priority');
+    bindEvents();
+    bindPrint();
+    animateCountUps();
+    $('#cntAll').textContent = num(ACTS.length);
+    $('#cntPriority').textContent = num(TARGETS.length);
+    $('#cntWbs').textContent = num(buildTrades().length);
+    state.allReady = true;
+    $('#summarySub').textContent = '목표일 ' + R.targetFinish + ' · 달성 여부 · 부족 작업일 · 우선 복구 작업';
+    $('#actSub').textContent = '5컬럼 · 3탭 — 우선 복구 대상 / 공종 요약 / 전체 검색(50건 페이지)';
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
