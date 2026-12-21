@@ -1942,7 +1942,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   }
 
   var state = { view: 'exception', q: '', filter: 'all', group: null, sortKey: 'delay', sortDir: -1, page: 1, open: null, chartId: '__all__', printing: false,
-    panelStatus: null, alertFocus: [], alertKey: null, panelPrev: null,
+    panelStatus: null, alertFocus: [], alertKey: null, alertFocusKey: null, panelPrev: null,
     sim: { pct: 100, preset: 'base', active: false } };
   var chartState = null;
   var MAX_WEIGHT = 1;
@@ -2707,8 +2707,8 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   function panelFilterHTML() {
     if (state.alertFocus && state.alertFocus.length) {
       var am = null, ms = insightAlertModels();
-      for (var i = 0; i < ms.length; i++) { if (ms[i].key === state.alertKey) { am = ms[i]; break; } }
-      var t = am ? am.title : (state.alertKey || '');
+      for (var i = 0; i < ms.length; i++) { if (ms[i].key === state.alertFocusKey) { am = ms[i]; break; } }
+      var t = am ? am.title : '';
       return __p6t('<span class="panel-filter">패널 경보: <b>') + esc(t) + __p6t('</b> <button type="button" id="fx-clearAlertFocus" aria-label="선택 해제">해제 ✕</button></span>');
     }
     if (state.panelStatus) {
@@ -2755,14 +2755,14 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   }
 
   function releasePanelSelection() {
-    if (!state.panelStatus && !(state.alertFocus && state.alertFocus.length) && !state.alertKey) return;
-    state.panelStatus = null; state.alertFocus = []; state.alertKey = null; state.panelPrev = null;
+    if (!state.panelStatus && !(state.alertFocus && state.alertFocus.length) && !state.alertKey && !state.alertFocusKey) return;
+    state.panelStatus = null; state.alertFocus = []; state.alertKey = null; state.alertFocusKey = null; state.panelPrev = null;
     renderInsight();
   }
 
   function clearPanelFilter() {
-    if (!state.panelStatus && !(state.alertFocus && state.alertFocus.length) && !state.alertKey) return;
-    state.panelStatus = null; state.alertFocus = []; state.alertKey = null;
+    if (!state.panelStatus && !(state.alertFocus && state.alertFocus.length) && !state.alertKey && !state.alertFocusKey) return;
+    state.panelStatus = null; state.alertFocus = []; state.alertKey = null; state.alertFocusKey = null;
     if (state.panelPrev) {
       var p = state.panelPrev; state.panelPrev = null;
       state.view = p.view; state.filter = p.filter; state.group = p.group; state.q = p.q; state.page = p.page;
@@ -2783,7 +2783,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     if (!state.panelStatus && !(state.alertFocus && state.alertFocus.length)) {
       state.panelPrev = { view: state.view, filter: state.filter, group: state.group, q: state.q, page: state.page };
     }
-    state.panelStatus = key; state.alertFocus = []; state.alertKey = null;
+    state.panelStatus = key; state.alertFocus = []; state.alertKey = null; state.alertFocusKey = null;
     state.view = 'all'; state.filter = key; state.group = null; state.q = ''; state.page = 1;
     var si = $('#fx-searchInput'); if (si) si.value = '';
     renderFilters(); renderTabs(); renderAllView(); renderInsight();
@@ -2798,8 +2798,9 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       $$('#fx-gateBody tr.gate-focus').forEach(function (x) { x.classList.remove('gate-focus'); });
       if (tr) {
         tr.classList.add('gate-focus');
+        tr.setAttribute('data-gate-hit', '1');
         if (tr.scrollIntoView) tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        window.setTimeout(function () { tr.classList.remove('gate-focus'); }, 2800);
+        window.setTimeout(function () { tr.classList.remove('gate-focus'); }, 4200);
       } else {
         var sec = document.getElementById('fx-evidence');
         if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2822,6 +2823,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       state.panelPrev = { view: state.view, filter: state.filter, group: state.group, q: state.q, page: state.page };
     }
     state.alertKey = m.key;
+    state.alertFocusKey = m.key;
     state.panelStatus = m.status;
     state.alertFocus = (m.ids || []).slice();
     state.view = 'all'; state.filter = (m.status || 'all'); state.group = null; state.q = ''; state.page = 1;
@@ -3747,13 +3749,13 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     if (printSaved) return;
     if (window.__p6PrintVisible && !window.__p6PrintVisible('forecast')) return;
     printSaved = { view: state.view, q: state.q, filter: state.filter, group: state.group, page: state.page, sortKey: state.sortKey, sortDir: state.sortDir, open: {},
-      panelStatus: state.panelStatus, alertFocus: (state.alertFocus || []).slice(), alertKey: state.alertKey, panelPrev: state.panelPrev,
+      panelStatus: state.panelStatus, alertFocus: (state.alertFocus || []).slice(), alertKey: state.alertKey, alertFocusKey: state.alertFocusKey, panelPrev: state.panelPrev,
       sim: { pct: state.sim.pct, preset: state.sim.preset, active: state.sim.active } };
     $$('details.acc').forEach(function (d, i) { printSaved.open[i] = d.open; d.open = true; });
     if (state.open) closeDrawer();
     state.printing = true;
     state.view = 'all'; state.q = ''; state.filter = 'all'; state.group = null; state.page = 1;
-    state.panelStatus = null; state.alertFocus = []; state.alertKey = null;
+    state.panelStatus = null; state.alertFocus = []; state.alertKey = null; state.alertFocusKey = null;
     state.sim = { pct: SIM.base, preset: 'base', active: false };
     var si = $('#fx-searchInput'); if (si) si.value = '';
     renderFilters(); renderTabs(); renderAllView();
@@ -3766,7 +3768,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     state.group = printSaved.group; state.page = printSaved.page;
     state.sortKey = printSaved.sortKey; state.sortDir = printSaved.sortDir;
     state.panelStatus = printSaved.panelStatus; state.alertFocus = printSaved.alertFocus || [];
-    state.alertKey = printSaved.alertKey; state.panelPrev = printSaved.panelPrev;
+    state.alertKey = printSaved.alertKey; state.alertFocusKey = printSaved.alertFocusKey; state.panelPrev = printSaved.panelPrev;
     state.sim = { pct: printSaved.sim.pct, preset: printSaved.sim.preset, active: printSaved.sim.active };
     $$('details.acc').forEach(function (d, i) { d.open = !!printSaved.open[i]; });
     var si = $('#fx-searchInput'); if (si) si.value = state.q;
@@ -3818,9 +3820,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     refreshStaticLabels();
     buildGroups(); buildExceptionList();
     renderHeader(); renderSummary(); renderFilters(); renderTabs();
-    if (state.view === 'exception') renderExceptionView();
-    else if (state.view === 'wbs') renderWbsView();
-    else renderAllView();
+    renderExceptionView(); renderWbsView(); renderAllView();
     renderEvidence(); buildChartSelect(); renderChart();
     var csub = document.getElementById('fx-chartSub'); if (csub) csub.textContent = T('전체 = 전체 공정률(%) · 공종별 = 가중 평균 · 예외 공정 = 물량');
     var asub = document.getElementById('fx-actSub'); if (asub) asub.textContent = T('5컬럼 · 3탭 — 조치 필요 / 공종 요약 / 전체 검색');
