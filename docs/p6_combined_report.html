@@ -2039,22 +2039,38 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     svg += '<circle cx="' + L + '" cy="' + lineY + '" r="5" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.2"/>';
     svg += '<text x="' + L + '" y="' + (lineY + 40) + __p6t('" font-size="12.5" font-weight="600" fill="#6e6e73">기준일 ') + mmdd(start) + '</text>';
 
-    function marker(x, kind, dateText, deltaText, tone, dotColor) {
+    function marker(x, lx, kind, dateText, deltaText, tone, dotColor) {
       var ink = tone === 'danger' ? '#c4161c' : (tone === 'warn' ? '#9a5b00' : '#3a3a3c');
       var bg = tone === 'danger' ? 'rgba(255,59,48,.12)' : (tone === 'warn' ? 'rgba(255,159,10,.16)' : 'rgba(120,120,128,.14)');
       var bd = tone === 'danger' ? 'rgba(255,59,48,.32)' : (tone === 'warn' ? 'rgba(255,159,10,.42)' : 'rgba(120,120,128,.3)');
       var out = '';
-      out += '<text x="' + x + '" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6e6e73">' + esc(kind) + '</text>';
-      out += '<text x="' + x + '" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="' + ink + '" style="letter-spacing:-0.02em">' + esc(dateText) + '</text>';
+      out += '<text x="' + lx + '" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6e6e73">' + esc(kind) + '</text>';
+      out += '<text x="' + lx + '" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="' + ink + '" style="letter-spacing:-0.02em">' + esc(dateText) + '</text>';
       out += '<circle cx="' + x + '" cy="' + lineY + '" r="7.5" fill="' + dotColor + '" stroke="#ffffff" stroke-width="2.6"/>';
       var tw = Math.max(52, 22 + String(deltaText).length * 9.4);
-      out += '<rect x="' + (x - tw / 2) + '" y="' + (lineY + 16) + '" width="' + tw + '" height="26" rx="13" fill="' + bg + '" stroke="' + bd + '" stroke-width="1"/>';
-      out += '<text x="' + x + '" y="' + (lineY + 33.5) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + ink + '">' + esc(deltaText) + '</text>';
+      out += '<rect x="' + (lx - tw / 2) + '" y="' + (lineY + 16) + '" width="' + tw + '" height="26" rx="13" fill="' + bg + '" stroke="' + bd + '" stroke-width="1"/>';
+      out += '<text x="' + lx + '" y="' + (lineY + 33.5) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + ink + '">' + esc(deltaText) + '</text>';
       return out;
     }
-    svg += marker(xb, __p6t('계획'), base, __p6t('기준'), 'neutral', '#8e8e93');
-    svg += marker(x50, __p6t('예상'), p50, signedDays(d50Delta), 'warn', '#ff9f0a');
-    svg += marker(x80, __p6t('보수적'), p80 + (s.projectP80Approx ? __p6t('경') : ''), signedDays(d80Delta), 'danger', '#ff3b30');
+    var marks = [
+      { x: xb, kind: __p6t('계획'), date: base, delta: __p6t('기준'), tone: 'neutral', color: '#8e8e93' },
+      { x: x50, kind: __p6t('예상'), date: p50, delta: signedDays(d50Delta), tone: 'warn', color: '#ff9f0a' },
+      { x: x80, kind: __p6t('보수적'), date: p80 + (s.projectP80Approx ? __p6t('경') : ''), delta: signedDays(d80Delta), tone: 'danger', color: '#ff3b30' }
+    ];
+    marks.sort(function (u, v) { return u.x - v.x; });
+    var MIN_GAP = 106;
+    marks.forEach(function (m) { m.lx = m.x; });
+    for (var pass = 0; pass < 5; pass++) {
+      for (var mi = 1; mi < marks.length; mi++) {
+        var dd = marks[mi].lx - marks[mi - 1].lx;
+        if (dd < MIN_GAP) {
+          var sh = (MIN_GAP - dd) / 2;
+          marks[mi - 1].lx -= sh; marks[mi].lx += sh;
+        }
+      }
+      marks.forEach(function (m) { m.lx = Math.max(L, Math.min(W - R, m.lx)); });
+    }
+    marks.forEach(function (m) { svg += marker(m.x, Math.round(m.lx * 10) / 10, m.kind, m.date, m.delta, m.tone, m.color); });
     svg += '</svg>';
 
     var scopeLbl = __p6t('전체 공정 {n}건 · 지배 공정 {id} 기준');
