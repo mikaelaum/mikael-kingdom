@@ -1931,6 +1931,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   var chartHiddenSeries = {};
   var chartRenderSig = null;
   var chartAnimateFlag = false;
+  var chartAnimTimer = null;
   var CHART_SERIES = ['bar', 'cum', 'plan', 'band', 'p50', 'p80', 'dd', 'tg'];
   function setChartFocus(key) {
     var svg = $('#fx-chart');
@@ -1967,9 +1968,18 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   }
   function finishChartRender(svg) {
     if (!svg) return;
+    var keepAnim = !!chartAnimTimer && !chartAnimateFlag;
     svg.setAttribute('class', '');
     applyChartSeriesState(svg);
-    if (chartAnimateFlag) svg.classList.add('ch-anim');
+    if (chartAnimateFlag || keepAnim) {
+      svg.classList.add('ch-anim');
+      if (chartAnimTimer) window.clearTimeout(chartAnimTimer);
+      chartAnimTimer = window.setTimeout(function () {
+        var el = $('#fx-chart');
+        if (el) el.classList.remove('ch-anim');
+        chartAnimTimer = null;
+      }, 1150);
+    }
   }
   function periodMode() {
     return (window.__p6Period === 'month') ? 'month' : 'week';
