@@ -5020,7 +5020,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
 
   // EN 단·복수 보정 — "1 workdays"처럼 수량 1에 복수형이 붙은 문구를 단수형으로 고친다.
   var PLURAL = { workdays: 'workday', days: 'day', weeks: 'week', wks: 'wk', items: 'item', pages: 'page', times: 'time', shifts: 'shift', months: 'month', persons: 'person' };
-  var PLURAL_RE = /\b1 (workdays|days|weeks|wks|items|pages|times|shifts|months)\b/g;
+  var PLURAL_RE = /(^|[^\d.])1 (workdays|days|weeks|wks|items|pages|times|shifts|months)\b/g;
   var PLURAL_S_RE = /(\d+)\s+(workday|day|week|wk|item|page|time|shift|month)\(s\)/g;
   function fixPluralText(s) {
     if (!s) return s;
@@ -5031,7 +5031,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       });
     }
     if (s.indexOf('1 ') < 0) return s;
-    return s.replace(PLURAL_RE, function (m, w) { return '1 ' + (PLURAL[w] || w); });
+    return s.replace(PLURAL_RE, function (m, pre, w) { return pre + '1 ' + (PLURAL[w] || w); });
   }
   function fixPluralsIn(root) {
     if (!root || I18N.lang !== 'en') return;
