@@ -51,8 +51,8 @@ body.drawer-open{overflow:hidden}
 .cm-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .cm-btn-primary{background:linear-gradient(180deg,#2f95ff,#0071e3);border-color:rgba(0,113,227,.6);color:#fff;box-shadow:0 6px 16px rgba(0,113,227,.32),inset 0 1px 0 rgba(255,255,255,.35)}
 .cm-btn-primary:hover{background:linear-gradient(180deg,#2289f5,#0066cc)}
-.cm-row-2{align-items:center;justify-content:flex-start;gap:6px}
-.cm-row-3{align-items:center;justify-content:flex-start;gap:6px;padding-bottom:2px}
+.cm-row-2{align-items:center;justify-content:space-between;gap:6px 12px;padding-bottom:2px}
+.cm-controls{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0}
 .cm-tabs{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:16px;background:rgba(15,23,42,.07);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 2px rgba(15,23,42,.08)}
 .cm-tab{appearance:none;border:0;background:transparent;font-size:14px;font-weight:800;color:var(--muted);padding:6px 17px;border-radius:11px;cursor:pointer;letter-spacing:-0.01em;white-space:nowrap;transition:background .22s cubic-bezier(.22,1,.36,1),color .22s,box-shadow .22s,transform .18s}
 .cm-tab:hover{color:var(--ink)}
@@ -74,7 +74,8 @@ body.drawer-open{overflow:hidden}
   .cm-row-1{gap:6px}
   .cm-mark{width:25px;height:25px;border-radius:8px;font-size:10px}
   .cm-title{font-size:15.5px}
-  .cm-row-2,.cm-row-3{gap:5px}
+  .cm-row-2{gap:5px 8px}
+  .cm-controls{gap:5px}
   .cm-lang button{font-size:11.5px;padding:3px 9px}
   .cm-btn{font-size:11.5px;padding:4px 9px}
   .cm-tab{font-size:13px;padding:5px 13px}
@@ -1168,14 +1169,14 @@ body.drawer-open{overflow:hidden}
         <button type="button" class="cm-tab is-active" role="tab" id="cmTabForecast" data-tab="forecast" aria-selected="true" aria-controls="tab-forecast">완료 예측</button>
         <button type="button" class="cm-tab" role="tab" id="cmTabRecovery" data-tab="recovery" aria-selected="false" aria-controls="tab-recovery" tabindex="-1">목표일 복구</button>
       </nav>
-    </div>
-    <div class="cm-row cm-row-3">
-      <div class="cm-lang" role="group" id="cmLangGroup" aria-label="언어 선택">
-        <button type="button" id="cmLangKo" data-lang="ko" aria-pressed="true">한국어</button>
-        <button type="button" id="cmLangEn" data-lang="en" aria-pressed="false">EN</button>
+      <div class="cm-controls" id="cmControls">
+        <div class="cm-lang" role="group" id="cmLangGroup" aria-label="언어 선택">
+          <button type="button" id="cmLangKo" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" id="cmLangEn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="cm-btn" id="cmPrintCurrent">현재 탭 인쇄</button>
+        <button type="button" class="cm-btn cm-btn-primary" id="cmPrintAll">전체(2개 탭) 인쇄</button>
       </div>
-      <button type="button" class="cm-btn" id="cmPrintCurrent">현재 탭 인쇄</button>
-      <button type="button" class="cm-btn cm-btn-primary" id="cmPrintAll">전체(2개 탭) 인쇄</button>
     </div>
   </div>
 </header>
