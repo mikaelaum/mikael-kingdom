@@ -674,8 +674,8 @@ body.drawer-open{overflow:hidden}
 #fxRoot .insight-status,#fxRoot .sim-block{padding:6px 7px;border-radius:8px;gap:5px;box-shadow:none}
 #fxRoot .block-head{margin-bottom:3px}
 #fxRoot .block-title{font-size:7.6pt}
-#fxRoot .block-hint,#fxRoot .status-state,#fxRoot .sim-note{font-size:6pt}
-#fxRoot .us-clear,#fxRoot .sim-reset{font-size:6.2pt;padding:2px 6px}
+#fxRoot .block-hint,#fxRoot .status-state,#fxRoot .sim-note,#fxRoot .insight-status .us-clear{display:none !important}
+#fxRoot .sim-reset{font-size:6.2pt;padding:2px 6px}
 #fxRoot .al-txt b{margin-right:4px}
 #fxRoot .al-go{display:none}
 #fxRoot .sim-state{font-size:5.8pt;padding:0 5px}
@@ -3751,7 +3751,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     printSaved = { view: state.view, q: state.q, filter: state.filter, group: state.group, page: state.page, sortKey: state.sortKey, sortDir: state.sortDir, open: {},
       panelStatus: state.panelStatus, alertFocus: (state.alertFocus || []).slice(), alertKey: state.alertKey, alertFocusKey: state.alertFocusKey, panelPrev: state.panelPrev,
       sim: { pct: state.sim.pct, preset: state.sim.preset, active: state.sim.active } };
-    $$('details.acc').forEach(function (d, i) { printSaved.open[i] = d.open; d.open = true; });
+    $$('details.acc').forEach(function (d, i) { printSaved.open[i] = d.open; d.open = d.classList.contains('insight-acc') ? false : true; });
     if (state.open) closeDrawer();
     state.printing = true;
     state.view = 'all'; state.q = ''; state.filter = 'all'; state.group = null; state.page = 1;
