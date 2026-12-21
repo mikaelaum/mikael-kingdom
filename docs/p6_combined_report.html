@@ -84,11 +84,19 @@ body.drawer-open{overflow:hidden}
   .cm-badges{justify-content:flex-start}
 }
 @media (max-width: 640px){
-  .cm-inner{padding:9px 14px 0}
-  .cm-title{font-size:16.5px}
-  .cm-btn{font-size:12.5px;padding:7px 11px}
-  .cm-tab{font-size:14px;padding:7px 14px}
-  .cm-badge{font-size:12.5px;padding:4px 10px}
+  .cm-inner{padding:8px 12px 0;gap:4px}
+  .cm-row{gap:8px}
+  .cm-title{font-size:16px}
+  .cm-meta{font-size:12px;gap:5px}
+  .cm-controls{gap:6px}
+  .cm-lang button{font-size:12.5px;padding:4px 10px}
+  .cm-btn{font-size:12.5px;padding:6px 10px}
+  .cm-row-2{align-items:center;gap:6px 10px;padding-bottom:6px}
+  .cm-tab{font-size:13.5px;padding:6px 13px}
+  .cm-badges{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;flex:1 1 100%;gap:5px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cm-badges::-webkit-scrollbar{display:none}
+  .cm-badge{flex:0 0 auto;font-size:12px;padding:4px 10px}
+  .cm-bk,.cm-bd{font-size:11.5px}
 }
 @media (prefers-reduced-motion: reduce){
   body::before{animation:none}
