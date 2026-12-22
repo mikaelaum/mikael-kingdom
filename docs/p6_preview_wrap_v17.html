@@ -29,5 +29,8 @@ if (q.get('pick')) {
     } catch (e) {}
   }, 900);
 }
+if (q.get('w2')) {
+  setTimeout(function () { fr.style.width = Number(q.get('w2')) + 'px'; }, Number(q.get('later') || 1800));
+}
 </script>
 </body></html>
