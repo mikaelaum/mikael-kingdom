@@ -3839,6 +3839,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     }
 
     var svg = $('#fx-chart');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = s.join('');
     svg.setAttribute('aria-label', svgTitle);
     svg.setAttribute('aria-describedby', 'chartDescEl');
@@ -4214,6 +4215,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       s.push('<text x="' + (xb + (W - R - xb) / 2) + '" y="' + (T + plotH / 2) + '" text-anchor="middle" font-size="' + D.fsMsg + '" font-weight="700" fill="#8e8e93">' + esc(msg) + '</text>');
     }
     var svg = $('#fx-chart');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = s.join('');
     svg.setAttribute('aria-label', svgTitle);
     svg.setAttribute('aria-describedby', 'chartDescEl');
