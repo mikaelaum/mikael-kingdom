@@ -4038,7 +4038,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && delayModalIsOpen()) { closeDelayModal(); return; }
       if (e.key === 'Escape' && state.open) { closeDrawer(); return; }
-      if (e.key === 'Escape' && chartSelSlot != null) setChartSlot(null);
+      if (e.key === 'Escape' && e.target !== document && chartSelSlot != null) setChartSlot(null);
     });
     function rowKey(e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
