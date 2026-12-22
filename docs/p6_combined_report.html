@@ -2104,6 +2104,41 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   function planSumTo(a, c) { var s = 0; for (var i = 0; i <= c; i++) s += (Number(a.planWeekly[i]) || 0); return s; }
   function futureCountAt(c) { return (HIST_N + FUT_N) - 1 - c; }
 
+  /* v16 — 유동 x축: 선택 기준일과 시리즈의 계획 완료·예상(P50)·보수적(P80) 완료일이 모두 축 안에 들어오도록
+     오른쪽 끝(미래 슬롯 수)을 동적으로 정한다. 현재 기준일의 기본 범위(HIST_N + FUT_N)보다 줄이지 않는다. */
+  function baseSlotCount() { return HIST_N + FUT_N; }
+  function futureSlotOfDate(cutIdx, iso) {
+    if (!iso) return -1;
+    var dd = daysBetween(WEEKS[cutIdx].end, iso);
+    if (dd <= 0) return -1;
+    return cutIdx + 1 + Math.floor((dd - 1) / 7);
+  }
+  function chartHorizonSlot(S, cutIdx) {
+    var maxSlot = baseSlotCount() - 1, sl, sum = curSummary();
+    var tf = sum ? (sum.baselineFinish || sum.targetFinish) : null;
+    sl = futureSlotOfDate(cutIdx, tf);
+    if (sl > maxSlot) maxSlot = sl;
+    if (S && S.hasForecast) {
+      sl = futureSlotOfDate(cutIdx, S.p50Date); if (sl > maxSlot) maxSlot = sl;
+      sl = futureSlotOfDate(cutIdx, S.p80Date); if (sl > maxSlot) maxSlot = sl;
+      if (S.p50w > 0) { sl = cutIdx + Math.ceil(S.p50w); if (sl > maxSlot) maxSlot = sl; }
+      if (S.p80w > 0) { sl = cutIdx + Math.ceil(S.p80w); if (sl > maxSlot) maxSlot = sl; }
+    }
+    return maxSlot;
+  }
+  function weekTickStep(slotW, tSlots) {
+    if (tSlots <= baseSlotCount()) return 1;
+    var steps = [1, 2, 4, 8, 13, 26, 52];
+    for (var q = 0; q < steps.length; q++) { if (steps[q] * slotW >= 40) return steps[q]; }
+    return steps[steps.length - 1];
+  }
+  function monthTickStep(slotW, M) {
+    if (M <= 6) return 1;
+    var steps = [1, 2, 3, 6, 12];
+    for (var q = 0; q < steps.length; q++) { if (steps[q] * slotW >= 60) return steps[q]; }
+    return steps[steps.length - 1];
+  }
+
   /* 기준일 c 시점의 공정별 재계산 (weekly[0..c] · planWeekly[0..c] · plannedTotal · weightFactor) */
   function cutActCalc(a, c) {
     var pt = Number(a.plannedTotal) || 0;
@@ -3342,8 +3377,13 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     });
     var p50Cum = [], p80Cum = [];
     var hasFc = fcItems.length > 0 && rem > 1e-6;
+    var needK = FN;
     if (hasFc) {
-      for (k = 0; k < FN; k++) {
+      fcItems.forEach(function (it) {
+        var pw = Math.max(Number(it.a.p50Weeks) || 0, Number(it.a.p80Weeks) || 0);
+        if (pw > needK) needK = Math.ceil(pw);
+      });
+      for (k = 0; k < needK; k++) {
         var v50 = 0, v80 = 0;
         fcItems.forEach(function (it) {
           var r = (it.a.remaining || 0) * it.f;
@@ -3355,8 +3395,8 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       }
     }
     var k50 = 0, k80 = 0;
-    while (hasFc && k50 < FN - 1 && p50Cum[k50] < base + rem - 1e-6) k50++;
-    while (hasFc && k80 < FN - 1 && p80Cum[k80] < base + rem - 1e-6) k80++;
+    while (hasFc && k50 < needK - 1 && p50Cum[k50] < base + rem - 1e-6) k50++;
+    while (hasFc && k80 < needK - 1 && p80Cum[k80] < base + rem - 1e-6) k80++;
     var w50 = k50 + 1, w80 = k80 + 1;
     return {
       a: null, group: g, groupMode: true, id: 'g:' + gkey,
@@ -3428,10 +3468,11 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     if (periodMode() === 'month') { renderChartMonthly(S); return; }
     var W = CH.W, H = CH.H, L = CH.L, R = CH.R, T = CH.T, B = CH.B;
     var cutIdx = curCutoff(), cutDate = WEEKS[cutIdx].end;
-    var tSlots = HIST_N + FUT_N;
+    var tSlots = chartHorizonSlot(S, cutIdx) + 1;
     var FN = tSlots - 1 - cutIdx;
     var plotW = W - L - R, plotH = H - T - B;
     var slotW = plotW / tSlots;
+    var tickStep = weekTickStep(slotW, tSlots);
     var yMax = (S.unit === '%') ? 100 : niceMax(S.yTotal || 1);
     function sx(i) { return L + (i + 0.5) * slotW; }
     function sy(v) { return T + plotH * (1 - Math.max(0, Math.min(v, yMax)) / yMax); }
@@ -3441,11 +3482,15 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var planCumHist = [], pc = 0;
     for (i = 0; i < HIST_N; i++) { if (i <= cutIdx) pc += S.planHist[i]; planCumHist.push(pc); }
     var planCumFut = [], pf = pc;
-    for (k = 0; k < FN; k++) { pf += S.planFut[k]; planCumFut.push(pf); }
+    for (k = 0; k < FN; k++) { pf += (k < S.planFut.length ? S.planFut[k] : 0); planCumFut.push(pf); }
     var p50Cum = [], p80Cum = [];
     if (S.hasForecast) {
-      if (S.p50CumArr) { p50Cum = S.p50CumArr; p80Cum = S.p80CumArr; }
-      else {
+      if (S.p50CumArr && S.p50CumArr.length) {
+        for (k = 0; k < FN; k++) {
+          p50Cum.push(S.p50CumArr[Math.min(k, S.p50CumArr.length - 1)]);
+          p80Cum.push(S.p80CumArr[Math.min(k, S.p80CumArr.length - 1)]);
+        }
+      } else {
         for (k = 0; k < FN; k++) {
           p50Cum.push(S.base + Math.min(S.rem, S.rem * (k + 1) / S.p50w));
           p80Cum.push(S.base + Math.min(S.rem, S.rem * (k + 1) / S.p80w));
@@ -3514,6 +3559,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     }
 
     for (i = 0; i < tSlots; i++) {
+      if (i % tickStep !== 0) continue;
       var lab, fc;
       if (i <= cutIdx) { lab = mmdd(WEEKS[i].start); fc = '#6e6e73'; }
       else if (i < HIST_N) { lab = mmdd(WEEKS[i].start); fc = '#a1a1a6'; }
@@ -3573,7 +3619,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     }
 
     // 주간 실적 막대 — 0..기준일 c 까지만 (그 뒤 주차는 미래 취급)
-    var bw = Math.max(12, slotW * 0.5);
+    var bw = Math.max(4, Math.min(24, slotW * 0.5));
     for (i = 0; i <= cutIdx; i++) {
       if (NW_IDX[i]) continue;
       var val = S.hist[i];
@@ -3628,20 +3674,29 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       s.push('</g>');
     }
 
-    // 라벨 3단 계단 배치
+    // 라벨 자동 계단 배치 — 가까운 날짜끼리 겹치면 4단까지 올려 충돌 0
     markerLabels.sort(function (a, b) { return a.xL - b.xL; });
-    var rowUse = [[], [], []];
+    function placeLabelTiers(nTiers) {
+      var rows = [], q, t;
+      for (q = 0; q < nTiers; q++) rows.push([]);
+      var okAll = true;
+      markerLabels.forEach(function (m) {
+        var tier = -1;
+        for (t = 0; t < nTiers; t++) {
+          var hit = rows[t].some(function (o) { return !(m.xR + 6 <= o.xL || m.xL >= o.xR + 6); });
+          if (!hit) { tier = t; break; }
+        }
+        if (tier < 0) { okAll = false; return; }
+        rows[tier].push(m); m.tier = tier;
+      });
+      return okAll;
+    }
+    var tierN = 3;
+    if (!placeLabelTiers(3)) { tierN = 4; placeLabelTiers(4); }
+    var tierGap = (tierN >= 4) ? 20 : 23;
+    var tierTop = (tierN >= 4) ? (T - 12) : (T - 14);
     markerLabels.forEach(function (m) {
-      var tier = 2;
-      for (var t = 0; t < 3; t++) {
-        var hit = rowUse[t].some(function (o) { return !(m.xR + 6 <= o.xL || m.xL >= o.xR + 6); });
-        if (!hit) { tier = t; break; }
-      }
-      rowUse[tier].push(m);
-      m.tier = tier;
-    });
-    markerLabels.forEach(function (m) {
-      var baseY = T - 14 - 23 * m.tier;
+      var baseY = tierTop - tierGap * m.tier;
       var tx = (m.xL + m.xR) / 2;
       s.push('<g class="ch-mk ch-fade s-series s-' + m.series + '" style="--d:.28s">');
       s.push('<rect x="' + m.xL.toFixed(1) + '" y="' + (baseY - 14) + '" width="' + m.w.toFixed(1) + '" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.92" stroke="rgba(255,255,255,.95)" stroke-width="1" filter="url(#fx-chipShadow)"/>');
@@ -3710,8 +3765,11 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
      · 실적 막대 = 월말 누적 − 전월말 누적
   ==================================================================== */
   var MONTH_BUCKETS = null;
+  var MONTH_BUCKETS_EXT = {};
   function buildMonthBuckets() {
-    if (MONTH_BUCKETS) return MONTH_BUCKETS;
+    var extraFut = (arguments.length && arguments[0] != null) ? Math.max(0, Math.round(Number(arguments[0]) || 0)) : 0;
+    if (!extraFut) { if (MONTH_BUCKETS) return MONTH_BUCKETS; }
+    else if (MONTH_BUCKETS_EXT[extraFut]) return MONTH_BUCKETS_EXT[extraFut];
     var list = [], byKey = {};
     function addSlot(dateIso, slotIdx, isHist, label, startIso) {
       var key = String(dateIso).slice(0, 7);
@@ -3729,7 +3787,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     }
     var i, k;
     for (i = 0; i < HIST_N; i++) addSlot(WEEKS[i].end, i, true, WEEKS[i].label, WEEKS[i].start);
-    for (k = 0; k < FUT_N; k++) {
+    for (k = 0; k < FUT_N + extraFut; k++) {
       var fs = addDays(parseISO(FUTURE_START), 7 * k);
       addSlot(isoDate(addDays(fs, 4)), HIST_N + k, false, 'F' + (k + 1), isoDate(fs));
     }
@@ -3737,8 +3795,9 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var dataIdx = 0;
     for (i = 0; i < list.length; i++) { if (list[i].key === dataKey) dataIdx = i; }
     for (i = 0; i < list.length; i++) list[i].isDataMonth = (i === dataIdx);
-    MONTH_BUCKETS = { list: list, dataIdx: dataIdx };
-    return MONTH_BUCKETS;
+    var res = { list: list, dataIdx: dataIdx, extraFut: extraFut };
+    if (extraFut) MONTH_BUCKETS_EXT[extraFut] = res; else MONTH_BUCKETS = res;
+    return res;
   }
 
   function monthTooltipHTML(idx) {
@@ -3767,15 +3826,17 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   }
 
   function renderChartMonthly(S) {
-    var mb = buildMonthBuckets();
-    var buckets = mb.list, M = buckets.length;
     var cutIdx = curCutoff(), cutDate = WEEKS[cutIdx].end;
-    var FN = futureCountAt(cutIdx);
+    var mExtra = Math.max(0, chartHorizonSlot(S, cutIdx) - (HIST_N + FUT_N) + 1);
+    var mb = buildMonthBuckets(mExtra);
+    var buckets = mb.list, M = buckets.length;
+    var FN = futureCountAt(cutIdx) + mExtra;
     var dataIdx = monthBucketIndexOfDate(cutDate);
     var histM = dataIdx + 1;
     var W = CH.W, H = CH.H, L = CH.L, R = CH.R, T = CH.T, B = CH.B;
     var plotW = W - L - R, plotH = H - T - B;
     var slotW = plotW / M;
+    var mStep = monthTickStep(slotW, M);
     var yMax = (S.unit === '%') ? 100 : niceMax(S.yTotal || 1);
     function sx(i) { return L + (i + 0.5) * slotW; }
     function sy(v) { return T + plotH * (1 - Math.max(0, Math.min(v, yMax)) / yMax); }
@@ -3785,11 +3846,15 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var planCumHist = [], pc = 0;
     for (i = 0; i < HIST_N; i++) { if (i <= cutIdx) pc += S.planHist[i]; planCumHist.push(pc); }
     var planCumFut = [], pf = pc;
-    for (k = 0; k < FN; k++) { pf += S.planFut[k]; planCumFut.push(pf); }
+    for (k = 0; k < FN; k++) { pf += (k < S.planFut.length ? S.planFut[k] : 0); planCumFut.push(pf); }
     var p50W = [], p80W = [];
     if (S.hasForecast) {
-      if (S.p50CumArr) { p50W = S.p50CumArr; p80W = S.p80CumArr; }
-      else {
+      if (S.p50CumArr && S.p50CumArr.length) {
+        for (k = 0; k < FN; k++) {
+          p50W.push(S.p50CumArr[Math.min(k, S.p50CumArr.length - 1)]);
+          p80W.push(S.p80CumArr[Math.min(k, S.p80CumArr.length - 1)]);
+        }
+      } else {
         for (k = 0; k < FN; k++) {
           p50W.push(S.base + Math.min(S.rem, S.rem * (k + 1) / S.p50w));
           p80W.push(S.base + Math.min(S.rem, S.rem * (k + 1) / S.p80w));
@@ -3870,7 +3935,14 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       markerLabels.push({ x: x, txt: txt, fill: fill, fw: fw || 700, fs: fs, w: w, xL: xL, xR: xR, series: series || 'dd' });
     }
 
+    var mLabelIdx = {};
+    for (i = 0; i < M; i++) { if (i % mStep === 0) mLabelIdx[i] = true; }
+    if (mStep > 1 && !mLabelIdx[dataIdx]) {
+      delete mLabelIdx[dataIdx - 1]; delete mLabelIdx[dataIdx + 1];
+      mLabelIdx[dataIdx] = true;
+    }
     for (i = 0; i < M; i++) {
+      if (!mLabelIdx[i]) continue;
       var fc = (i < histM) ? '#6e6e73' : '#a1a1a6';
       s.push('<text x="' + sx(i) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="12" font-weight="' + (i === dataIdx ? 800 : 600) + '" fill="' + fc + '">' + esc(buckets[i].key) + '</text>');
     }
@@ -3883,8 +3955,9 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var sumNow = curSummary();
     var tf = sumNow.baselineFinish || sumNow.targetFinish;
     if (tf) {
-      var tfKey = String(tf).slice(0, 7), tfIdx = -1;
-      for (i = 0; i < M; i++) { if (buckets[i].key === tfKey) { tfIdx = i; break; } }
+      var tfIdx = -1, tfSlot = futureSlotOfDate(cutIdx, tf);
+      if (tfSlot >= 0) { for (i = 0; i < M; i++) { if (buckets[i].slots.indexOf(tfSlot) >= 0) { tfIdx = i; break; } } }
+      if (tfIdx < 0) { var tfKey = String(tf).slice(0, 7); for (i = 0; i < M; i++) { if (buckets[i].key === tfKey) { tfIdx = i; break; } } }
       if (tfIdx >= 0) {
         var xt = sx(tfIdx);
         s.push('<line class="ch-tg s-series s-tg" x1="' + xt + '" y1="' + T + '" x2="' + xt + '" y2="' + (T + plotH) + '" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 4"/>');
@@ -3975,20 +4048,29 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       s.push('</g>');
       s.push('</g>');
     }
-    // 라벨 3단 계단 배치
+    // 라벨 자동 계단 배치 — 가까운 날짜끼리 겹치면 4단까지 올려 충돌 0
     markerLabels.sort(function (a, b) { return a.xL - b.xL; });
-    var rowUse = [[], [], []];
+    function placeLabelTiers(nTiers) {
+      var rows = [], q, t;
+      for (q = 0; q < nTiers; q++) rows.push([]);
+      var okAll = true;
+      markerLabels.forEach(function (m) {
+        var tier = -1;
+        for (t = 0; t < nTiers; t++) {
+          var hit = rows[t].some(function (o) { return !(m.xR + 6 <= o.xL || m.xL >= o.xR + 6); });
+          if (!hit) { tier = t; break; }
+        }
+        if (tier < 0) { okAll = false; return; }
+        rows[tier].push(m); m.tier = tier;
+      });
+      return okAll;
+    }
+    var tierN = 3;
+    if (!placeLabelTiers(3)) { tierN = 4; placeLabelTiers(4); }
+    var tierGap = (tierN >= 4) ? 20 : 23;
+    var tierTop = (tierN >= 4) ? (T - 12) : (T - 14);
     markerLabels.forEach(function (m) {
-      var tier = 2;
-      for (var t = 0; t < 3; t++) {
-        var hit = rowUse[t].some(function (o) { return !(m.xR + 6 <= o.xL || m.xL >= o.xR + 6); });
-        if (!hit) { tier = t; break; }
-      }
-      rowUse[tier].push(m);
-      m.tier = tier;
-    });
-    markerLabels.forEach(function (m) {
-      var baseY = T - 14 - 23 * m.tier;
+      var baseY = tierTop - tierGap * m.tier;
       var tx = (m.xL + m.xR) / 2;
       s.push('<g class="ch-mk ch-fade s-series s-' + m.series + '" style="--d:.28s">');
       s.push('<rect x="' + m.xL.toFixed(1) + '" y="' + (baseY - 14) + '" width="' + m.w.toFixed(1) + '" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.92" stroke="rgba(255,255,255,.95)" stroke-width="1" filter="url(#fx-chipShadow)"/>');
@@ -4093,7 +4175,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     if (idx < HIST_N) { ws = parseISO(WEEKS[idx].start); we = parseISO(WEEKS[idx].end); wl = WEEKS[idx].label; }
     else { ws = addDays(parseISO(FUTURE_START), 7 * (idx - HIST_N)); we = addDays(ws, 4); wl = 'F' + (idx - HIST_N + 1); }
     var h2 = '<div class="tt-head">' + esc(wl) + ' <span>' + pad2(ws.getMonth() + 1) + '/' + pad2(ws.getDate()) + '–' + pad2(we.getMonth() + 1) + '/' + pad2(we.getDate()) + '</span></div>';
-    h2 += __p6t('<div class="tt-row"><span class="k">계획 증분</span><span class="v">') + fmtQty(S.planFut[k], S.unit) + '</span></div>';
+    h2 += __p6t('<div class="tt-row"><span class="k">계획 증분</span><span class="v">') + fmtQty(k < S.planFut.length ? S.planFut[k] : 0, S.unit) + '</span></div>';
     h2 += __p6t('<div class="tt-row"><span class="k">누적 계획</span><span class="v">') + fmtQty(cs.planCumFut[k], S.unit) + '</span></div>';
     if (S.hasForecast) {
       h2 += __p6t('<div class="tt-row hi"><span class="k">예상 누적</span><span class="v">') + fmtQty(cs.p50Cum[k], S.unit) + '</span></div>';
