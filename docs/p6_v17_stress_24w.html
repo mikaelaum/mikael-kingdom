@@ -635,6 +635,7 @@ body.drawer-open{overflow:hidden}
 #fxRoot .search{flex:1 1 100%}
 #fxRoot select#fx-chartSelect{width:100%;min-width:0}
 #fxRoot .chart-card{padding:16px 12px 14px}
+#fxRoot select#fx-chartSelect{font-size:13px;padding:7px 28px 7px 12px}
 #fxRoot .fx-cut-note{font-size:11.5px;padding:2px 9px}
 #fxRoot .drawer-hist-note{font-size:11.5px;padding:6px 9px}
 #fxRoot .chart-head{align-items:flex-start;flex-direction:column;gap:8px}
@@ -3779,6 +3780,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       var actTxt = (__p6t('실적 {v}%')).replace('{v}', n1(actNow));
       var wP = textPx(planTxt, fsC) + D.curPad, wA = textPx(actTxt, fsC) + D.curPad;
       var pXr = xb - 6, pXl = pXr - wP, pYb = sy(planNow) - 7;
+      if (pXl < L) { pXl = L; pXr = L + wP; }
       s.push('<circle class="ch-ring s-series s-plan" cx="' + xb.toFixed(1) + '" cy="' + sy(planNow).toFixed(1) + '" r="8.5" fill="none" stroke="#64748b" stroke-opacity="0.38" stroke-width="2"/>');
       s.push('<g class="s-series s-plan">');
       s.push('<g class="ch-nowlbl ch-nowlbl-plan">');
@@ -3788,6 +3790,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       s.push('</g>');
       s.push('</g>');
       var aXl = xb + 8, aYt = sy(actNow) + 8;
+      if (aXl + wA > W - R) aXl = Math.max(L, W - R - wA);
       s.push('<g class="s-series s-cum">');
       s.push('<g class="ch-nowlbl ch-nowlbl-act">');
       s.push('<rect class="ch-pill-bg" x="' + aXl.toFixed(1) + '" y="' + aYt.toFixed(1) + '" width="' + wA.toFixed(1) + '" height="' + hC + '" rx="' + (hC / 2) + '" fill="rgba(255,255,255,.78)" stroke="rgba(255,255,255,.96)" stroke-width="1.2" filter="url(#fx-pillShadow)"/>');
@@ -4159,6 +4162,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       var actTxt = (__p6t('실적 {v}%')).replace('{v}', n1(actNow));
       var wP = textPx(planTxt, fsC) + D.curPad, wA = textPx(actTxt, fsC) + D.curPad;
       var pXr = xb - 6, pXl = pXr - wP, pYb = sy(planNow) - 7;
+      if (pXl < L) { pXl = L; pXr = L + wP; }
       s.push('<circle class="ch-ring s-series s-plan" cx="' + xb.toFixed(1) + '" cy="' + sy(planNow).toFixed(1) + '" r="8.5" fill="none" stroke="#64748b" stroke-opacity="0.38" stroke-width="2"/>');
       s.push('<g class="s-series s-plan">');
       s.push('<g class="ch-nowlbl ch-nowlbl-plan">');
@@ -4168,6 +4172,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       s.push('</g>');
       s.push('</g>');
       var aXl = xb + 8, aYt = sy(actNow) + 8;
+      if (aXl + wA > W - R) aXl = Math.max(L, W - R - wA);
       s.push('<g class="s-series s-cum">');
       s.push('<g class="ch-nowlbl ch-nowlbl-act">');
       s.push('<rect class="ch-pill-bg" x="' + aXl.toFixed(1) + '" y="' + aYt.toFixed(1) + '" width="' + wA.toFixed(1) + '" height="' + hC + '" rx="' + (hC / 2) + '" fill="rgba(255,255,255,.78)" stroke="rgba(255,255,255,.96)" stroke-width="1.2" filter="url(#fx-pillShadow)"/>');
