@@ -28,7 +28,7 @@ function headerAudit(D,W){
   var r2kids=[].slice.call(r2.children).filter(function(c){return vis(W,c);});
   out.row2Kids=r2kids.map(kid);
   out.row2Wrap = r2kids.length>1 && Math.abs(rect(r2kids[0]).t-rect(r2kids[r2kids.length-1]).t)>4;
-  var ctrl=h.getElementById('cmControls');
+  var ctrl=D.getElementById('cmControls');
   var ckids=[].slice.call(ctrl.children).filter(function(c){return vis(W,c);});
   out.controls=ckids.map(kid);
   out.controlsTops={}; ckids.forEach(function(c){var t=Math.round(rect(c).t/4)*4; out.controlsTops[t]=(out.controlsTops[t]||0)+1;});
@@ -41,12 +41,12 @@ function headerAudit(D,W){
   // overflow (scrollWidth>clientWidth) among header elements that clip
   var ovf=[]; [].slice.call(h.querySelectorAll('*')).forEach(function(el){ if(!vis(W,el)) return; var cs=W.getComputedStyle(el); if(cs.overflowX==='auto'||cs.overflowX==='scroll') return; if(el.scrollWidth>el.clientWidth+1&&el.clientWidth>0) ovf.push([desc(el),el.scrollWidth-el.clientWidth,txt(el)]); });
   out.overflow=ovf.slice(0,20); out.overflowCount=ovf.length;
-  var lt=h.getElementById('cmLeft'); var lkids=[].slice.call(lt.children).filter(function(c){return vis(W,c);});
+  var lt=D.getElementById('cmLeft'); var lkids=[].slice.call(lt.children).filter(function(c){return vis(W,c);});
   out.left=lkids.map(kid);
   out.leftTops={}; lkids.forEach(function(c){var t=Math.round(rect(c).t/4)*4; out.leftTops[t]=(out.leftTops[t]||0)+1;});
-  var titles=[h.getElementById('cmProjectName'), h.querySelector('.cm-title')];
+  var titles=[D.getElementById('cmProjectName'), h.querySelector('.cm-title')];
   var ct=h.querySelector('.cm-title'); if(ct) out.title={sw:ct.scrollWidth,cw:ct.clientWidth, docSW:D.documentElement.scrollWidth};
-  var ver=h.getElementById('cmVerBadge'); if(ver) out.ver={text:ver.textContent.trim(), sw:ver.scrollWidth,cw:ver.clientWidth};
+  var ver=D.getElementById('cmVerBadge'); if(ver) out.ver={text:ver.textContent.trim(), sw:ver.scrollWidth,cw:ver.clientWidth};
   // buttons height consistency
   out.btnHeights=[].slice.call(h.querySelectorAll('.cm-btn,.cm-tab,.cm-period-btn,.cm-lang button,.cm-tray-chip')).filter(function(e){return vis(W,e);}).map(function(e){return [desc(e),Math.round(e.getBoundingClientRect().height)];});
   return out;
