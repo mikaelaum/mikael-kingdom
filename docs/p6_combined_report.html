@@ -1389,10 +1389,12 @@ body.drawer-open{overflow:hidden}
 
 /* ---------- v21: EN 긴 문구에서도 목표일 복구 탭이 무너지지 않게 ---------- */
 #rcRoot #rc-backTable td,#rcRoot #rc-backTable th{white-space:nowrap}
+#rcRoot .nw{white-space:nowrap}
 @media (max-width: 640px){
   #rcRoot .prio-row{flex-wrap:wrap;row-gap:5px}
   #rcRoot .prio-main{flex:1 1 calc(100% - 42px)}
   #rcRoot .prio-nf{margin-left:auto}
+  #rcRoot .prio-meta{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
   #rcRoot .hbar-top{flex-wrap:wrap;row-gap:4px}
   #rcRoot .hb-name{flex:1 1 calc(100% - 42px)}
   #rcRoot .hbar-top .badge{margin-left:auto;white-space:normal;text-align:left}
@@ -1434,7 +1436,7 @@ body.drawer-open{overflow:hidden}
         <button type="button" class="cm-btn" id="cmPrintCurrent">현재 탭 인쇄</button>
         <div class="cm-print-wrap">
           <button type="button" class="cm-btn cm-btn-primary" id="cmPrintAll">전체(2개 탭) 인쇄</button>
-          <span class="cm-ver" id="cmVerBadge" data-release="v21">v21 · 2026-12-22 15:58</span>
+          <span class="cm-ver" id="cmVerBadge" data-release="v21">v21 · 2026-12-22 16:04</span>
         </div>
       </div>
     </div>
@@ -6002,6 +6004,10 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   /* ====================================================================
      03 계산 근거
   ==================================================================== */
+  /* v21 — 셀 안 날짜(YYYY-MM-DD)가 좁은 열에서 하이픈 중간에 줄바꿈되지 않게 묶는다 */
+  function nwDates(s) {
+    return esc(s == null ? '' : s).replace(/(\d{4}-\d{2}-\d{2})/g, '<span class="nw">$1</span>');
+  }
   function renderBackward() {
     var rows = TARGETS.slice().sort(nfOnlySort).slice(0, 15);
     var h = '';
@@ -6027,7 +6033,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
         '<td>' + tact + '</td><td>' + esc((sc.activityIds || []).join(', ') || '—') + '</td>' +
         '<td class="num"><b>' + num(sc.recoveryDays) + '</b></td><td>' + esc(sc.addedResources || '—') + '</td>' +
         '<td>' + esc(sc.risk || '—') + '</td><td>' + esc(sc.precondition || '—') + '</td>' +
-        '<td>' + esc((sc.approver || '—') + (sc.decisionDue ? ' · ' + sc.decisionDue : '')) + '</td>' +
+        '<td>' + nwDates((sc.approver || '—') + (sc.decisionDue ? ' · ' + sc.decisionDue : '')) + '</td>' +
         '<td><span class="badge ' + sv.cls + '">' + esc(sv.label) + '</span>' + (sc.pathSwitching ? __p6t('<div class="note-meta">새 임계 경로 발생</div>') : '') + '</td></tr>';
     });
     if (!list.length) h = __p6t('<tr><td colspan="10">처방 시나리오가 없습니다.</td></tr>');
@@ -6043,18 +6049,18 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var rows = '';
     (G.checks || []).forEach(function (c) {
       var st = GATE_STATE[c.state] || GATE_STATE.yellow;
-      rows += '<tr><td><b>' + esc(c.label) + '</b></td><td><span class="badge ' + st.cls + '">' + esc(st.label) + '</span></td><td>' + esc(c.note) + '</td></tr>';
+      rows += '<tr><td><b>' + esc(c.label) + '</b></td><td><span class="badge ' + st.cls + '">' + esc(st.label) + '</span></td><td>' + nwDates(c.note) + '</td></tr>';
     });
     $('#rc-gateBody').innerHTML = rows || __p6t('<tr><td colspan="3">점검 항목이 없습니다.</td></tr>');
     var cal = '';
-    (G.calendarRows || []).forEach(function (r) { cal += '<tr><th style="width:180px">' + esc(r.label) + '</th><td>' + esc(r.value) + '</td></tr>'; });
+    (G.calendarRows || []).forEach(function (r) { cal += '<tr><th style="width:180px">' + esc(r.label) + '</th><td>' + nwDates(r.value) + '</td></tr>'; });
     $('#rc-calBody').innerHTML = cal;
 
     var bl = '';
     if (G.blockers && G.blockers.length) {
       bl = __p6t('<div class="blocker-box"><h4>막힌 게이트 — ③ 판정의 수치 근거</h4><div class="tbl-scroll"><table class="simple"><thead><tr><th>공정</th><th>게이트</th><th>코드</th><th>내용</th></tr></thead><tbody>');
       G.blockers.forEach(function (b) {
-        bl += '<tr><td><b>' + esc(b.activityId) + '</b></td><td>' + esc(b.gate) + '</td><td><span class="badge st-t3">' + esc(b.code) + '</span> ' + esc(CODE_KO[b.code] || '') + '</td><td>' + esc(b.detail) + '</td></tr>';
+        bl += '<tr><td><b>' + esc(b.activityId) + '</b></td><td>' + esc(b.gate) + '</td><td><span class="badge st-t3">' + esc(b.code) + '</span> ' + esc(CODE_KO[b.code] || '') + '</td><td>' + nwDates(b.detail) + '</td></tr>';
       });
       bl += '</tbody></table></div></div>';
     }
@@ -6064,7 +6070,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     if (G.correctionItems && G.correctionItems.length) {
       corr = __p6t('<h4>데이터 보정 목록</h4><div class="tbl-scroll"><table class="simple"><thead><tr><th>보정 항목</th><th>담당자</th><th>기한</th></tr></thead><tbody>');
       G.correctionItems.forEach(function (c) {
-        corr += '<tr><td>' + esc(c.item) + '</td><td>' + esc(c.owner || '—') + '</td><td>' + esc(c.due || '—') + '</td></tr>';
+        corr += '<tr><td>' + nwDates(c.item) + '</td><td>' + esc(c.owner || '—') + '</td><td>' + nwDates(c.due || '—') + '</td></tr>';
       });
       corr += '</tbody></table></div>';
     }
@@ -6108,7 +6114,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     list.forEach(function (c, i) {
       var st = String(c.state || '');
       var cls = st.indexOf('경보') >= 0 || st.indexOf('불가') >= 0 ? 'st-danger' : (st.indexOf('완료') >= 0 ? 'st-ok' : (st.indexOf('진행') >= 0 ? 'st-info' : 'st-done'));
-      h += '<tr><td class="num">' + num(c.n != null ? c.n : (i + 1)) + '</td><td><b>' + esc(c.item) + '</b></td><td>' + esc(c.basis) + '</td><td>' + esc(c.owner || '—') + '</td><td>' + esc(c.due || '—') + '</td><td>' + esc(c.criteria || '—') + '</td><td><span class="badge ' + cls + '">' + esc(st || __p6t('대기')) + '</span></td></tr>';
+      h += '<tr><td class="num">' + num(c.n != null ? c.n : (i + 1)) + '</td><td><b>' + esc(c.item) + '</b></td><td>' + nwDates(c.basis) + '</td><td>' + esc(c.owner || '—') + '</td><td>' + nwDates(c.due || '—') + '</td><td>' + nwDates(c.criteria || '—') + '</td><td><span class="badge ' + cls + '">' + esc(st || __p6t('대기')) + '</span></td></tr>';
     });
     if (!list.length) h = __p6t('<tr><td colspan="7">등록된 체크리스트 항목이 없습니다.</td></tr>');
     $('#rc-checkBody').innerHTML = h;
