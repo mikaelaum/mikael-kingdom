@@ -257,6 +257,7 @@ body.drawer-open{overflow:hidden}
 #fxRoot .gauge{display:flex;flex-direction:column;gap:6px}
 #fxRoot .gauge-track{position:relative;height:20px;border-radius:999px;background:rgba(15,23,42,.08);box-shadow:inset 0 1px 3px rgba(15,23,42,.14)}
 #fxRoot .gauge-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--c-act-soft),var(--c-act));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 8px rgba(0,113,227,.3)}
+#fxRoot .gauge-segs{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:linear-gradient(90deg,rgba(255,255,255,0) calc(100% - 1.3px),rgba(255,255,255,.34) calc(100% - 1.3px),rgba(255,255,255,.34) calc(100% - 0.3px),rgba(255,255,255,0) calc(100% - 0.3px));background-size:10% 100%;background-repeat:repeat-x}
 #fxRoot .gauge-gap{position:absolute;top:0;bottom:0;border-radius:3px;background:repeating-linear-gradient(135deg,var(--c-gap) 0 5px,var(--c-gap-alt) 5px 10px)}
 #fxRoot .gauge-gap.pos{background:repeating-linear-gradient(135deg,rgba(52,199,89,.58) 0 5px,rgba(52,199,89,.2) 5px 10px)}
 #fxRoot .gauge-mark{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--c-plan-deep);border-radius:2px;transform:translateX(-1.5px)}
@@ -642,6 +643,9 @@ body.drawer-open{overflow:hidden}
 #fxRoot #fx-chart .ch-bar:hover{filter:brightness(1.14) saturate(1.06)}
 #fxRoot #fx-chart .ch-pulse{transform-box:fill-box;transform-origin:center;pointer-events:none;opacity:.55;animation:fx-chartPulse 2.4s cubic-bezier(.22,1,.36,1) 1 both}
 @keyframes fx-chartPulse{0%{transform:scale(.85);opacity:.55}70%{transform:scale(2.2);opacity:0}100%{transform:scale(2.2);opacity:0}}
+#fxRoot #fx-chart .ch-endhalo{pointer-events:none}
+#fxRoot #fx-chart .ch-endhi{pointer-events:none}
+#fxRoot #fx-chart .ch-enddot{filter:drop-shadow(0 0 5px rgba(37,99,235,.48))}
 #fxRoot #fx-chart .ch-guide{filter:drop-shadow(0 0 4px rgba(59,130,246,.40))}
 #fxRoot #fx-chart .ch-dot-hover{filter:drop-shadow(0 0 6px rgba(37,99,235,.5))}
 #fxRoot #fx-chart.ch-anim .ch-bar{animation:fx-barRise .72s cubic-bezier(.22,1,.36,1) both}
@@ -756,7 +760,7 @@ body.drawer-open{overflow:hidden}
 #fxRoot #fx-chart .ch-draw,#fxRoot #fx-chart.ch-anim .ch-draw{stroke-dashoffset:0 !important;stroke-dasharray:none !important;animation:none !important}
 #fxRoot #fx-chart .ch-fade,#fxRoot #fx-chart .ch-bar,#fxRoot #fx-chart .ch-nowlbl,#fxRoot #fx-chart.ch-anim .ch-fade,#fxRoot #fx-chart.ch-anim .ch-bar,#fxRoot #fx-chart.ch-anim .ch-nowlbl{animation:none !important;opacity:1 !important;transform:none !important}
 #fxRoot #fx-chart .ch-wipe,#fxRoot #fx-chart.ch-anim .ch-wipe{animation:none !important;opacity:1 !important;clip-path:none !important}
-#fxRoot #fx-chart .ch-line,#fxRoot #fx-chart .ch-plan,#fxRoot #fx-chart .ch-p50,#fxRoot #fx-chart .ch-p80,#fxRoot #fx-chart .ch-band,#fxRoot #fx-chart .ch-bar,#fxRoot #fx-chart .ch-guide,#fxRoot #fx-chart .ch-dot-hover,#fxRoot #fx-chart .ch-mk rect,#fxRoot #fx-chart .ch-nowlbl rect{filter:none !important}
+#fxRoot #fx-chart .ch-line,#fxRoot #fx-chart .ch-plan,#fxRoot #fx-chart .ch-p50,#fxRoot #fx-chart .ch-p80,#fxRoot #fx-chart .ch-band,#fxRoot #fx-chart .ch-bar,#fxRoot #fx-chart .ch-guide,#fxRoot #fx-chart .ch-dot-hover,#fxRoot #fx-chart .ch-enddot,#fxRoot #fx-chart .ch-mk rect,#fxRoot #fx-chart .ch-nowlbl rect{filter:none !important}
 #fxRoot #fx-chart .ch-bar:hover{filter:none !important}
 #fxRoot #fx-chart .ch-pulse{display:none !important}
 #fxRoot .fx-cut-note{box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:#fff7e8 !important}
@@ -993,6 +997,8 @@ body.drawer-open{overflow:hidden}
 #fxRoot .ms-halo-act{fill:var(--c-act);opacity:.16}
 #fxRoot .ms-halo-opt{fill:var(--c-opt);opacity:.18}
 #fxRoot .ms-pt-hi{fill:#ffffff;opacity:.55;pointer-events:none}
+#fxRoot .ms-check{fill:none;stroke:#ffffff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#fxRoot .ms-optring{fill:none;stroke:#ffffff;stroke-width:1.6;opacity:.88;pointer-events:none}
 #fxRoot .ms-pulse{fill:none;stroke-width:1.6;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
 #fxRoot .ms-pulse-act{stroke:var(--c-act)}
 #fxRoot .ms-pulse-opt{stroke:var(--c-opt)}
@@ -1048,6 +1054,8 @@ body.drawer-open{overflow:hidden}
 @keyframes fx-msPulse{from{transform:scale(.7);opacity:.6}to{transform:scale(2.35);opacity:0}}
 #fxRoot .ms-svg.ms-anim .ms-chip{animation:fx-msChipPop .56s var(--spring) calc(var(--d,0s) + .42s) 1 both}
 @keyframes fx-msChipPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+#fxRoot .ms-svg.ms-anim .ms-check,#fxRoot .ms-svg.ms-anim .ms-optring{animation:fx-msMarkIn .3s ease calc(var(--d,0s) + .5s) 1 both}
+@keyframes fx-msMarkIn{from{opacity:0}to{opacity:1}}
 #fxRoot .ms-svg.ms-anim .ms-lbl,#fxRoot .ms-svg.ms-anim .ms-rowlab,#fxRoot .ms-svg.ms-anim .ms-ddpill{animation:fx-msFade .5s cubic-bezier(.22,1,.36,1) calc(var(--d,0s) + .30s) 1 both}
 @keyframes fx-msFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){
@@ -1057,7 +1065,7 @@ body.drawer-open{overflow:hidden}
 #fxRoot .ms-svg .ms-plan-node,#fxRoot .ms-svg .ms-pt,#fxRoot .ms-svg.ms-anim .ms-plan-node,#fxRoot .ms-svg.ms-anim .ms-pt{animation:none !important;opacity:1 !important;transform:none !important}
 #fxRoot .ms-svg .ms-plan-halo,#fxRoot .ms-svg.ms-anim .ms-plan-halo,#fxRoot .ms-svg .ms-halo,#fxRoot .ms-svg.ms-anim .ms-halo{animation:none !important}
 #fxRoot .ms-svg .ms-pulse,#fxRoot .ms-svg.ms-anim .ms-pulse{animation:none !important;opacity:0 !important}
-#fxRoot .ms-svg .ms-chip,#fxRoot .ms-svg .ms-lbl,#fxRoot .ms-svg .ms-rowlab,#fxRoot .ms-svg .ms-ddpill,#fxRoot .ms-svg.ms-anim .ms-chip,#fxRoot .ms-svg.ms-anim .ms-lbl,#fxRoot .ms-svg.ms-anim .ms-rowlab,#fxRoot .ms-svg.ms-anim .ms-ddpill{animation:none !important;opacity:1 !important;transform:none !important}
+#fxRoot .ms-svg .ms-chip,#fxRoot .ms-svg .ms-lbl,#fxRoot .ms-svg .ms-rowlab,#fxRoot .ms-svg .ms-ddpill,#fxRoot .ms-svg .ms-check,#fxRoot .ms-svg .ms-optring,#fxRoot .ms-svg.ms-anim .ms-chip,#fxRoot .ms-svg.ms-anim .ms-lbl,#fxRoot .ms-svg.ms-anim .ms-rowlab,#fxRoot .ms-svg.ms-anim .ms-ddpill,#fxRoot .ms-svg.ms-anim .ms-check,#fxRoot .ms-svg.ms-anim .ms-optring{animation:none !important;opacity:1 !important;transform:none !important}
 }
 @media (max-width: 640px){
 #fxRoot .ms-head .sec-sub{margin-left:0;width:100%;order:5}
@@ -1078,7 +1086,7 @@ body.drawer-open{overflow:hidden}
 #fxRoot .ms-lg i{width:6px;height:6px}
 #fxRoot .ms-svg .ms-rail,#fxRoot .ms-svg .ms-conn,#fxRoot .ms-svg.ms-anim .ms-rail,#fxRoot .ms-svg.ms-anim .ms-conn{animation:none !important;stroke-dashoffset:0 !important}
 #fxRoot .ms-svg .ms-pulse,#fxRoot .ms-svg.ms-anim .ms-pulse{display:none !important}
-#fxRoot .ms-svg.ms-anim .ms-plan-node,#fxRoot .ms-svg.ms-anim .ms-pt,#fxRoot .ms-svg.ms-anim .ms-chip,#fxRoot .ms-svg.ms-anim .ms-lbl,#fxRoot .ms-svg.ms-anim .ms-rowlab,#fxRoot .ms-svg.ms-anim .ms-ddpill{animation:none !important;opacity:1 !important;transform:none !important}
+#fxRoot .ms-svg.ms-anim .ms-plan-node,#fxRoot .ms-svg.ms-anim .ms-pt,#fxRoot .ms-svg.ms-anim .ms-chip,#fxRoot .ms-svg.ms-anim .ms-lbl,#fxRoot .ms-svg.ms-anim .ms-rowlab,#fxRoot .ms-svg.ms-anim .ms-ddpill,#fxRoot .ms-svg.ms-anim .ms-check,#fxRoot .ms-svg.ms-anim .ms-optring{animation:none !important;opacity:1 !important;transform:none !important}
 #fxRoot .ms-svg .ms-band,#fxRoot .ms-svg .ms-rail,#fxRoot .ms-svg .ms-conn,#fxRoot .ms-svg .ms-plan-node,#fxRoot .ms-svg .ms-pt,#fxRoot .ms-svg .ms-chip,#fxRoot .ms-svg .ms-ddpill rect{filter:none !important}
 }
 </style>
@@ -1654,7 +1662,7 @@ body.drawer-open{overflow:hidden}
         <button type="button" class="cm-btn" id="cmPrintCurrent">현재 탭 인쇄</button>
         <div class="cm-print-wrap">
           <button type="button" class="cm-btn cm-btn-primary" id="cmPrintAll">전체(2개 탭) 인쇄</button>
-          <span class="cm-ver" id="cmVerBadge" data-release="v27">v27 · 2026-12-28 12:54</span>
+          <span class="cm-ver" id="cmVerBadge" data-release="v28">v28 · 2026-12-28 13:30</span>
           <span class="cm-made" id="cmMadeBy">made by mikael.aum</span>
         </div>
       </div>
@@ -1683,7 +1691,7 @@ body.drawer-open{overflow:hidden}
     <div class="ph-sub" id="fx-printSub"></div>
   </div>
   <div class="ph-right">
-    <div class="ph-brandrow"><span class="ph-ver" id="fx-printVer">v27 · 2026-12-28 12:54</span><span class="ph-by">made by mikael.aum</span></div>
+    <div class="ph-brandrow"><span class="ph-ver" id="fx-printVer">v28 · 2026-12-28 13:30</span><span class="ph-by">made by mikael.aum</span></div>
     <div class="ph-meta" id="fx-printMeta"></div>
   </div>
 </div>
@@ -2006,7 +2014,7 @@ body.drawer-open{overflow:hidden}
 <div class="print-only print-head" id="rc-printHead">
   <div><div class="ph-title" id="rc-printTitle"><span class="p6i18n" data-ko="P6 목표일 역산 보고서">P6 목표일 역산 보고서</span></div><div class="ph-sub" id="rc-printSub"></div></div>
   <div class="ph-right">
-    <div class="ph-brandrow"><span class="ph-ver" id="rc-printVer">v27 · 2026-12-28 12:54</span><span class="ph-by">made by mikael.aum</span></div>
+    <div class="ph-brandrow"><span class="ph-ver" id="rc-printVer">v28 · 2026-12-28 13:30</span><span class="ph-by">made by mikael.aum</span></div>
     <div class="ph-meta" id="rc-printMeta"></div>
   </div>
 </div>
@@ -3185,7 +3193,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       '</div>';
     h += __p6t('<div class="gauge" role="img" aria-label="계획 ') + n1(plan) + __p6t('%, 실적 ') + n1(act) + __p6t('%, 차이 ') + signedPct(diff) + '">' +
       '<div class="gauge-track">' +
-      '<div class="gauge-fill" style="width:' + actW + '%"></div>' +
+      '<div class="gauge-fill" style="width:' + actW + '%"><span class="gauge-segs" aria-hidden="true"></span></div>' +
       '<div class="gauge-gap' + (diff > 0 ? ' pos' : '') + '" style="left:' + gapLeft + '%;width:' + gapW + '%"></div>' +
       '<div class="gauge-mark" style="left:' + planW + '%"></div>' +
       '</div>' +
@@ -4420,6 +4428,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     s.push('<linearGradient id="fx-strokeP50" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--c-opt)"/><stop offset="1" stop-color="var(--c-opt-soft)"/></linearGradient>');
     s.push('<linearGradient id="fx-strokeP80" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--c-pess-soft)"/><stop offset="1" stop-color="var(--c-pess)"/></linearGradient>');
     s.push('<linearGradient id="fx-fillPlot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.76"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.42"/></linearGradient>');
+    s.push('<radialGradient id="fx-chEndHaloGrad" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--c-act)" stop-opacity="0.30"/><stop offset="0.55" stop-color="var(--c-act)" stop-opacity="0.12"/><stop offset="1" stop-color="var(--c-act)" stop-opacity="0"/></radialGradient>');
     s.push('<filter id="fx-glowAct" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3.2" flood-color="var(--c-act)" flood-opacity="0.32"/></filter>');
     s.push('<filter id="fx-glowPlan" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="var(--c-plan)" flood-opacity="0.22"/></filter>');
     s.push('<filter id="fx-glowP50" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-color="var(--c-opt)" flood-opacity="0.30"/></filter>');
@@ -4573,9 +4582,12 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     s.push('<path d="' + areaD + '" class="ch-area ch-wipe s-series s-cum" style="--d:.5s" fill="url(#fx-fillActual)"/>');
     s.push('<path d="' + actD + '" class="ch-line ch-draw s-series s-cum" pathLength="1" fill="none" stroke="url(#fx-strokeActual)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#fx-glowAct)"/>');
     for (i = 0; i <= cutIdx; i++) s.push('<circle class="ch-dot s-series s-cum" cx="' + sx(i).toFixed(1) + '" cy="' + sy(cumHist[i]).toFixed(1) + '" r="3.4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>');
-    s.push('<circle class="ch-enddot s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="4.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.2"/>');
-    s.push('<circle class="ch-ring s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="9.5" fill="none" stroke="#2563eb" stroke-opacity="0.30" stroke-width="2"/>');
+    // v28 — 기준일 현재점(실적 누적선 끝): 은은한 블루 발광 halo + 하이라이트(정적, 인쇄 동일) + 1회 펄스(무한 반복 없음)
+    s.push('<circle class="ch-endhalo s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="18" fill="url(#fx-chEndHaloGrad)"/>');
+    s.push('<circle class="ch-ring s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="9.5" fill="none" stroke="#2563eb" stroke-opacity="0.34" stroke-width="2"/>');
     s.push('<circle class="ch-pulse s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="9" fill="none" stroke="#2563eb" stroke-width="2"/>');
+    s.push('<circle class="ch-enddot s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="4.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.2"/>');
+    s.push('<circle class="ch-endhi s-series s-cum" cx="' + (actEndX - 1.5).toFixed(1) + '" cy="' + (actEndY - 1.5).toFixed(1) + '" r="1.5" fill="#ffffff" fill-opacity="0.86"/>');
     // 기준일 공정률 라벨 — 계획·실적 곡선 위 (전체 공정률 % 시리즈)
     if (!S.a && !S.groupMode && S.unit === '%' && cutIdx >= 0) {
       var planNow = planCumHist[cutIdx], actNow = cumHist[cutIdx];
@@ -4848,6 +4860,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     s.push('<linearGradient id="fx-strokeP50" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--c-opt)"/><stop offset="1" stop-color="var(--c-opt-soft)"/></linearGradient>');
     s.push('<linearGradient id="fx-strokeP80" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--c-pess-soft)"/><stop offset="1" stop-color="var(--c-pess)"/></linearGradient>');
     s.push('<linearGradient id="fx-fillPlot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.76"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.42"/></linearGradient>');
+    s.push('<radialGradient id="fx-chEndHaloGrad" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--c-act)" stop-opacity="0.30"/><stop offset="0.55" stop-color="var(--c-act)" stop-opacity="0.12"/><stop offset="1" stop-color="var(--c-act)" stop-opacity="0"/></radialGradient>');
     s.push('<filter id="fx-glowAct" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3.2" flood-color="var(--c-act)" flood-opacity="0.32"/></filter>');
     s.push('<filter id="fx-glowPlan" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="var(--c-plan)" flood-opacity="0.22"/></filter>');
     s.push('<filter id="fx-glowP50" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-color="var(--c-opt)" flood-opacity="0.30"/></filter>');
@@ -4984,9 +4997,12 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     s.push('<path d="' + areaD + '" class="ch-area ch-wipe s-series s-cum" style="--d:.5s" fill="url(#fx-fillActual)"/>');
     s.push('<path d="' + actD + '" class="ch-line ch-draw s-series s-cum" pathLength="1" fill="none" stroke="url(#fx-strokeActual)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#fx-glowAct)"/>');
     for (i = 0; i < histM; i++) s.push('<circle class="ch-dot s-series s-cum" cx="' + sx(i).toFixed(1) + '" cy="' + sy(mCum[i]).toFixed(1) + '" r="3.4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>');
-    s.push('<circle class="ch-enddot s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="4.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.2"/>');
-    s.push('<circle class="ch-ring s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="9.5" fill="none" stroke="#2563eb" stroke-opacity="0.30" stroke-width="2"/>');
+    // v28 — 기준일 현재점(실적 누적선 끝): 은은한 블루 발광 halo + 하이라이트(정적, 인쇄 동일) + 1회 펄스(무한 반복 없음)
+    s.push('<circle class="ch-endhalo s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="18" fill="url(#fx-chEndHaloGrad)"/>');
+    s.push('<circle class="ch-ring s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="9.5" fill="none" stroke="#2563eb" stroke-opacity="0.34" stroke-width="2"/>');
     s.push('<circle class="ch-pulse s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="9" fill="none" stroke="#2563eb" stroke-width="2"/>');
+    s.push('<circle class="ch-enddot s-series s-cum" cx="' + actEndX.toFixed(1) + '" cy="' + actEndY.toFixed(1) + '" r="4.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.2"/>');
+    s.push('<circle class="ch-endhi s-series s-cum" cx="' + (actEndX - 1.5).toFixed(1) + '" cy="' + (actEndY - 1.5).toFixed(1) + '" r="1.5" fill="#ffffff" fill-opacity="0.86"/>');
     // 기준일 공정률 라벨 — 계획·실적 곡선 위 (전체 공정률 % 시리즈)
     if (!S.a && !S.groupMode && S.unit === '%' && cutIdx >= 0) {
       var planNow = planCumHist[cutIdx], actNow = cumHist[cutIdx];
@@ -5864,10 +5880,10 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var xCutF = ((xCut - plotL) / plotW).toFixed(4);
     s.push('<defs>' +
       '<linearGradient id="fx-msZoneGrad" gradientUnits="userSpaceOnUse" x1="' + plotL + '" y1="0" x2="' + plotR + '" y2="0">' +
-        '<stop offset="0" stop-color="var(--c-act)" stop-opacity="0.11"/>' +
-        '<stop offset="' + xCutF + '" stop-color="var(--c-act)" stop-opacity="0.055"/>' +
-        '<stop offset="' + xCutF + '" stop-color="var(--c-opt)" stop-opacity="0.085"/>' +
-        '<stop offset="1" stop-color="var(--c-opt)" stop-opacity="0.05"/>' +
+        '<stop offset="0" stop-color="var(--c-act)" stop-opacity="0.065"/>' +
+        '<stop offset="' + xCutF + '" stop-color="var(--c-act)" stop-opacity="0.03"/>' +
+        '<stop offset="' + xCutF + '" stop-color="var(--c-opt)" stop-opacity="0.05"/>' +
+        '<stop offset="1" stop-color="var(--c-opt)" stop-opacity="0.028"/>' +
       '</linearGradient>' +
       '<linearGradient id="fx-msRailPlanGrad" gradientUnits="userSpaceOnUse" x1="' + plotL + '" y1="0" x2="' + plotR + '" y2="0">' +
         '<stop offset="0" stop-color="var(--c-plan-soft)"/><stop offset="1" stop-color="var(--c-plan)"/></linearGradient>' +
@@ -5877,20 +5893,22 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
         '<stop offset="0" stop-color="var(--c-act-light)"/><stop offset="0.55" stop-color="var(--c-act)"/><stop offset="1" stop-color="var(--c-act-deep)"/></radialGradient>' +
       '<radialGradient id="fx-msPtOptGrad" cx="35%" cy="28%" r="78%">' +
         '<stop offset="0" stop-color="var(--c-opt-soft)"/><stop offset="0.55" stop-color="var(--c-opt)"/><stop offset="1" stop-color="var(--c-opt-deep)"/></radialGradient>' +
-      '<filter id="fx-msChipShadow" x="-40%" y="-60%" width="180%" height="220%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.14"/></filter>' +
-      '<filter id="fx-msBandShadow" x="-4%" y="-10%" width="108%" height="124%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06"/></filter>' +
-      '<filter id="fx-msRailShadow" x="-2%" y="-350%" width="104%" height="800%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="var(--c-plan)" flood-opacity="0.28"/></filter>' +
-      '<filter id="fx-msRailShadowAct" x="-2%" y="-350%" width="104%" height="800%"><feDropShadow dx="0" dy="1.8" stdDeviation="1.7" flood-color="var(--c-act)" flood-opacity="0.34"/></filter>' +
-      '<filter id="fx-msGlowPlan" x="-90%" y="-90%" width="280%" height="280%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="var(--c-plan)" flood-opacity="0.30"/></filter>' +
-      '<filter id="fx-msGlowAct" x="-90%" y="-90%" width="280%" height="280%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.6" flood-color="var(--c-act)" flood-opacity="0.46"/></filter>' +
-      '<filter id="fx-msGlowOpt" x="-90%" y="-90%" width="280%" height="280%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.6" flood-color="var(--c-opt)" flood-opacity="0.48"/></filter>' +
-      '<filter id="fx-msConnGlowAct" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="var(--c-act)" flood-opacity="0.40"/></filter>' +
-      '<filter id="fx-msConnGlowOpt" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="var(--c-opt)" flood-opacity="0.42"/></filter>' +
+      // v28 — 모든 마일스톤 필터를 userSpaceOnUse 절대 좌표계(0,0,W,H)로: 기본 objectBoundingBox는 높이 0인 수평
+      //   레일 <line>·폭 0인 수직 연결선 <line>에서 필터 영역이 0으로 잘려 선이 통째로 사라지는 버그를 막는다
+      '<filter id="fx-msChipShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.14"/></filter>' +
+      '<filter id="fx-msBandShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06"/></filter>' +
+      '<filter id="fx-msRailShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="var(--c-plan)" flood-opacity="0.28"/></filter>' +
+      '<filter id="fx-msRailShadowAct" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="1.8" stdDeviation="1.7" flood-color="var(--c-act)" flood-opacity="0.34"/></filter>' +
+      '<filter id="fx-msGlowPlan" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="1.4" stdDeviation="1.8" flood-color="var(--c-plan)" flood-opacity="0.30"/></filter>' +
+      '<filter id="fx-msGlowAct" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="1.6" stdDeviation="2.6" flood-color="var(--c-act)" flood-opacity="0.46"/></filter>' +
+      '<filter id="fx-msGlowOpt" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="1.6" stdDeviation="2.6" flood-color="var(--c-opt)" flood-opacity="0.48"/></filter>' +
+      '<filter id="fx-msConnGlowAct" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="var(--c-act)" flood-opacity="0.40"/></filter>' +
+      '<filter id="fx-msConnGlowOpt" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="var(--c-opt)" flood-opacity="0.42"/></filter>' +
     '</defs>');
     s.push('<desc>' + esc(__p6t('마일스톤 계획 대비 실적·예상 타임라인')) + ' · ' + esc(cutDate) + '</desc>');
     // 영역 밴드 — 기준일 왼쪽(실적·블루) / 오른쪽(예상·앰버) 미세한 톤 구분 · 리퀴드 글래스
     s.push('<rect class="ms-band" x="' + plotL + '" y="44" width="' + plotW + '" height="' + (H - 44 - 28) + '" rx="14" fill="url(#fx-msZoneGrad)" stroke="rgba(255,255,255,.72)" stroke-width="1" filter="url(#fx-msBandShadow)"/>');
-    s.push('<rect class="ms-band-sheen" x="' + (plotL + 16) + '" y="45.2" width="' + Math.max(0, plotW - 32) + '" height="1.2" rx="0.6" fill="#ffffff" fill-opacity="0.85"/>');
+    s.push('<rect class="ms-band-sheen" x="' + (plotL + 16) + '" y="45.2" width="' + Math.max(0, plotW - 32) + '" height="1.2" rx="0.6" fill="#ffffff" fill-opacity="0.7"/>');
     // 월 눈금 — 연한 세로선 + 아래 월 라벨
     var md = parseISO(domLo), endM = parseISO(domHi);
     while (md <= endM) {
@@ -5945,6 +5963,9 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       s.push('<circle class="ms-ring" cx="' + xf + '" cy="' + Y_ACT + '" r="14.5"/>');
       s.push('<circle class="ms-pt ' + (cp ? 'ms-pt-act' : 'ms-pt-opt') + '" cx="' + xf + '" cy="' + Y_ACT + '" r="7.5" ' + ptStyle + '/>');
       s.push('<circle class="ms-pt-hi" cx="' + (it.xFin - 2.3).toFixed(1) + '" cy="' + (Y_ACT - 2.7) + '" r="2.1"/>');
+      // v28 — 단계 노드 절제 보정: 완료 블루 원엔 흰 체크 ✓, 예상 앰버 원엔 흰 안쪽 링
+      if (cp) s.push('<path class="ms-check" d="M ' + (it.xFin - 3.1).toFixed(1) + ' ' + (Y_ACT + 0.2) + ' L ' + (it.xFin - 0.9).toFixed(1) + ' ' + (Y_ACT + 2.6) + ' L ' + (it.xFin + 3.3).toFixed(1) + ' ' + (Y_ACT - 2.4) + '"/>');
+      else s.push('<circle class="ms-optring" cx="' + it.xFin.toFixed(1) + '" cy="' + Y_ACT + '" r="3.3"/>');
       s.push('<text class="ms-lbl ms-plan-name" x="' + xp + '" y="' + nameY + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--c-plan-ink)">' + esc(it.nmTxt) + '</text>');
       s.push('<text class="ms-lbl ms-plan-date" x="' + xp + '" y="' + dateY + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">' + esc(it.planTxt) + '</text>');
       s.push('<text class="ms-lbl ms-act-lbl" x="' + xf + '" y="' + actY + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + (cp ? 'var(--c-act-ink)' : 'var(--c-opt-ink)') + '">' + esc(it.finTxt) + '</text>');
