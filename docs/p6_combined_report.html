@@ -1690,6 +1690,189 @@ body.drawer-open{overflow:hidden}
 }
 
 </style>
+<style id="v32-style">
+/* ====================================================================
+   v32 본판 — 02 프로젝트 현황(마일스톤 현황 | 진행률 추이)
+   · ③ 수심도(Drift Depth Strip): 원래 마일스톤 순서 · 지연선 점선 · 배경 눈금 실선 · CP = 빨강
+   · 우측 90° 세로 피벗 2단 레일 드로어: 선택 집중(선택 1건만 색상 · 나머지 회색) · 기준일 구분선 여백
+   · 인쇄(두 하위 탭 · 21건 전체 표)
+   · 전역 색 규율: 지배 CP = PURE RED #dc2626 · 비관적 = 딥 플럼 #6d28d9
+   ==================================================================== */
+
+/* ---------- 전역 색 규율 (단일 소스) ---------- */
+#fxRoot{--c-pess:#6d28d9;--c-pess-soft:#8b5cf6;--c-pess-deep:#4c1d95;--c-pess-ink:#5b21b6;--c-pess-bg:rgba(109,40,217,.12);--c-pess-line:rgba(109,40,217,.40);--c-cp:#dc2626;--c-cp-bg:rgba(220,38,38,.10);--c-cp-line:rgba(220,38,38,.32)}
+#fxRoot .end-tile.is-p80{border-color:var(--c-pess-line);background:linear-gradient(180deg,rgba(245,243,255,.94),rgba(255,255,255,.58));box-shadow:0 8px 18px rgba(109,40,217,.14),inset 0 1px 0 rgba(255,255,255,.95)}
+#fxRoot .lg-band{background:linear-gradient(180deg,rgba(245,158,11,.50),rgba(109,40,217,.26));border:1px solid var(--c-opt-line)}
+#fxRoot .cp-line .cp-k{font-weight:800;color:var(--c-cp)}
+#fxRoot .cp-line > b{color:var(--c-cp)}
+#fxRoot .cp-toggle{color:var(--c-cp);border-color:var(--c-cp-line)}
+#fxRoot .cp-item{background:rgba(254,242,242,.80);border-color:var(--c-cp-line)}
+#fxRoot .cp-item.is-ms{background:var(--c-cp-bg);border-color:var(--c-cp-line)}
+#fxRoot .cp-path .tag.n5{color:var(--c-cp);border-color:var(--c-cp-line);background:var(--c-cp-bg)}
+#fxRoot .st-cp{background:var(--c-cp-bg);border-color:var(--c-cp-line);color:var(--c-cp)}
+#fxRoot .drawer-callout.cp{border-color:var(--c-cp-line);background:var(--c-cp-bg)}
+#fxRoot .drawer-callout.cp b{color:var(--c-cp)}
+
+#fxRoot .v32-head{align-items:center;row-gap:8px}
+#fxRoot .v32-subtabs{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(15,23,42,.06);border:1px solid rgba(255,255,255,.7);margin-left:6px}
+#fxRoot .v32-subtab{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-size:13.5px;font-weight:700;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.25;transition:background .18s,color .18s,box-shadow .18s,transform .18s var(--spring)}
+#fxRoot .v32-subtab:hover{color:var(--ink)}
+#fxRoot .v32-subtab.is-active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.08),0 4px 12px rgba(15,23,42,.10),inset 0 1px 0 #fff}
+#fxRoot .v32-subtab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#fxRoot .v32-dd{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap;margin-left:auto;box-shadow:var(--shadow-sm);font-variant-numeric:tabular-nums}
+#fxRoot .v32-allbtn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(180deg,#23262d,#111318);border:1px solid rgba(0,0,0,.4);border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(15,23,42,.22),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .16s var(--spring),box-shadow .16s}
+#fxRoot .v32-allbtn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+#fxRoot .v32-allbtn:active{transform:translateY(1px) scale(.98)}
+#fxRoot .v32-allbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+#fxRoot .v32-subpanel[hidden]{display:none}
+#fxRoot.v32-print-prep .v32-subpanel,#fxRoot.v32-print-prep .v32-subpanel[hidden]{display:block!important}
+#fxRoot .v32-print-h{display:none}
+#fxRoot .v32-print-only{display:none}
+#fxRoot .v32-chart-sub{font-size:12.5px;color:var(--muted);margin:0 4px 8px;font-weight:600}
+
+#fxRoot .v32-ms-top{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 4px 8px}
+#fxRoot .v32-ms-kicker{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+#fxRoot .v32-legend{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+#fxRoot .v32-lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#fxRoot .v32-lg-dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:0 0 auto}
+#fxRoot .v32-lg-dot.is-amber{background:radial-gradient(circle at 35% 30%,#fde68a,#d97706 70%);box-shadow:0 0 0 3px rgba(217,119,6,.16)}
+#fxRoot .v32-lg-dot.is-red{background:radial-gradient(circle at 35% 30%,#fecaca,#dc2626 70%);box-shadow:0 0 0 3px rgba(220,38,38,.16)}
+
+#fxRoot .v32-cp{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:.02em;line-height:1;color:#fff;background:#dc2626;border:1.5px solid #fff;border-radius:999px;padding:2px 4px;box-shadow:0 1px 3px rgba(153,27,27,.32);white-space:nowrap}
+#fxRoot .v32-cp.is-inline{font-size:9px;padding:2px 5px;border-color:rgba(220,38,38,.25);box-shadow:none}
+
+#fxRoot .v32-ms-card{position:relative;padding:12px 16px 10px;overflow:visible}
+#fxRoot .v32-graphic{position:relative}
+#fxRoot .v32-ms-foot{margin-top:6px;font-size:12px;color:var(--muted);text-align:right;line-height:1.45}
+
+/* ---------- 공통 툴팁 (호버 · 포커스) ---------- */
+#fxRoot .v32-tip{position:absolute;z-index:45;width:max-content;min-width:180px;max-width:290px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.98);border:1px solid rgba(15,23,42,.10);box-shadow:0 18px 40px rgba(15,23,42,.18),0 4px 10px rgba(15,23,42,.08),inset 0 1px 0 #fff;font-size:12.5px;color:var(--ink);pointer-events:none;transform:translate(-50%,-100%);text-align:left}
+#fxRoot .v32-tip.is-below{transform:translate(-50%,0)}
+#fxRoot .v32-tip[hidden]{display:none}
+#fxRoot .v32-tip-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+#fxRoot .v32-tip-code{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--brand-600)}
+#fxRoot .v32-tip.is-cp .v32-tip-code{color:#b91c1c}
+#fxRoot .v32-tip-name{font-weight:800;font-size:13px;overflow-wrap:anywhere;line-height:1.3}
+#fxRoot .v32-tip-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+#fxRoot .v32-tip-row span{color:var(--muted);font-weight:600}
+#fxRoot .v32-tip-row b{font-weight:800;font-variant-numeric:tabular-nums}
+#fxRoot .v32-tip-row .arr{color:var(--faint);font-weight:800}
+#fxRoot .v32-tip-row.is-delay b{color:#92400e}
+#fxRoot .v32-tip.is-cp .v32-tip-row.is-delay b{color:#b91c1c}
+#fxRoot .v32-tip-hint{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(15,23,42,.12);font-size:11px;color:var(--faint);font-weight:600}
+
+/* ---------- ③ 침하 수심도 / Drift Depth Strip ---------- */
+#fxRoot .v32-g-depth #v32Stage{min-height:140px}
+#fxRoot .v32-depth-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:14px;outline:none}
+#fxRoot .v32-depth-scroll:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#fxRoot .v32-depth-scroll svg{display:block;width:100%;height:auto;min-width:760px}
+#fxRoot .v32-depth-scroll::-webkit-scrollbar{height:7px}
+#fxRoot .v32-depth-scroll::-webkit-scrollbar-thumb{background:rgba(100,116,139,.32);border-radius:999px}
+#fxRoot .v32-pin{cursor:pointer;outline:none}
+#fxRoot .v32-pin .v32-pin-hit{fill:transparent}
+#fxRoot .v32-pin:hover .v32-pin-glow,#fxRoot .v32-pin:focus-visible .v32-pin-glow,#fxRoot .v32-pin.is-hi .v32-pin-glow{opacity:.9}
+#fxRoot .v32-pin:hover .v32-pin-head,#fxRoot .v32-pin:focus-visible .v32-pin-head{transform:scale(1.18);transform-box:fill-box;transform-origin:center}
+#fxRoot .v32-pin:focus-visible .v32-pin-ring{stroke:var(--brand);stroke-width:2.4;opacity:1}
+#fxRoot .v32-depth-guide{stroke:rgba(100,116,139,.16);stroke-width:1;stroke-dasharray:none}
+#fxRoot .v32-depth-base{stroke:#64748b;stroke-width:1.6;stroke-dasharray:7 5;opacity:.55}
+#fxRoot .v32-stem{stroke-width:2.5;stroke-linecap:butt;stroke-dasharray:6 4}
+#fxRoot .v32-stem.is-cp{stroke-dasharray:6 4}
+#fxRoot .v32-depth-zero{font-family:var(--sans)}
+
+/* ====================================================================
+   우측 90° 세로 피벗 드로어 (전체 타임라인 21건)
+   ==================================================================== */
+#fxRoot .v32-backdrop{position:fixed;inset:0;z-index:110;background:rgba(15,23,42,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .22s}
+#fxRoot .v32-backdrop.open{opacity:1}
+#fxRoot .v32-backdrop[hidden],#fxRoot .v32-drawer[hidden]{display:none}
+#fxRoot .v32-drawer{position:fixed;top:0;right:0;bottom:0;z-index:120;width:min(660px,100vw);display:flex;flex-direction:column;background:rgba(250,251,253,.96);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-left:1px solid rgba(255,255,255,.9);box-shadow:-30px 0 80px rgba(15,23,42,.28),inset 1px 0 0 rgba(255,255,255,.9);transform:translateX(102%);transition:transform .34s var(--spring-soft)}
+#fxRoot .v32-drawer.open{transform:translateX(0)}
+#fxRoot .v32-drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.72)}
+#fxRoot .v32-drawer-kicker{font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--brand-600);letter-spacing:.02em}
+#fxRoot .v32-drawer-title{margin:3px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+#fxRoot .v32-drawer-sub{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.45}
+#fxRoot .v32-drawer-close{flex:0 0 auto;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:800;color:var(--ink-2);cursor:pointer;box-shadow:var(--shadow-sm);line-height:1}
+#fxRoot .v32-drawer-close:hover{background:#f1f5f9}
+#fxRoot .v32-drawer-close:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#fxRoot .v32-drawer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.55)}
+#fxRoot .v32-bar-right{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#fxRoot .v32-switch{display:inline-flex;align-items:center;gap:9px;background:none;border:0;padding:4px 2px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--ink);border-radius:10px}
+#fxRoot .v32-switch:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#fxRoot .v32-switch-track{position:relative;width:42px;height:24px;border-radius:999px;background:rgba(15,23,42,.20);transition:background .2s;flex:0 0 auto;display:inline-block}
+#fxRoot .v32-switch[aria-checked="true"] .v32-switch-track{background:#0071e3}
+#fxRoot .v32-switch-thumb{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.3);transition:transform .22s var(--spring);display:block}
+#fxRoot .v32-switch[aria-checked="true"] .v32-switch-thumb{transform:translateX(18px)}
+#fxRoot .v32-state{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;color:var(--brand-600);background:rgba(0,113,227,.08);border:1px solid rgba(0,113,227,.25);border-radius:999px;padding:5px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#fxRoot .v32-spotbtn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-sm);transition:background .16s,color .16s,transform .16s var(--spring)}
+#fxRoot .v32-spotbtn:hover{background:#fff;color:var(--ink)}
+#fxRoot .v32-spotbtn:active{transform:translateY(1px) scale(.98)}
+#fxRoot .v32-spotbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#fxRoot .v32-spotbtn[hidden]{display:none}
+#fxRoot .v32-drawer-body{flex:1 1 auto;overflow-y:auto;padding:12px 16px 26px;-webkit-overflow-scrolling:touch}
+#fxRoot .v32-rail-card{position:relative;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.68));border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(15,23,42,.08),inset 0 1px 0 #fff;padding:4px 4px 8px;overflow:hidden}
+#fxRoot .v32-rail-scroll{overflow:hidden}
+#fxRoot .v32-pv{display:block}
+#fxRoot .v32-pv text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif}
+#fxRoot .v32-pv .mono{font-family:var(--mono)}
+#fxRoot .v32-rail-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 6px 0;font-size:12px;font-weight:600;color:var(--ink-2)}
+#fxRoot .v32-pv .v32-pv-name.is-hi{font-weight:800}
+#fxRoot .v32-pv .v32-pv-conn.is-hi{opacity:1}
+#fxRoot .v32-pv .v32-pv-lead{stroke-width:1}
+#fxRoot .v32-pv .v32-pv-lead.is-hi{stroke-width:1.6}
+#fxRoot .v32-pv .v32-pv-lbl.is-hi text{font-weight:800}
+#fxRoot .v32-pv .v32-pv-node.is-hi{stroke-width:2.6}
+#fxRoot .v32-pv .v32-pv-ghost{fill:none;stroke-width:2}
+#fxRoot .v32-pv .v32-pv-band{fill:transparent;cursor:pointer}
+#fxRoot .v32-pv .v32-pv-band.is-hi{fill:rgba(100,116,139,.13)}
+#fxRoot .v32-pv [data-code]{cursor:pointer}
+#fxRoot .v32-pv > :not(.v32-pv-band){pointer-events:none}
+#fxRoot .v32-pv .is-dim{opacity:.42}
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 640px){
+  #fxRoot .v32-head .v32-subtabs{order:6;flex:1 1 100%;margin-left:0;display:flex}
+  #fxRoot .v32-head .v32-subtab{flex:1 1 50%;padding:8px 10px;font-size:13px}
+  #fxRoot .v32-dd{margin-left:0;padding:5px 10px;font-size:12px}
+  #fxRoot .v32-allbtn{margin-left:auto;padding:8px 13px;font-size:12.5px}
+  #fxRoot .v32-ms-card{padding:10px 10px 8px}
+  #fxRoot .v32-ms-kicker{font-size:14px}
+  #fxRoot .v32-ms-foot{text-align:left}
+  #fxRoot .v32-depth-scroll svg{min-width:940px}
+  #fxRoot .v32-drawer-head{padding:14px 14px 10px}
+  #fxRoot .v32-drawer-bar{padding:8px 14px}
+  #fxRoot .v32-drawer-body{padding:10px 10px 22px}
+  #fxRoot .v32-rail-card{padding:2px 2px 6px;border-radius:16px}
+}
+@media (max-width: 1040px){
+  #fxRoot .v32-dd{margin-left:auto}
+}
+
+/* ---------- 인쇄: 두 하위 탭 모두 · 21건 전체 펼침 ---------- */
+@media print{
+  #fxRoot .v32-subpanel,#fxRoot .v32-subpanel[hidden]{display:block!important}
+  #fxRoot .v32-subtab,#fxRoot .v32-subtabs,#fxRoot .v32-allbtn,#fxRoot .v32-ms-top,#fxRoot .v32-ms-foot,#fxRoot .v32-legend,#fxRoot .v32-chart-sub{display:none!important}
+  #fxRoot .v32-print-h{display:block!important;font-size:11.5pt;font-weight:800;margin:8px 0 4px;color:var(--ink);break-after:avoid;page-break-after:avoid}
+  #fxRoot .v32-print-only{display:block!important}
+  #fxRoot .v32-ms-card{padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+  #fxRoot .v32-ms-card::before{display:none!important}
+  #fxRoot .v32-graphic{display:none!important}
+  #fxRoot .v32-print-table{display:table;width:100%;table-layout:fixed;border-collapse:collapse;font-size:7.4pt;line-height:1.34;margin:2px 0 8px}
+  #fxRoot .v32-print-table caption{caption-side:top;text-align:left;font-size:7.8pt;font-weight:700;color:#475569;padding:0 0 3px}
+  #fxRoot .v32-print-table th,#fxRoot .v32-print-table td{border:1px solid #cbd5e1;padding:2.5px 4px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+  #fxRoot .v32-print-table th{background:#eef2f7;font-weight:800;font-size:7pt}
+  #fxRoot .v32-print-table tr{break-inside:avoid;page-break-inside:avoid}
+  #fxRoot .v32-print-table td.num,#fxRoot .v32-print-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #fxRoot .v32-print-table td.v32-pc-code{font-family:var(--mono);font-weight:800;white-space:nowrap}
+  #fxRoot .v32-print-table td.v32-pc-code.is-cp{color:#b91c1c}
+  #fxRoot .v32-print-table .v32-pcp{display:inline-block;font-family:var(--mono);font-size:6.4pt;font-weight:800;color:#b91c1c;border:.8px solid #b91c1c;border-radius:3px;padding:0 2px;margin-left:2px;line-height:1.2}
+  #fxRoot .v32-print-table td.v32-pc-delay.is-delay{color:#92400e;font-weight:800}
+  #fxRoot .v32-print-table td.v32-pc-delay.is-cp{color:#b91c1c;font-weight:800}
+  #fxRoot .v32-print-table tr.is-done td{color:#475569}
+  #fxRoot #v32PanelChart{margin-top:12px;break-inside:avoid;page-break-inside:avoid}
+}
+
+</style>
 </head>
 <body>
 <div id="cmRoot">
@@ -1724,7 +1907,7 @@ body.drawer-open{overflow:hidden}
         <button type="button" class="cm-btn" id="cmPrintCurrent">현재 탭 인쇄</button>
         <div class="cm-print-wrap">
           <button type="button" class="cm-btn cm-btn-primary" id="cmPrintAll">전체(2개 탭) 인쇄</button>
-          <span class="cm-ver" id="cmVerBadge" data-release="v31">v31 · 2026-12-28 15:58</span>
+          <span class="cm-ver" id="cmVerBadge" data-release="v32">v32 · 2026-12-29 09:14</span>
           <span class="cm-made" id="cmMadeBy">made by mikael.aum</span>
         </div>
       </div>
@@ -1753,7 +1936,7 @@ body.drawer-open{overflow:hidden}
     <div class="ph-sub" id="fx-printSub"></div>
   </div>
   <div class="ph-right">
-    <div class="ph-brandrow"><span class="ph-ver" id="fx-printVer">v31 · 2026-12-28 15:58</span><span class="ph-by">made by mikael.aum</span></div>
+    <div class="ph-brandrow"><span class="ph-ver" id="fx-printVer">v32 · 2026-12-29 09:14</span><span class="ph-by">made by mikael.aum</span></div>
     <div class="ph-meta" id="fx-printMeta"></div>
   </div>
 </div>
@@ -1773,58 +1956,61 @@ body.drawer-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- 02 마일스톤 현황 -->
-  <section class="section ms-section" id="fx-msSection" aria-labelledby="fx-secMsTitle">
-    <div class="sec-head ms-head">
+  <!-- 02 프로젝트 현황 (v32: 마일스톤 현황 | 진행률 추이 통합) -->
+  <section class="section v32-status" id="fx-statusSection" aria-labelledby="fx-secStatusTitle">
+    <div class="sec-head v32-head">
       <span class="sec-num">02</span>
-      <h2 class="sec-title" id="fx-secMsTitle"><span class="p6i18n" data-ko="마일스톤 현황">마일스톤 현황</span></h2>
-      <span class="sec-sub" id="fx-msSub"></span>
-      <span class="ms-legend" id="fx-msLegend" role="group" aria-label="마일스톤 범례">
-        <span class="ms-lg ms-lg-plan"><i aria-hidden="true"></i><span class="p6i18n" data-ko="계획">계획</span></span>
-        <span class="ms-lg ms-lg-act"><i aria-hidden="true"></i><span class="p6i18n" data-ko="실적 완료">실적 완료</span></span>
-        <span class="ms-lg ms-lg-opt"><i aria-hidden="true"></i><span class="p6i18n" data-ko="예상(낙관적)">예상(낙관적)</span></span>
-      </span>
+      <h2 class="sec-title" id="fx-secStatusTitle"><span class="p6i18n" data-ko="프로젝트 현황">프로젝트 현황</span></h2>
+      <div class="v32-subtabs no-print" role="tablist" aria-label="프로젝트 현황 보기">
+        <button type="button" class="v32-subtab is-active" id="v32TabMs" role="tab" aria-selected="true" aria-controls="v32PanelMs" data-sub="ms"><span class="p6i18n" data-ko="마일스톤 현황">마일스톤 현황</span></button>
+        <button type="button" class="v32-subtab" id="v32TabChart" role="tab" aria-selected="false" aria-controls="v32PanelChart" data-sub="chart" tabindex="-1"><span class="p6i18n" data-ko="진행률 추이">진행률 추이</span></button>
+      </div>
+      <span class="v32-dd" id="v32DdBadge"></span>
+      <button type="button" class="v32-allbtn no-print" id="v32AllBtn"><span class="p6i18n" data-ko="전체 타임라인">전체 타임라인</span> (<span id="v32AllCount">21</span>) <span aria-hidden="true">→</span></button>
     </div>
-    <div class="card ms-card" id="fx-msCard">
-      <div class="ms-dock" id="fx-msDock" role="status" aria-live="polite" aria-label="마일스톤 상세 도킹 바">
-        <span class="ms-dock-cut" id="fx-msDockCut"></span>
-        <span class="ms-dock-detail" id="fx-msDockDetail"></span>
-      </div>
-      <div class="ms-tools no-print" id="fx-msTools" hidden>
-        <button type="button" class="ms-toggle" id="fx-msToggle" aria-expanded="false"></button>
-      </div>
-      <div class="ms-minimap no-print" id="fx-msMinimap" hidden>
-        <div class="ms-minimap-head">
-          <span class="ms-minimap-title" id="fx-msMinimapTitle"></span>
-          <span class="ms-minimap-range" id="fx-msMinimapRange"></span>
-        </div>
-        <div class="ms-minimap-track" id="fx-msMinimapTrack" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="ms-minimap-rail" aria-hidden="true"></div>
-          <div class="ms-minimap-dots" id="fx-msMinimapDots" aria-hidden="true"></div>
-          <div class="ms-minimap-cut" id="fx-msMinimapCut" aria-hidden="true"></div>
-          <div class="ms-minimap-vp" id="fx-msMinimapVp" aria-hidden="true"></div>
-        </div>
-        <div class="ms-minimap-scale" aria-hidden="true">
-          <span id="fx-msMinimapStart"></span>
-          <span id="fx-msMinimapEnd"></span>
-        </div>
-      </div>
-      <div class="ms-scroll" id="fx-msScroll" tabindex="0" aria-label="마일스톤 타임라인 가로 스크롤">
-        <svg id="fx-msTimeline" class="ms-svg" viewBox="0 0 1200 336" role="img" aria-label="마일스톤 계획 대비 실적·예상 타임라인"></svg>
-      </div>
-      <div class="ms-print-list" id="fx-msPrintList" aria-hidden="true"></div>
-      <p class="ms-note" id="fx-msNote"><span class="p6i18n" data-ko="이 화면에는 낙관적 예상만 표시합니다. 비관적 예상과 계획 대비 차이는 각 노드를 누르거나 마우스를 올려 확인하세요.">이 화면에는 낙관적 예상만 표시합니다. 비관적 예상과 계획 대비 차이는 각 노드를 누르거나 마우스를 올려 확인하세요.</span><span class="ms-note-swipe"> <span class="p6i18n" data-ko="좌우로 밀어 전체 기간을 볼 수 있습니다.">좌우로 밀어 전체 기간을 볼 수 있습니다.</span></span></p>
-    </div>
-  </section>
 
-  <!-- 03 진행률 추이 -->
-  <section class="section chart-section" id="fx-chartSection" aria-labelledby="fx-secChartTitle">
-    <div class="sec-head">
-      <span class="sec-num">03</span>
-      <h2 class="sec-title" id="fx-secChartTitle"><span class="p6i18n" data-ko="진행률 추이">진행률 추이</span></h2>
-      <span class="sec-sub" id="fx-chartSub"></span>
+    <div class="v32-subpanel is-active" id="v32PanelMs" role="tabpanel" aria-labelledby="v32TabMs">
+      <div class="v32-print-h"><span class="p6i18n" data-ko="마일스톤 현황">마일스톤 현황</span></div>
+      <div class="v32-ms-top no-print">
+        <div class="v32-ms-kicker"><span class="p6i18n" data-ko="지연 마일스톤 밀림 폭">지연 마일스톤 밀림 폭</span></div>
+        <div class="v32-legend" id="v32Legend">
+          <span class="v32-lg"><i class="v32-lg-dot is-amber" aria-hidden="true"></i><span class="p6i18n" data-ko="일반 지연">일반 지연</span></span>
+          <span class="v32-lg"><i class="v32-lg-dot is-red" aria-hidden="true"></i><span class="p6i18n" data-ko="지배 CP 연관">지배 CP 연관</span></span>
+          <span class="v32-lg"><span class="v32-cp is-inline">CP</span><span class="p6i18n" data-ko="지배 공정 연관 표시(색약·인쇄용)">지배 공정 연관 표시(색약·인쇄용)</span></span>
+        </div>
+      </div>
+      <div class="card v32-ms-card">
+        <div class="v32-graphic v32-g-depth" id="v32Graphic">
+          <div id="v32Stage"></div>
+          <div class="v32-tip" id="v32Tip" role="tooltip" hidden></div>
+        </div>
+        <div class="v32-ms-foot no-print" id="v32MsFoot"></div>
+      </div>
+      <div class="v32-print-only" id="v32PrintWrap">
+        <table class="v32-print-table" id="v32PrintList">
+          <caption id="v32PrintCaption"></caption>
+          <colgroup><col style="width:7%"><col style="width:25%"><col style="width:11%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:10%"><col style="width:15.5%"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col"><span class="p6i18n" data-ko="코드">코드</span></th>
+              <th scope="col"><span class="p6i18n" data-ko="마일스톤명">마일스톤명</span></th>
+              <th scope="col"><span class="p6i18n" data-ko="표지판">표지판</span></th>
+              <th scope="col"><span class="p6i18n" data-ko="계획일">계획일</span></th>
+              <th scope="col"><span class="p6i18n" data-ko="실적 · 낙관적 예상">실적 · 낙관적 예상</span></th>
+              <th scope="col"><span class="p6i18n" data-ko="비관적 예상">비관적 예상</span></th>
+              <th scope="col"><span class="p6i18n" data-ko="지연">지연</span></th>
+              <th scope="col"><span class="p6i18n" data-ko="구분">구분</span></th>
+            </tr>
+          </thead>
+          <tbody id="v32PrintBody"></tbody>
+        </table>
+      </div>
     </div>
-    <div class="card chart-card" id="fx-chartCard">
+
+    <div class="v32-subpanel" id="v32PanelChart" role="tabpanel" aria-labelledby="v32TabChart" hidden>
+      <div class="v32-print-h"><span class="p6i18n" data-ko="진행률 추이">진행률 추이</span></div>
+      <div class="v32-chart-sub no-print" id="fx-chartSub"></div>
+<div class="card chart-card" id="fx-chartCard">
       <div class="chart-head">
         <div class="chart-head-main">
           <div class="chart-title-row">
@@ -1856,12 +2042,13 @@ body.drawer-open{overflow:hidden}
       <p class="chart-summary" id="fx-chartSummary"></p>
       <p class="chart-note" id="fx-chartUnitNote"></p>
     </div>
+    </div>
   </section>
 
   <!-- 04 공정별 비교 -->
   <section class="section" id="fx-activities" aria-labelledby="fx-secActTitle">
     <div class="sec-head">
-      <span class="sec-num">04</span>
+      <span class="sec-num">03</span>
       <h2 class="sec-title" id="fx-secActTitle"><span class="p6i18n" data-ko="공정별 비교 — 조치 필요 중심">공정별 비교 — 조치 필요 중심</span></h2>
       <span class="sec-sub" id="fx-actSub"></span>
     </div>
@@ -1963,7 +2150,7 @@ body.drawer-open{overflow:hidden}
   <section class="section" id="fx-evidence" aria-labelledby="fx-secEvTitle">
     <details class="acc ev-master" id="fx-accEvidence">
       <summary>
-        <span class="sec-num">05</span>
+        <span class="sec-num">04</span>
         <h2 class="sec-title" id="fx-secEvTitle"><span class="p6i18n" data-ko="계산 근거 · 기준">계산 근거 · 기준</span></h2>
         <span class="sec-sub"><span class="p6i18n" data-ko="기본 접힘 · 펼치면 계산 기준이 보입니다">기본 접힘 · 펼치면 계산 기준이 보입니다</span></span>
       </summary>
@@ -2091,6 +2278,34 @@ body.drawer-open{overflow:hidden}
   <div class="delay-modal-note" id="fx-delayModalNote"></div>
 </div>
 
+
+<div class="v32-backdrop no-print" id="v32Backdrop" hidden></div>
+<aside class="v32-drawer no-print" id="v32Drawer" role="dialog" aria-modal="true" aria-labelledby="v32DrawerTitle" hidden>
+  <div class="v32-drawer-head">
+    <div>
+      <div class="v32-drawer-kicker" id="v32DrawerKicker"></div>
+      <h3 class="v32-drawer-title" id="v32DrawerTitle"></h3>
+      <div class="v32-drawer-sub" id="v32DrawerSub"></div>
+    </div>
+    <button type="button" class="v32-drawer-close" id="v32DrawerClose" aria-label="세로 피벗 드로어 닫기">✕</button>
+  </div>
+  <div class="v32-drawer-bar">
+    <button type="button" class="v32-switch" id="v32HideDone" role="switch" aria-checked="false" aria-label="완료 마일스톤 숨기기">
+      <span class="v32-switch-track" aria-hidden="true"><span class="v32-switch-thumb"></span></span>
+      <span id="v32HideDoneTxt">완료 마일스톤 숨기기</span>
+    </button>
+    <span class="v32-bar-right">
+      <button type="button" class="v32-spotbtn" id="v32SpotToggle" hidden>전체 색상 보기</button>
+      <span class="v32-state" id="v32StatePill" aria-live="polite"></span>
+    </span>
+  </div>
+  <div class="v32-drawer-body" id="v32DrawerBody">
+    <div class="v32-rail-card">
+      <div class="v32-rail-scroll" id="v32RailScroll"></div>
+    </div>
+    <div class="v32-rail-legend" id="v32RailLegend"></div>
+  </div>
+</aside>
 </div>
 </section>
 <section class="tab-panel" id="tab-recovery" role="tabpanel" aria-labelledby="cmTabRecovery" hidden>
@@ -2099,7 +2314,7 @@ body.drawer-open{overflow:hidden}
 <div class="print-only print-head" id="rc-printHead">
   <div><div class="ph-title" id="rc-printTitle"><span class="p6i18n" data-ko="P6 목표일 역산 보고서">P6 목표일 역산 보고서</span></div><div class="ph-sub" id="rc-printSub"></div></div>
   <div class="ph-right">
-    <div class="ph-brandrow"><span class="ph-ver" id="rc-printVer">v31 · 2026-12-28 15:58</span><span class="ph-by">made by mikael.aum</span></div>
+    <div class="ph-brandrow"><span class="ph-ver" id="rc-printVer">v32 · 2026-12-29 09:14</span><span class="ph-by">made by mikael.aum</span></div>
     <div class="ph-meta" id="rc-printMeta"></div>
   </div>
 </div>
@@ -2309,7 +2524,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   window.__p6Field = function (o, k) {
     if (!o) return '';
     var I = window.__P6I18N;
-    if (I && I.lang === 'en') {
+    if (false && I && I.lang === 'en') {
       var v = o[k + 'En'];
       if (v === undefined || v === null || v === '') v = o[k + '_en'];
       if (v !== undefined && v !== null && v !== '') return v;
@@ -2321,6 +2536,17 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var en = I && I.lang === 'en';
     return (en ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['일','월','화','수','목','금','토'])[d];
   };
+})();
+</script>
+<script id="v32-i18n-patch">
+(function () {
+  var I = window.__P6I18N; if (!I) return;
+  var S = {"프로젝트 현황": "Project status", "전체 타임라인": "Full timeline", "지연 마일스톤 밀림 폭": "Delayed milestones by slippage", "일반 지연": "Delayed", "지배 CP 연관": "Driving CP linked", "지배 공정 연관 표시(색약·인쇄용)": "Driving CP linked label (color-blind · print)", "코드": "Code", "마일스톤명": "Milestone name", "표지판": "Sign", "계획일": "Plan date", "실적 · 낙관적 예상": "Actual · Optimistic", "비관적 예상": "Pessimistic", "지연": "Delay", "구분": "Status", "마일스톤 현황": "Milestone status", "진행률 추이": "Progress trend"};
+  var J = {"지연 마일스톤이 없습니다.": "No delayed milestones.", "침하 수심도 — 좌우로 밀어 전체 보기": "Drift depth strip — scroll sideways to see all", "지연 마일스톤 침하 수심도 — 계획선 0D 아래로 지연 일수만큼 내려간 깊이": "Drift depth strip — depth below plan line 0D equals delay days", "계획선 0D": "Plan 0D", "기준일": "Data date", "마일스톤명": "Milestone name", "실적/예상": "Actual", "예상 지연": "Slippage", "낙관적 예상": "Optimistic forecast", "비관적": "Pessimistic", "클릭 → 우측 세로 피벗 드로어에서 그 마일스톤만 색상 유지 · 호버하면 이름과 계획 → 예상 날짜": "Click → only that milestone keeps its color in the right vertical-pivot drawer · hover for name and plan → forecast", "클릭 → 전체 타임라인 드로어에서 이 마일스톤만 색상 유지": "Click → keep only this milestone colored in the full timeline drawer", "전체 타임라인": "Full timeline", "프로젝트 현황": "Project status", "02 프로젝트 현황": "02 Project status", "마일스톤 현황": "Milestone status", "90° 세로 피벗 2단 레일 — 왼쪽 계획 ◆ · 오른쪽 실적/예상 ● · 사선 화살표 = 밀림 폭 · 행을 클릭하면 그 마일스톤만 색상": "90° vertical pivot dual rail — left plan ◆ · right actual/forecast ● · dashed arrow = slippage · click a row to keep only that milestone colored", "완료 마일스톤 숨기기": "Hide completed milestones", "완료 {c}건 숨김 · {v}건 표시": "{c} completed hidden · {v} shown", "완료 {c}건 포함 · {v}건 표시": "{c} completed included · {v} shown", "계획 (왼쪽 레일)": "Plan (left rail)", "예상·지연": "Forecast · delayed", "지배 CP 연관": "Driving CP linked", "색약·인쇄용 표기": "Color-blind · print label", "전체 색상 보기": "Show all colors", "행을 클릭 → 그 마일스톤만 색상 · 다시 클릭하면 전체 색상": "Click a row → only that milestone keeps color · click again for all colors", "전체 타임라인 — 90° 세로 피벗 2단 레일": "Full timeline — 90° vertical pivot dual rail", "{m}월": "M{m}", "마일스톤 현황 — 전체 {n}건 (계획일 순 · CP = 지배 공정 연관)": "Milestone status — all {n} (by plan date · CP = driving CP linked)", "닫기": "Close", "세로 피벗 드로어 닫기": "Close vertical pivot drawer", "지배 CP": "Driving CP"};
+  var A = {"프로젝트 현황 보기": "Project status views", "전체 색상 보기": "Show all colors"};
+  for (var k in S) if (I.static[k] === undefined) I.static[k] = S[k];
+  for (var k in J) if (I.js[k] === undefined) I.js[k] = J[k];
+  for (var k in A) if (I.attr[k] === undefined) I.attr[k] = A[k];
 })();
 </script>
 <script id="fx-engine">
@@ -2366,6 +2592,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   var __p6KoData = JSON.parse(JSON.stringify(DATA));
   var __p6SavedGroup = null;
   function __p6ApplyDataLang() {
+    return;  // v32: 데이터(WBS·Activity·마일스톤 이름) 원문 유지 — UI 라벨만 번역
     var I = window.__P6I18N;
     var lang = I ? I.lang : 'ko';
     var map = (I && I.data) ? I.data : null;
@@ -4167,8 +4394,8 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var label = ci.drvId + (ci.dn ? ' ' + ci.dn : '');
     $('#fx-drawerId').textContent = __p6t('지배 CP activity');
     $('#fx-drawerTitle').textContent = label;
-    $('#fx-drawerMeta').innerHTML = '<span class="badge st-info">' + esc(__p6t('지배 CP 경로')) + '</span><span>' + esc((__p6t('기준일 {k} · 선행 → 후행 → 마일스톤')).replace('{k}', WEEKS[curCutoff()].label)) + '</span>';
-    var callout = '<div class="drawer-callout info"><b>' + esc(__p6t('지배 CP activity')) + '</b> <b>' + esc(label) + '</b> · ' +
+    $('#fx-drawerMeta').innerHTML = '<span class="badge st-cp">' + esc(__p6t('지배 CP 경로')) + '</span><span>' + esc((__p6t('기준일 {k} · 선행 → 후행 → 마일스톤')).replace('{k}', WEEKS[curCutoff()].label)) + '</span>';
+    var callout = '<div class="drawer-callout cp"><b>' + esc(__p6t('지배 CP activity')) + '</b> <b>' + esc(label) + '</b> · ' +
       esc((__p6t('지연 +{d}일 · 총여유 {f}일 흡수 → 종료일 기여 +{p}일')).replace('{d}', String(ci.dd)).replace('{f}', String(Math.min(ci.dd, ci.fl))).replace('{p}', String(ci.pu)));
     if (ci.msDrv) callout += '<br>· ' + esc((__p6t('실질 지배 {id} {nm} — 지연 +{d}일 · 여유 {f}일 흡수 → 종료일 기여 +{p}일')).replace('{id}', ci.effId).replace('{nm}', ci.effA ? __p6f(ci.effA, 'name') : '').replace('{d}', String(ci.dd2)).replace('{f}', String(Math.min(ci.dd2, ci.fl2))).replace('{p}', String(ci.pu2)));
     callout += '</div>';
@@ -6345,6 +6572,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     return !(a.x2 <= b.x1 || b.x2 <= a.x1 || a.y2 <= b.y1 || b.y2 <= a.y1);
   }
   function renderMilestones() {
+    if (window.__v32RenderMs) { window.__v32RenderMs(); return; }
     var svg = document.getElementById('fx-msTimeline');
     if (!svg) return;
     var scroll = document.getElementById('fx-msScroll');
@@ -6860,6 +7088,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   var __p6KoData = JSON.parse(JSON.stringify(DATA));
   var __p6SavedTrade = null;
   function __p6ApplyDataLang() {
+    return;  // v32: 데이터(WBS·Activity·마일스톤 이름) 원문 유지 — UI 라벨만 번역
     var I = window.__P6I18N;
     var lang = I ? I.lang : 'ko';
     var map = (I && I.data) ? I.data : null;
@@ -8351,6 +8580,797 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   });
 
   window.__p6Combined = { setLang: setLang, setPeriod: setPeriod, activateTab: activateTab, doPrint: doPrint, state: state, meta: META };
+})();
+
+</script>
+<script id="v32-app">
+/* ====================================================================
+   v32 본판 app — 02 프로젝트 현황(마일스톤 현황 | 진행률 추이)
+   · ③ 수심도(Drift Depth Strip): 원래 마일스톤 순서(M9→M11→…→M21) · 지연선 점선 · 배경 눈금 실선
+     · 지배 CP = 빨강(#dc2626) + CP 텍스트 배지 · 호버 툴팁(이름 · 계획 → 예상 · 지연)
+   · 우측 90° 세로 피벗 2단 레일 드로어(전체 타임라인 21건)
+     · 마일스톤 선택 → 선택한 1건만 색상 유지 · 나머지 전부 회색(집중 모드)
+     · 다른 건 클릭 → 즉시 전환 · 같은 건 재클릭 / 빈 영역 클릭 / [전체 색상 보기] → 전체 색상 복귀
+     · 기준일 12/18 구분선은 완료(M1~M8)와 미래(M9~M21) 사이 여백 한가운데
+   · 인쇄용 21건 전체 표
+   ==================================================================== */
+(function () {
+  'use strict';
+  var SANS = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif';
+  var CP = '#dc2626', CP_INK = '#b91c1c';
+  var AMBER = '#d97706', AMBER_INK = '#92400e', AMBER_DEEP = '#b45309';
+  var GRAY_LINE = '#cbd5e1', GRAY_TEXT = '#94a3b8', GRAY_BG = '#f1f5f9';
+
+  var state = { subtab: 'ms', drawerOpen: false, hideDone: false, hiCode: null, keepScroll: false };
+  var _mctx = null;
+  var _dataDate = null;
+
+  function el(id) { return document.getElementById(id); }
+  function T(s) { return window.__p6T ? window.__p6T(s) : s; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function isEn() { return !!(window.__P6I18N && window.__P6I18N.lang === 'en'); }
+  function dayUnit() { return isEn() ? 'd' : '일'; }
+  function mmdd(iso) {
+    if (!iso) return '—';
+    var p = String(iso).split('-');
+    return p.length >= 3 ? (p[1] + '/' + p[2]) : String(iso);
+  }
+  function codeNum(c) { var n = parseInt(String(c == null ? '' : c).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 9999 : n; }
+  function dayN(iso) {
+    if (!iso) return null;
+    var p = String(iso).split('-');
+    if (p.length < 3) return null;
+    return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+  }
+  function textW(txt, font) {
+    try {
+      if (!_mctx) _mctx = document.createElement('canvas').getContext('2d');
+      if (_mctx) { _mctx.font = font; return _mctx.measureText(String(txt)).width; }
+    } catch (e) {}
+    return String(txt).length * 7;
+  }
+  function debounce(fn, ms) {
+    var t = null;
+    return function () { if (t) window.clearTimeout(t); t = window.setTimeout(fn, ms || 120); };
+  }
+
+  /* ---------------- 데이터 ---------------- */
+  function msData() {
+    var a = (window.__p6MilestoneData ? window.__p6MilestoneData() : []) || [];
+    return a.map(function (it) {
+      return {
+        code: it.code, nm: it.nm, note: it.note || '', role: it.role || '', actId: it.actId || null, project: !!it.project,
+        completed: !!it.completed, plan: it.plan || '', actual: it.actual || '', p50: it.p50 || '', p80: it.p80 || '',
+        diff: (it.diff == null ? null : it.diff), diff80: (it.diff80 == null ? null : it.diff80),
+        sign: it.sign || '', drvId: it.drvId || '', delayClass: it.delayClass || '', cpRelated: !!it.cpRelated
+      };
+    });
+  }
+  function forecastOf(it) { return it.completed ? (it.actual || it.plan) : (it.p50 || it.plan); }
+  function byPlan(a, b) {
+    var da = a.plan || '9999-99-99', db = b.plan || '9999-99-99';
+    if (da !== db) return da < db ? -1 : 1;
+    return codeNum(a.code) - codeNum(b.code);
+  }
+  /* v32 — 원래 마일스톤 순서(계획일 순 = 코드순): M9, M11, M12, M13, M14, M15, M16, M17, M18, M19, M21
+     (지연 일수순으로 정렬하지 않는다 — 최종 준공 M21 이 항상 오른쪽 끝) */
+  function delayedOrdered(arr) {
+    return arr.filter(function (it) { return !it.completed && it.diff != null && it.diff > 0; }).sort(byPlan);
+  }
+  function itemByCode(code) {
+    var arr = msData();
+    for (var i = 0; i < arr.length; i++) if (arr[i].code === code) return arr[i];
+    return null;
+  }
+  function reportDataDate() {
+    if (_dataDate != null) return _dataDate;
+    try {
+      var node = document.getElementById('fx-report-data');
+      var d = node ? JSON.parse(node.textContent) : null;
+      _dataDate = (d && d.report && d.report.dataDate) || '';
+    } catch (e) { _dataDate = ''; }
+    return _dataDate;
+  }
+  function cutDate() {
+    var s = window.__P6_SELECTED_SLOT;
+    return (s && s.cutoffDate) || reportDataDate();
+  }
+  function diffText(d) {
+    if (d == null) return '—';
+    if (d === 0) return T('정상');
+    if (d > 0) return T('+{n}일').replace('{n}', String(d));
+    return T('{n}일 앞섬').replace('{n}', String(-d));
+  }
+  function itemAria(it) {
+    return it.code + ' ' + it.nm + ' · ' + T('계획') + ' ' + mmdd(it.plan) + ' → ' + T(it.completed ? '실적 완료' : '낙관적 예상') + ' ' + mmdd(forecastOf(it)) + (it.diff != null && it.diff > 0 ? ' (+' + it.diff + T('일') + ')' : '');
+  }
+
+  /* ---------------- 공통 툴팁 ---------------- */
+  function tipHTML(it) {
+    var f = forecastOf(it);
+    var h = '<div class="v32-tip-top"><b class="v32-tip-code">' + esc(it.code) + '</b>' + (it.cpRelated ? '<span class="v32-cp">CP</span>' : '') + '<span class="v32-tip-name">' + esc(it.nm) + '</span></div>';
+    h += '<div class="v32-tip-row"><span>' + esc(T('계획')) + '</span><b>' + esc(mmdd(it.plan)) + '</b><i class="arr">→</i><span>' + esc(T(it.completed ? '실적 완료' : '낙관적 예상')) + '</span><b>' + esc(mmdd(f)) + '</b></div>';
+    if (it.completed) {
+      h += '<div class="v32-tip-row"><span>' + esc(T('지연')) + '</span><b>' + esc(T('완료')) + '</b></div>';
+    } else {
+      h += '<div class="v32-tip-row is-delay"><span>' + esc(T('지연')) + '</span><b>' + esc(diffText(it.diff)) + '</b></div>';
+      if (it.p80) h += '<div class="v32-tip-row"><span>' + esc(T('비관적')) + '</span><b>' + esc(mmdd(it.p80)) + '</b>' + (it.diff80 != null ? '<span>(' + esc(diffText(it.diff80)) + ')</span>' : '') + '</div>';
+    }
+    h += '<div class="v32-tip-hint">' + esc(T('클릭 → 전체 타임라인 드로어에서 이 마일스톤만 색상 유지')) + '</div>';
+    return h;
+  }
+  function showTip(target, code) {
+    var it = itemByCode(code); if (!it) return;
+    var g = el('v32Graphic'), tip = el('v32Tip');
+    if (!g || !tip) return;
+    tip.className = 'v32-tip' + (it.cpRelated ? ' is-cp' : '');
+    tip.innerHTML = tipHTML(it);
+    tip.hidden = false;
+    var gr = g.getBoundingClientRect(), tr = target.getBoundingClientRect();
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var cx = tr.left - gr.left + tr.width / 2;
+    var half = w / 2;
+    if (cx - half < 0) cx = half;
+    if (cx + half > gr.width) cx = gr.width - half;
+    var below = (tr.top - h - 12 < 8);
+    tip.classList.toggle('is-below', below);
+    tip.style.left = Math.round(cx) + 'px';
+    tip.style.top = Math.round(below ? (tr.bottom - gr.top + 10) : (tr.top - gr.top - 10)) + 'px';
+  }
+  function hideTip() { var tip = el('v32Tip'); if (tip) tip.hidden = true; }
+
+  /* ---------------- ③ 침하 수심도 (Drift Depth Strip) ---------------- */
+  function smoothPath(pts) {
+    if (!pts.length) return '';
+    if (pts.length === 1) return 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+    var d = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      /* 곡선 오버슈트가 0D~최대 수심 밖으로 새지 않도록 제어점 y 를 고정 범위로 자른다 */
+      c1y = Math.max(pts._y0, Math.min(pts._yMax, c1y));
+      c2y = Math.max(pts._y0, Math.min(pts._yMax, c2y));
+      d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+    }
+    return d;
+  }
+  function depthHTML(items) {
+    if (!items.length) return '<div class="v32-empty">' + esc(T('지연 마일스톤이 없습니다.')) + '</div>';
+    var W = 1200, H = 140, y0 = 32, xL = 132, xR = 1150;
+    var n = items.length;
+    var step = n > 1 ? (xR - xL) / (n - 1) : 0;
+    var maxDD = 0;
+    items.forEach(function (it) { if (it.diff > maxDD) maxDD = it.diff; });
+    var dTop = Math.max(25, Math.ceil(maxDD / 25) * 25);
+    var yMax = 118;
+    var scale = (yMax - y0) / dTop;
+    var guides = [];
+    for (var g = 25; g <= dTop; g += 25) guides.push(g);
+    var pts = items.map(function (it, i) { return { x: xL + step * i, y: y0 + it.diff * scale, it: it }; });
+    pts._y0 = y0; pts._yMax = yMax;
+
+    var s = '<div class="v32-depth-scroll" tabindex="0" aria-label="' + esc(T('침하 수심도 — 좌우로 밀어 전체 보기')) + '">';
+    s += '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('지연 마일스톤 침하 수심도 — 계획선 0D 아래로 지연 일수만큼 내려간 깊이')) + '">';
+    s += '<defs>'
+      + '<linearGradient id="v32DepthFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".22"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".03"/></linearGradient>'
+      + '<radialGradient id="v32DepthHead" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></radialGradient>'
+      + '<radialGradient id="v32DepthHeadCp" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset=".55" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient>'
+      + '</defs>';
+
+    /* 배경 수심 눈금 — 아주 옅은 '실선' (점선 지연 줄기와 시각적으로 절대 충돌하지 않게) */
+    guides.forEach(function (gg) {
+      var gy = y0 + gg * scale;
+      s += '<line class="v32-depth-guide" data-depth="' + gg + '" x1="98" y1="' + gy.toFixed(1) + '" x2="1192" y2="' + gy.toFixed(1) + '" stroke="rgba(100,116,139,.16)" stroke-width="1"/>';
+      s += '<text x="94" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8" class="mono">+' + gg + 'd</text>';
+    });
+
+    /* 계획선 0D — 옅은 가로 점선 기준선 (M9 라벨과 겹침 0) */
+    s += '<line class="v32-depth-base" x1="88" y1="' + y0 + '" x2="1192" y2="' + y0 + '" stroke="#64748b" stroke-width="1.6" stroke-dasharray="7 5" stroke-linecap="round" opacity=".55"/>';
+    s += '<text class="v32-depth-zero" x="14" y="' + (y0 - 10) + '" font-size="12.5" font-weight="800" fill="#475569">' + esc(T('계획선 0D')) + '</text>';
+
+    /* 반투명 앰버 실루엣 */
+    var topD = smoothPath(pts);
+    var area = topD + ' L' + pts[n - 1].x.toFixed(1) + ' ' + y0 + ' L' + pts[0].x.toFixed(1) + ' ' + y0 + ' Z';
+    s += '<path class="v32-depth-area" d="' + area + '" fill="url(#v32DepthFill)"/>';
+    s += '<path class="v32-depth-curve" d="' + topD + '" fill="none" stroke="rgba(245,158,11,.8)" stroke-width="2.2" stroke-linecap="round"/>';
+
+    pts.forEach(function (p) {
+      var it = p.it, cp = it.cpRelated;
+      var col = cp ? CP : AMBER;
+      var ink = cp ? CP_INK : AMBER_DEEP;
+      s += '<g class="v32-pin' + (cp ? ' is-cp' : '') + '" data-code="' + esc(it.code) + '" tabindex="0" role="button" aria-label="' + esc(itemAria(it)) + '">';
+      s += '<rect class="v32-pin-hit" x="' + (p.x - 46).toFixed(1) + '" y="0" width="92" height="' + H + '"/>';
+      if (cp) s += '<circle class="v32-pin-glow" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="15" fill="rgba(220,38,38,.18)" opacity=".6"/>';
+      /* 지연 줄기 = 굵고 선명한 점선(stroke-width 2.5) */
+      s += '<line class="v32-stem' + (cp ? ' is-cp' : '') + '" x1="' + p.x.toFixed(1) + '" y1="' + y0 + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '" stroke="' + col + '" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="butt" opacity=".95"/>';
+      s += '<circle class="v32-pin-ring" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="12" fill="none" stroke="' + (cp ? 'rgba(220,38,38,.4)' : 'rgba(245,158,11,.35)') + '" stroke-width="1.4"/>';
+      s += '<circle class="v32-pin-head" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="7" fill="url(#' + (cp ? 'v32DepthHeadCp' : 'v32DepthHead') + ')" stroke="#fff" stroke-width="2"/>';
+      s += '<text x="' + p.x.toFixed(1) + '" y="19" text-anchor="middle" font-size="13" font-weight="800" fill="' + (cp ? CP_INK : '#334155') + '">' + esc(it.code) + '</text>';
+      if (cp) {
+        /* 오른쪽 끝(준공 M21)에 걸리면 CP 배지를 코드 왼쪽으로 뒤집는다 */
+        var bx = (p.x + 16 + 19 > 1196) ? (p.x - 16 - 19) : (p.x + 16);
+        s += '<rect class="v32-pin-cpbg" x="' + bx.toFixed(1) + '" y="8" width="19" height="12" rx="4" fill="' + CP + '"/>';
+        s += '<text x="' + (bx + 9.5).toFixed(1) + '" y="17" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" class="mono">CP</text>';
+      }
+      s += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 19).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + (cp ? CP_INK : AMBER_INK) + '" class="mono">+' + it.diff + 'd</text>';
+      s += '</g>';
+    });
+    s += '</svg></div>';
+    return s;
+  }
+
+  /* ---------------- 메인 그래픽 · 머리글 · 인쇄 표 ---------------- */
+  function renderGraphic(arr) {
+    var stage = el('v32Stage'); if (!stage) return;
+    stage.innerHTML = depthHTML(delayedOrdered(arr));
+  }
+  function renderChrome(arr) {
+    var dd = el('v32DdBadge');
+    if (dd) dd.textContent = T('기준일') + ' ' + mmdd(cutDate());
+    var cnt = el('v32AllCount'); if (cnt) cnt.textContent = String(arr.length);
+    var foot = el('v32MsFoot');
+    if (foot) foot.textContent = T('클릭 → 우측 세로 피벗 드로어에서 그 마일스톤만 색상 유지 · 호버하면 이름과 계획 → 예상 날짜');
+  }
+  function renderPrint(arr) {
+    var body = el('v32PrintBody'); if (!body) return;
+    var list = arr.slice().sort(byPlan);
+    var cap = el('v32PrintCaption');
+    if (cap) cap.textContent = T('마일스톤 현황 — 전체 {n}건 (계획일 순 · CP = 지배 공정 연관)').replace('{n}', String(list.length));
+    var h = '';
+    list.forEach(function (it) {
+      var f = forecastOf(it);
+      var status = it.completed ? T('완료') : (it.diff != null && it.diff > 0 ? T('지연') : T('정상'));
+      var delayTxt = it.completed ? '—' : diffText(it.diff);
+      var isDelay = (it.diff != null && it.diff > 0);
+      h += '<tr class="' + (it.completed ? 'is-done ' : '') + (it.cpRelated ? 'is-cp' : '') + '">'
+        + '<td class="v32-pc-code' + (it.cpRelated ? ' is-cp' : '') + '">' + esc(it.code) + (it.cpRelated ? '<span class="v32-pcp">CP</span>' : '') + '</td>'
+        + '<td>' + esc(it.nm) + '</td>'
+        + '<td class="mono">' + esc((it.sign || '—') + (it.drvId ? ' ← ' + it.drvId : '')) + '</td>'
+        + '<td class="num mono">' + esc(it.plan || '—') + '</td>'
+        + '<td class="num mono">' + esc(f || '—') + '</td>'
+        + '<td class="num mono">' + esc(it.completed ? '—' : (it.p80 || '—')) + '</td>'
+        + '<td class="v32-pc-delay' + (isDelay ? ' is-delay' : '') + (it.cpRelated && isDelay ? ' is-cp' : '') + '">' + esc(delayTxt) + '</td>'
+        + '<td>' + esc(status + (it.cpRelated ? ' · ' + T('지배 CP') : '')) + '</td>'
+        + '</tr>';
+    });
+    body.innerHTML = h;
+  }
+  function renderAll() {
+    var arr = msData();
+    renderGraphic(arr);
+    renderChrome(arr);
+    renderPrint(arr);
+    if (state.drawerOpen) renderDrawer();
+  }
+  window.__v32RenderMs = renderAll;
+
+  /* ---------------- 하위 탭 (마일스톤 현황 | 진행률 추이) ---------------- */
+  function resizeForecast() {
+    try { if (window.__p6ForecastResize) window.__p6ForecastResize(); } catch (e) { if (window.console) console.error(e); }
+  }
+  function setSubtab(name, silent) {
+    if (name !== 'chart') name = 'ms';
+    state.subtab = name;
+    var tm = el('v32TabMs'), tc = el('v32TabChart');
+    [[tm, 'ms'], [tc, 'chart']].forEach(function (p) {
+      if (!p[0]) return;
+      var on = (p[1] === name);
+      p[0].classList.toggle('is-active', on);
+      p[0].setAttribute('aria-selected', on ? 'true' : 'false');
+      p[0].tabIndex = on ? 0 : -1;
+    });
+    var pm = el('v32PanelMs'), pc = el('v32PanelChart');
+    if (pm) { pm.hidden = (name !== 'ms'); pm.classList.toggle('is-active', name === 'ms'); }
+    if (pc) { pc.hidden = (name !== 'chart'); pc.classList.toggle('is-active', name === 'chart'); }
+    var run = function () { resizeForecast(); };
+    if (name === 'chart') {
+      if (window.requestAnimationFrame) window.requestAnimationFrame(run); else window.setTimeout(run, 20);
+    } else if (!silent) {
+      if (window.requestAnimationFrame) window.requestAnimationFrame(run); else window.setTimeout(run, 20);
+    }
+  }
+
+  /* ---------------- 우측 90° 세로 피벗 드로어 ---------------- */
+  function wrapText(txt, maxW, font) {
+    var words = String(txt == null ? '' : txt).split(/\s+/).filter(function (w) { return w.length; });
+    var lines = [], cur = '';
+    words.forEach(function (w) {
+      var test = cur ? (cur + ' ' + w) : w;
+      if (textW(test, font) <= maxW) { cur = test; return; }
+      if (cur) { lines.push(cur); cur = ''; }
+      var seg = '';
+      for (var i = 0; i < w.length; i++) {
+        var t = seg + w[i];
+        if (textW(t, font) > maxW && seg) { lines.push(seg); seg = w[i]; }
+        else seg = t;
+      }
+      cur = seg;
+    });
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
+  function headerPill(cx, y, h, txt, col, stroke, fill) {
+    var tw = textW(txt, '800 11px ' + SANS);
+    var w = Math.max(h, Math.round(tw + 20));
+    var x = Math.round(cx - w / 2);
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"/>'
+      + '<text x="' + cx + '" y="' + (y + h / 2 + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + col + '">' + esc(txt) + '</text>';
+  }
+  /* 선택 집중 모드 — list 를 그룹 경계(top..bot) 안에서 최소 간격으로 벌린다 */
+  function packKey(list, top, bot, minGap, key) {
+    var arr = list.slice().sort(function (a, b) { return a[key] - b[key]; });
+    var i, v, prev = null;
+    for (i = 0; i < arr.length; i++) {
+      v = Math.max(arr[i][key], top);
+      if (prev != null && v < prev + minGap) v = prev + minGap;
+      arr[i][key] = v; prev = v;
+    }
+    if (arr.length && arr[arr.length - 1][key] > bot) {
+      var next = null;
+      for (i = arr.length - 1; i >= 0; i--) {
+        v = Math.min(arr[i][key], bot);
+        if (next != null && v > next - minGap) v = next - minGap;
+        arr[i][key] = v; next = v;
+      }
+    }
+  }
+  function placeGroup(list, top, bot) {
+    if (!list.length) return;
+    list.forEach(function (n) { n.y = n.raw; n.ly = n.raw; });
+    var byDate = {};
+    list.forEach(function (n) { var k = n.date || ''; (byDate[k] = byDate[k] || []).push(n); });
+    Object.keys(byDate).forEach(function (k) {
+      var g = byDate[k]; if (g.length < 2) return;
+      g.sort(function (a, b) { return codeNum(a.r.it.code) - codeNum(b.r.it.code); });
+      var gap = 15, total = (g.length - 1) * gap;
+      var start = Math.max(top, Math.min(bot - total, g[0].raw - total / 2));
+      g.forEach(function (n, i) { n.y = start + i * gap; });
+    });
+    packKey(list, top, bot, 14, 'y');
+    list.forEach(function (n) { n.ly = n.raw; });
+    packKey(list, top, bot, 15, 'ly');
+  }
+
+  function buildPivot(all, vis) {
+    var host = el('v32RailScroll');
+    var W = Math.max(300, Math.floor((host && host.clientWidth) ? host.clientWidth : 620));
+    var compact = W < 560;
+    var fsName = compact ? 11 : 12.5;
+    var fName = '600 ' + fsName + 'px ' + SANS;
+    var fCode = '800 ' + (compact ? 10 : 11) + 'px ' + SANS;
+    var fDate = '600 10.5px ' + SANS;
+    var fPlan = '600 ' + (compact ? 9.5 : 10.8) + 'px ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace';
+    var planW = Math.ceil(textW('00/00', fPlan));
+    var xChip = compact ? 6 : 20;
+    var chipWN = compact ? 38 : 44, chipWC = compact ? 52 : 60;
+    var xName = xChip + (compact ? 58 : 76);
+    var xRailL = Math.round(compact ? W * 0.46 : W - 290);
+    var xRailR = Math.round(compact ? W * 0.68 : W - 194);
+    var xLabel = xRailR + (compact ? 7 : 15);
+    var xPlan = xRailL - (compact ? 6 : 10);
+    var nameW = Math.max(36, xPlan - planW - 8 - xName);
+    var topH = 46;
+    var GAP = 28;   /* 완료(M1~M8)와 미래(M9~M21) 사이 — 기준일 12/18 구분선이 들어갈 여백 */
+    var pillW = compact ? 42 : 50, pillH = 18;
+    var spot = !!state.hiCode;
+
+    /* 1) 행 배치 — 원래 순서(계획일 순) 그대로, 완료|미래 경계에 세로 여백을 둔다 */
+    var rows = [], y = topH, gapC = null, seenFuture = false, i;
+    vis.forEach(function (it) {
+      if (!it.completed && !seenFuture) {
+        seenFuture = true;
+        gapC = y + GAP / 2;
+        y += GAP;
+      }
+      var lines = wrapText(it.nm, nameW, fName);
+      var rh = Math.max(compact ? 40 : 44, lines.length * 15 + 18);
+      rows.push({ it: it, top: y, h: rh, cy: y + rh / 2, lines: lines });
+      y += rh;
+    });
+    if (gapC == null) gapC = topH + GAP / 2;
+    var railTop = topH - 2, railBottom = Math.max(topH + 20, y), H = railBottom + 14;
+    var gapTop = gapC - GAP / 2, gapBot = gapC + GAP / 2;
+
+    /* 2) 날짜 스케일 — 기준일 앞(완료)은 위 구간, 뒤(미래)는 아래 구간에 각각 매핑.
+          기준일 12/18 선은 완료·미래 슬롯 사이 여백 한가운데(= gapC)에 온다. */
+    var dvals = [];
+    rows.forEach(function (r) {
+      var a = dayN(r.it.plan); if (a != null) dvals.push(a);
+      var b = dayN(forecastOf(r.it)); if (b != null) dvals.push(b);
+    });
+    var ci = dayN(cutDate()); if (ci != null) dvals.push(ci);
+    if (!dvals.length) dvals = [0, 1];
+    var dMin = Math.min.apply(null, dvals) - 4, dMax = Math.max.apply(null, dvals) + 4;
+    var cut = (ci == null) ? Math.round((dMin + dMax) / 2) : ci;
+    function yDate(d) {
+      if (d <= cut) {
+        var span1 = Math.max(1, cut - dMin);
+        return railTop + (d - dMin) / span1 * Math.max(0, gapTop - railTop);
+      }
+      var span2 = Math.max(1, dMax - cut);
+      return gapBot + (d - cut) / span2 * Math.max(0, railBottom - gapBot);
+    }
+
+    var nodes = rows.map(function (r) {
+      var f = forecastOf(r.it);
+      var dn = dayN(f); if (dn == null) dn = dayN(r.it.plan);
+      var raw = (dn == null) ? railTop : yDate(dn);
+      return { r: r, raw: raw, y: raw, ly: raw, date: f };
+    });
+    var doneNodes = [], futNodes = [];
+    nodes.forEach(function (n) { if (n.r.it.completed) doneNodes.push(n); else futNodes.push(n); });
+    placeGroup(doneNodes, railTop + 8, gapTop - 3);
+    placeGroup(futNodes, gapBot + 9, railBottom - 4);
+    var nodeOf = {};
+    nodes.forEach(function (n) { nodeOf[n.r.it.code] = n; });
+
+    var s = '<svg id="v32Pivot" class="v32-pv' + (spot ? ' is-spot' : '') + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('전체 타임라인 — 90° 세로 피벗 2단 레일')) + '">';
+    s += '<defs>'
+      + '<marker id="v32ArrAmber" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="' + AMBER + '"/></marker>'
+      + '<marker id="v32ArrCP" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="' + CP + '"/></marker>'
+      + '<marker id="v32ArrBlue" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>'
+      + '<marker id="v32ArrDim" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="' + GRAY_LINE + '"/></marker>'
+      + '<linearGradient id="v32RailL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/></linearGradient>'
+      + '<linearGradient id="v32RailR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="' + AMBER + '"/></linearGradient>'
+      + '<radialGradient id="v32GlowAmber" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></radialGradient>'
+      + '<radialGradient id="v32GlowCP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset=".55" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient>'
+      + '<radialGradient id="v32GlowBlue" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#93c5fd"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient>'
+      + '</defs>';
+
+    /* 열 머리글 */
+    if (!compact) s += '<text x="' + xName + '" y="25" font-size="11.5" font-weight="800" fill="#64748b">' + esc(T('마일스톤명')) + '</text>';
+    s += headerPill(xRailL, 10, 22, '◆ ' + T('계획'), '#334155', 'rgba(100,116,139,.45)', '#fff');
+    s += headerPill(xRailR, 10, 22, T('실적/예상') + ' ●', '#92400e', 'rgba(245,158,11,.6)', 'rgba(255,251,235,.95)');
+    if (!compact) s += '<text x="' + (W - 6) + '" y="25" text-anchor="end" font-size="11.5" font-weight="800" fill="#64748b">' + esc(T('예상 지연')) + '</text>';
+
+    /* 행 구분선 · 선택 밴드 (행 클릭 = 그 마일스톤 선택) */
+    rows.forEach(function (r) {
+      var hi = state.hiCode === r.it.code;
+      s += '<line class="v32-pv-sep" x1="4" y1="' + r.top.toFixed(1) + '" x2="' + (W - 4) + '" y2="' + r.top.toFixed(1) + '" stroke="rgba(15,23,42,.055)" stroke-width="1"/>';
+      s += '<rect class="v32-pv-band' + (hi ? ' is-hi' : '') + '" data-code="' + esc(r.it.code) + '" data-kind="band" x="2" y="' + (r.top + 1).toFixed(1) + '" width="' + (W - 4) + '" height="' + (r.h - 2).toFixed(1) + '" rx="10"/>';
+    });
+
+    /* 기준일 가로 점선 + 캡슐 — 완료|미래 여백(gapC) 한가운데라 어떤 글자도 관통하지 않는다 */
+    if (ci != null) {
+      var cutY = gapC;
+      s += '<line class="v32-pv-cut" x1="' + (xRailL - 10) + '" y1="' + cutY.toFixed(1) + '" x2="' + (W - 6) + '" y2="' + cutY.toFixed(1) + '" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="5 4" opacity=".55"/>';
+      var ctxt = T('기준일') + ' ' + mmdd(cutDate());
+      var cwid = Math.round(textW(ctxt, '800 10px ' + SANS) + 16);
+      var ccx = Math.round((xRailL + xRailR) / 2);
+      s += '<rect class="v32-pv-cutbg" x="' + (ccx - cwid / 2) + '" y="' + (cutY - 9).toFixed(1) + '" width="' + cwid + '" height="18" rx="9" fill="rgba(255,255,255,.97)" stroke="rgba(0,113,227,.4)" stroke-width="1"/>';
+      s += '<text class="v32-pv-cuttxt" x="' + ccx + '" y="' + (cutY + 3.6).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#0066cc">' + esc(ctxt) + '</text>';
+    }
+
+    /* 2단 세로 레일 */
+    s += '<line x1="' + xRailL + '" y1="' + railTop + '" x2="' + xRailL + '" y2="' + railBottom + '" stroke="url(#v32RailL)" stroke-width="2.6" stroke-linecap="round" opacity=".72"/>';
+    s += '<line x1="' + xRailR + '" y1="' + railTop + '" x2="' + xRailR + '" y2="' + railBottom + '" stroke="url(#v32RailR)" stroke-width="3.4" stroke-linecap="round" opacity=".92"/>';
+
+    /* 사선 점선 연결 + 화살촉 ▸ (계획 ◆ → 실적/예상 ●) — 선택 집중 시 나머지는 회색 */
+    rows.forEach(function (r) {
+      var it = r.it, n = nodeOf[it.code];
+      var hi = state.hiCode === it.code, dm = spot && !hi;
+      var sx = xRailL + 7, sy = r.cy, ex0 = xRailR, ey0 = n.y;
+      var dx = ex0 - sx, dy = ey0 - sy, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ex = ex0 - (dx / len) * 10.5, ey = ey0 - (dy / len) * 10.5;
+      var col = it.cpRelated ? CP : (it.completed ? '#2563eb' : AMBER);
+      var mk = it.cpRelated ? 'v32ArrCP' : (it.completed ? 'v32ArrBlue' : 'v32ArrAmber');
+      if (dm) { col = GRAY_LINE; mk = 'v32ArrDim'; }
+      var sw = it.cpRelated ? 2.6 : 1.8;
+      if (hi) sw += 0.6;
+      var op = dm ? 0.42 : (hi ? 1 : 0.88);
+      s += '<path class="v32-pv-conn' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="conn" d="M' + sx + ' ' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-dasharray="' + (it.cpRelated ? '6 3.5' : '5 4') + '" stroke-linecap="round" opacity="' + op + '" marker-end="url(#' + mk + ')"/>';
+    });
+
+    /* 왼쪽 레일 계획 ◆ */
+    rows.forEach(function (r) {
+      var x = xRailL, cy = r.cy, hi = state.hiCode === r.it.code, dm = spot && !hi;
+      s += '<polygon class="v32-pv-plan' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(r.it.code) + '" data-kind="plan" points="' + x + ',' + (cy - 7) + ' ' + (x + 7) + ',' + cy + ' ' + x + ',' + (cy + 7) + ' ' + (x - 7) + ',' + cy + '" fill="' + (dm ? GRAY_LINE : '#64748b') + '" stroke="#fff" stroke-width="1.6"/>';
+    });
+
+    /* 오른쪽 레일 실적/예상 ● — 지배 CP = 빨강 노드 · 빨강 글로우 */
+    nodes.forEach(function (n) {
+      var it = n.r.it, hi = state.hiCode === it.code, dm = spot && !hi;
+      var fill = it.cpRelated ? 'url(#v32GlowCP)' : (it.completed ? 'url(#v32GlowBlue)' : 'url(#v32GlowAmber)');
+      if (dm) fill = GRAY_LINE;
+      if (!dm && (it.cpRelated || hi)) {
+        var haloFill = it.cpRelated ? 'rgba(220,38,38,.16)' : (it.completed ? 'rgba(0,113,227,.13)' : 'rgba(217,119,6,.16)');
+        s += '<circle class="v32-pv-halo" data-code="' + esc(it.code) + '" cx="' + xRailR + '" cy="' + n.y.toFixed(1) + '" r="' + (it.cpRelated ? 14 : 12) + '" fill="' + haloFill + '"/>';
+      }
+      s += '<circle class="v32-pv-node' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="node" cx="' + xRailR + '" cy="' + n.y.toFixed(1) + '" r="6.4" fill="' + fill + '" stroke="#fff" stroke-width="2"/>';
+      if (hi) s += '<circle class="v32-pv-ghost" cx="' + xRailR + '" cy="' + n.y.toFixed(1) + '" r="11.5" stroke="' + (it.cpRelated ? 'rgba(220,38,38,.5)' : 'rgba(0,113,227,.4)') + '"/>';
+    });
+
+    /* 지시선 · 실적/예상 라벨(코드 날짜 CP) · 지연 알약 */
+    nodes.forEach(function (n) {
+      var it = n.r.it, ly = n.ly, hi = state.hiCode === it.code, dm = spot && !hi;
+      var lx1 = xRailR + 7, ly1 = n.y, lx2 = xLabel - 4, ly2 = ly;
+      if (Math.abs(ly2 - ly1) > 1.2 || Math.abs(lx2 - lx1) > 5) {
+        s += '<line class="v32-pv-lead' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x1="' + lx1 + '" y1="' + ly1.toFixed(1) + '" x2="' + lx2 + '" y2="' + ly2.toFixed(1) + '" stroke="' + (dm ? GRAY_LINE : 'rgba(15,23,42,.18)') + '"/>';
+      }
+      var codeCol = it.cpRelated ? CP_INK : (it.completed ? '#1d4ed8' : '#334155');
+      if (dm) codeCol = GRAY_TEXT;
+      var dateCol = dm ? GRAY_TEXT : '#6e6e73';
+      var dateTxt = mmdd(forecastOf(it));
+      s += '<g class="v32-pv-lbl' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '">';
+      s += '<text x="' + xLabel + '" y="' + (ly + 4).toFixed(1) + '" font-size="' + (compact ? 10 : 11) + '" font-weight="800" fill="' + codeCol + '">' + esc(it.code);
+      if (!compact) s += '<tspan dx="4" font-size="10.5" font-weight="600" fill="' + dateCol + '">' + esc(dateTxt) + '</tspan>';
+      s += '</text></g>';
+      if (it.cpRelated && !compact) {
+        var w1 = textW(it.code, fCode), w2 = textW(dateTxt, fDate);
+        var cpx = xLabel + w1 + 4 + w2 + 5;
+        s += '<rect class="v32-pv-cpbg' + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + cpx.toFixed(1) + '" y="' + (ly - 8).toFixed(1) + '" width="18" height="11.5" rx="4" fill="' + (dm ? GRAY_LINE : CP) + '"/>';
+        s += '<text class="v32-pv-cptxt' + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + (cpx + 9).toFixed(1) + '" y="' + (ly + 0.8).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="' + (dm ? GRAY_BG : '#fff') + '" class="mono">CP</text>';
+      }
+      var pTxt, pFill, pStroke, pCol;
+      if (it.completed) { pTxt = T('완료'); pFill = 'rgba(37,99,235,.12)'; pStroke = 'rgba(37,99,235,.38)'; pCol = '#1d4ed8'; }
+      else if (it.diff != null && it.diff > 0) { pTxt = '+' + it.diff + dayUnit(); pFill = it.cpRelated ? 'rgba(220,38,38,.10)' : 'rgba(245,158,11,.16)'; pStroke = it.cpRelated ? 'rgba(220,38,38,.48)' : 'rgba(245,158,11,.55)'; pCol = it.cpRelated ? CP_INK : AMBER_INK; }
+      else { pTxt = T('정상'); pFill = 'rgba(245,158,11,.08)'; pStroke = 'rgba(245,158,11,.32)'; pCol = AMBER_INK; }
+      if (dm) { pFill = GRAY_BG; pStroke = GRAY_LINE; pCol = GRAY_TEXT; }
+      var px = W - 6 - pillW, py = ly - pillH / 2;
+      s += '<rect class="v32-pv-pillbg' + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + px + '" y="' + py.toFixed(1) + '" width="' + pillW + '" height="' + pillH + '" rx="9" fill="' + pFill + '" stroke="' + pStroke + '"/>';
+      s += '<text class="v32-pv-pilltxt' + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + (px + pillW / 2) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + pCol + '">' + esc(pTxt) + '</text>';
+    });
+
+    /* 왼쪽 목록: 월 · 코드 칩 · 이름(원문, 줄바꿈 anywhere) · 계획일 */
+    var lastM = '';
+    rows.forEach(function (r) {
+      var it = r.it, cy = r.cy, hi = state.hiCode === it.code, dm = spot && !hi;
+      var mo = String(it.plan || '').slice(5, 7);
+      if (!compact && mo && mo !== lastM) {
+        lastM = mo;
+        s += '<text x="12" y="' + cy.toFixed(1) + '" transform="rotate(-90 12 ' + cy.toFixed(1) + ')" text-anchor="middle" font-size="9.5" font-weight="800" fill="#94a3b8">' + esc(T('{m}월').replace('{m}', String(parseInt(mo, 10)))) + '</text>';
+      }
+      var cw = it.cpRelated ? chipWC : chipWN;
+      var chFill = it.cpRelated ? 'rgba(220,38,38,.10)' : (it.completed ? 'rgba(37,99,235,.08)' : 'rgba(100,116,139,.10)');
+      var chStroke = it.cpRelated ? 'rgba(220,38,38,.48)' : (it.completed ? 'rgba(37,99,235,.32)' : 'rgba(100,116,139,.30)');
+      var chTxt = it.cpRelated ? CP_INK : (it.completed ? '#1d4ed8' : '#334155');
+      var cpTxtCol = CP_INK;
+      if (dm) { chFill = GRAY_BG; chStroke = GRAY_LINE; chTxt = GRAY_TEXT; cpTxtCol = GRAY_TEXT; }
+      s += '<rect class="v32-pv-chipbg' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + xChip + '" y="' + (cy - 10).toFixed(1) + '" width="' + cw + '" height="20" rx="6" fill="' + chFill + '" stroke="' + chStroke + '"/>';
+      s += '<text class="v32-pv-chipcode' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + (xChip + (it.cpRelated ? (compact ? 15 : 17) : cw / 2)) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 10.5 : 11.5) + '" font-weight="800" fill="' + chTxt + '" class="mono">' + esc(it.code) + '</text>';
+      if (it.cpRelated) s += '<text class="v32-pv-chipcp' + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + (xChip + cw - (compact ? 10 : 12)) + '" y="' + (cy + 3.4).toFixed(1) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="' + cpTxtCol + '" class="mono">CP</text>';
+      var y0n = cy - (r.lines.length * 15) / 2 + 11.5;
+      r.lines.forEach(function (ln, li) {
+        s += '<text class="v32-pv-name' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + xName + '" y="' + (y0n + li * 15).toFixed(1) + '" font-size="' + fsName + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : (it.completed ? '#64748b' : '#1d1d1f')) + '">' + esc(ln) + '</text>';
+      });
+      s += '<text class="v32-pv-plandate' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x="' + xPlan + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-size="' + (compact ? 9.5 : 10.8) + '" fill="' + (dm ? GRAY_TEXT : '#64748b') + '" font-weight="600" class="mono">' + esc(mmdd(it.plan)) + '</text>';
+    });
+
+    s += '</svg>';
+    return s;
+  }
+
+  function renderDrawer() {
+    var all = msData();
+    var dr = el('v32Drawer'); if (!dr) return;
+    var doneN = 0; all.forEach(function (it) { if (it.completed) doneN++; });
+    var vis = all.filter(function (it) { return !(state.hideDone && it.completed); });
+    vis.sort(byPlan);
+    /* 숨긴 완료 건이 선택되어 있었다면 선택 해제 */
+    if (state.hiCode) {
+      var still = false;
+      for (var vi = 0; vi < vis.length; vi++) if (vis[vi].code === state.hiCode) still = true;
+      if (!still) state.hiCode = null;
+    }
+
+    var k = el('v32DrawerKicker'); if (k) k.textContent = T('02 프로젝트 현황') + ' · ' + T('마일스톤 현황');
+    var clb = el('v32DrawerClose'); if (clb) clb.setAttribute('aria-label', T('세로 피벗 드로어 닫기'));
+    var swl = el('v32HideDone'); if (swl) swl.setAttribute('aria-label', T('완료 마일스톤 숨기기'));
+    var ttl = el('v32DrawerTitle'); if (ttl) ttl.textContent = T('전체 타임라인') + ' (' + all.length + ')';
+    var sub = el('v32DrawerSub'); if (sub) sub.textContent = T('90° 세로 피벗 2단 레일 — 왼쪽 계획 ◆ · 오른쪽 실적/예상 ● · 사선 화살표 = 밀림 폭 · 행을 클릭하면 그 마일스톤만 색상');
+    var sw = el('v32HideDone');
+    if (sw) {
+      sw.setAttribute('aria-checked', state.hideDone ? 'true' : 'false');
+      var swt = el('v32HideDoneTxt'); if (swt) swt.textContent = T('완료 마일스톤 숨기기');
+    }
+    var pill = el('v32StatePill');
+    if (pill) pill.textContent = state.hideDone
+      ? T('완료 {c}건 숨김 · {v}건 표시').replace('{c}', String(doneN)).replace('{v}', String(vis.length))
+      : T('완료 {c}건 포함 · {v}건 표시').replace('{c}', String(doneN)).replace('{v}', String(vis.length));
+    var sbtn = el('v32SpotToggle');
+    if (sbtn) {
+      sbtn.hidden = !state.hiCode;
+      sbtn.textContent = T('전체 색상 보기');
+      sbtn.setAttribute('aria-label', T('전체 색상 보기'));
+    }
+
+    var host = el('v32RailScroll'); if (!host) return;
+    host.innerHTML = buildPivot(all, vis);
+
+    var leg = el('v32RailLegend');
+    if (leg) leg.innerHTML =
+      '<span class="v32-lg"><b style="color:#64748b">◆</b> ' + esc(T('계획 (왼쪽 레일)')) + '</span>'
+      + '<span class="v32-lg"><b style="color:#2563eb">●</b> ' + esc(T('실적 완료')) + '</span>'
+      + '<span class="v32-lg"><b style="color:' + AMBER + '">●</b> ' + esc(T('예상·지연')) + '</span>'
+      + '<span class="v32-lg"><b style="color:' + CP + '">●</b> ' + esc(T('지배 CP 연관')) + '</span>'
+      + '<span class="v32-lg"><span class="v32-cp is-inline">CP</span> ' + esc(T('색약·인쇄용 표기')) + '</span>'
+      + '<span class="v32-lg v32-lg-hint">' + esc(T('행을 클릭 → 그 마일스톤만 색상 · 다시 클릭하면 전체 색상')) + '</span>';
+
+    if (state.hiCode && !state.keepScroll) {
+      var bdy = el('v32DrawerBody');
+      var hiBand = host.querySelector('.v32-pv-band.is-hi');
+      if (bdy && hiBand) {
+        var br = hiBand.getBoundingClientRect(), br2 = bdy.getBoundingClientRect();
+        var target = bdy.scrollTop + (br.top - br2.top) - (bdy.clientHeight / 2 - br.height / 2);
+        bdy.scrollTop = Math.max(0, target);
+      }
+    }
+  }
+
+  /* 선택 집중 전환 — 스크롤 위치는 그대로 두고 색상만 바꾼다 */
+  function setSpot(code) {
+    state.hiCode = code || null;
+    var bdy = el('v32DrawerBody');
+    var keep = bdy ? bdy.scrollTop : 0;
+    state.keepScroll = true;
+    renderDrawer();
+    state.keepScroll = false;
+    if (bdy) bdy.scrollTop = keep;
+  }
+
+  function openDrawer(code) {
+    state.hiCode = code || null;
+    state.drawerOpen = true;
+    var dr = el('v32Drawer'), bd = el('v32Backdrop');
+    if (!dr || !bd) return;
+    try { if (window.__p6CloseTray) window.__p6CloseTray(); } catch (e) {}
+    dr.hidden = false; bd.hidden = false;
+    renderDrawer();
+    void dr.offsetWidth;
+    dr.classList.add('open'); bd.classList.add('open');
+    document.body.classList.add('drawer-open');
+    var cb = el('v32DrawerClose');
+    if (cb && cb.focus) { try { cb.focus({ preventScroll: true }); } catch (e) { try { cb.focus(); } catch (e2) {} } }
+    if (state.hiCode) {
+      var bdy = el('v32DrawerBody');
+      if (bdy) { var bd2 = el('v32RailScroll'); var hb = bd2 ? bd2.querySelector('.v32-pv-band.is-hi') : null;
+        if (hb) {
+          var p = hb.getBoundingClientRect(), q = bdy.getBoundingClientRect();
+          bdy.scrollTop = Math.max(0, bdy.scrollTop + (p.top - q.top) - (bdy.clientHeight / 2 - p.height / 2));
+        }
+      }
+    } else {
+      var bdy0 = el('v32DrawerBody'); if (bdy0) bdy0.scrollTop = 0;
+    }
+  }
+  function closeDrawer() {
+    if (!state.drawerOpen) return;
+    state.drawerOpen = false; state.hiCode = null;
+    var dr = el('v32Drawer'), bd = el('v32Backdrop');
+    if (dr) dr.classList.remove('open');
+    if (bd) bd.classList.remove('open');
+    document.body.classList.remove('drawer-open');
+    window.setTimeout(function () {
+      if (!state.drawerOpen) { if (dr) dr.hidden = true; if (bd) bd.hidden = true; }
+    }, 340);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function bindV32() {
+    var tabs = [el('v32TabMs'), el('v32TabChart')];
+    tabs.forEach(function (t) {
+      if (!t) return;
+      t.addEventListener('click', function () { setSubtab(t.getAttribute('data-sub')); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var next = (tabs[0] === t) ? tabs[1] : tabs[0];
+        if (next) { next.focus(); setSubtab(next.getAttribute('data-sub')); }
+      });
+    });
+    var allBtn = el('v32AllBtn'); if (allBtn) allBtn.addEventListener('click', function () { openDrawer(null); });
+    var closeBtn = el('v32DrawerClose'); if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    var bd = el('v32Backdrop'); if (bd) bd.addEventListener('click', closeDrawer);
+    var sw = el('v32HideDone');
+    if (sw) sw.addEventListener('click', function () {
+      state.hideDone = !state.hideDone;
+      sw.setAttribute('aria-checked', state.hideDone ? 'true' : 'false');
+      renderDrawer();
+    });
+    var sbtn = el('v32SpotToggle');
+    if (sbtn) sbtn.addEventListener('click', function () { if (state.hiCode) setSpot(null); });
+
+    /* 드로어 행 클릭 = 그 마일스톤 선택 집중 (다른 건 클릭 → 즉시 전환 · 같은 건 다시 → 전체 색상 · 빈 영역 → 전체 색상) */
+    var dbody = el('v32DrawerBody');
+    if (dbody) dbody.addEventListener('click', function (e) {
+      if (!state.drawerOpen) return;
+      var code = null;
+      var t = (e.target && e.target.closest) ? e.target.closest('[data-code]') : null;
+      if (t) code = t.getAttribute('data-code');
+      if (!code && document.elementsFromPoint && e.clientX != null) {
+        var stack = document.elementsFromPoint(e.clientX, e.clientY) || [];
+        for (var i = 0; i < stack.length; i++) {
+          var dc = stack[i].getAttribute ? stack[i].getAttribute('data-code') : null;
+          if (dc) { code = dc; break; }
+        }
+      }
+      if (code) {
+        if (state.hiCode === code) setSpot(null);
+        else setSpot(code);
+      } else if (state.hiCode) {
+        setSpot(null);   /* 빈 영역 클릭 → 전체 색상 복귀 */
+      }
+    });
+
+    var g = el('v32Graphic');
+    if (g) {
+      g.addEventListener('pointerover', function (e) {
+        var t = (e.target && e.target.closest) ? e.target.closest('[data-code]') : null;
+        if (t) showTip(t, t.getAttribute('data-code'));
+      });
+      g.addEventListener('pointerout', function (e) {
+        var t = (e.target && e.target.closest) ? e.target.closest('[data-code]') : null;
+        if (!t) return;
+        var to = e.relatedTarget;
+        if (to && t.contains && t.contains(to)) return;
+        hideTip();
+      });
+      g.addEventListener('pointercancel', hideTip);
+      g.addEventListener('focusin', function (e) {
+        var t = (e.target && e.target.closest) ? e.target.closest('[data-code]') : null;
+        if (t) showTip(t, t.getAttribute('data-code'));
+      });
+      g.addEventListener('focusout', hideTip);
+      g.addEventListener('click', function (e) {
+        var t = (e.target && e.target.closest) ? e.target.closest('[data-code]') : null;
+        if (!t) return;
+        hideTip();
+        openDrawer(t.getAttribute('data-code'));
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var t = (e.target && e.target.closest) ? e.target.closest('[data-code]') : null;
+        if (!t || t.tagName === 'BUTTON') return;
+        e.preventDefault();
+        hideTip();
+        openDrawer(t.getAttribute('data-code'));
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !state.drawerOpen) return;
+      e.preventDefault();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      if (e.stopPropagation) e.stopPropagation();
+      closeDrawer();
+    }, true);
+    window.addEventListener('resize', debounce(function () { if (state.drawerOpen) renderDrawer(); }, 160));
+    window.addEventListener('beforeprint', function () {
+      var root = el('fxRoot'); if (root) root.classList.add('v32-print-prep');
+      resizeForecast();
+    });
+    window.addEventListener('afterprint', function () {
+      var root = el('fxRoot'); if (root) root.classList.remove('v32-print-prep');
+      setSubtab(state.subtab, true);
+      resizeForecast();
+    });
+  }
+
+  function initV32() {
+    bindV32();
+    renderAll();
+  }
+
+  window.__v32 = {
+    state: state,
+    getData: msData,
+    render: renderAll,
+    openDrawer: openDrawer,
+    closeDrawer: closeDrawer,
+    setSpot: setSpot,
+    setSubtab: setSubtab,
+    setHideDone: function (v) {
+      state.hideDone = !!v;
+      var sw = el('v32HideDone'); if (sw) sw.setAttribute('aria-checked', state.hideDone ? 'true' : 'false');
+      if (state.drawerOpen) renderDrawer();
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV32);
+  else initV32();
 })();
 
 </script>
