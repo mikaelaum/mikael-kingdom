@@ -161,21 +161,22 @@ button.grow.is-open{border-color:rgba(0,113,227,.45);background:linear-gradient(
 
 /* ---------- 워터폴 ---------- */
 .wf-wrap{position:relative;min-width:0}
-.wf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:190px;position:relative;z-index:2}
-.wf-col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;border:0;background:transparent;padding:0 4px;min-width:0}
+.wf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:start;position:relative;z-index:2}
+.wf-col{position:relative;display:flex;flex-direction:column;align-items:stretch;border:0;background:transparent;padding:0 2px;min-width:0}
 .wf-col .wf-top{font-size:11px;font-weight:800;color:var(--ink2);text-align:center;margin-bottom:4px;white-space:nowrap}
 .wf-col .wf-top b{font-size:14px;font-variant-numeric:tabular-nums}
-.wf-bar{position:relative;border-radius:12px 12px 6px 6px;min-height:8px;width:100%;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+.wf-plot{height:150px;display:flex;align-items:flex-end;justify-content:center;border-radius:12px;background:rgba(100,116,139,.07);padding:0 6px}
+.wf-bar{position:relative;border-radius:12px 12px 4px 4px;min-height:8px;width:56%;max-width:64px;min-width:20px;border:1px solid transparent;flex:0 0 auto;transition:transform .15s,box-shadow .15s}
 .wf-col[data-round="0"] .wf-bar{background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:rgba(245,158,11,.4)}
 .wf-col[data-round="1"] .wf-bar{background:linear-gradient(180deg,#fcd34d,#f59e0b);border-color:rgba(245,158,11,.4)}
 .wf-col[data-round="2"],.wf-col[data-round="stop"] .wf-bar{background:linear-gradient(180deg,#4ade80,#16a34a);border-color:rgba(22,163,74,.4)}
 .wf-col.is-on .wf-bar{box-shadow:0 0 0 3px rgba(0,113,227,.35),0 10px 20px rgba(0,113,227,.18)}
 .wf-col .wf-delta{text-align:center;font-size:11px;font-weight:800;color:#15803d;margin-top:4px;font-variant-numeric:tabular-nums}
 .wf-col[data-round="0"] .wf-delta{color:#b45309}
-.wf-lines{position:absolute;left:0;right:0;top:24px;bottom:22px;z-index:1;pointer-events:none}
-.wf-line{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(220,38,38,.55);font-size:10px;font-weight:800;color:var(--cp);padding-top:2px}
+.wf-lines{position:absolute;left:0;right:0;top:22px;height:150px;z-index:1;pointer-events:none}
+.wf-line{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(220,38,38,.55);font-size:10px;font-weight:800;color:var(--cp)}
 .wf-line.target{border-top:1.5px solid rgba(15,23,42,.45);color:var(--ink2)}
-.wf-line span{position:absolute;right:0;top:-14px;background:rgba(255,255,255,.8);padding:0 4px;border-radius:4px}
+.wf-line span{position:absolute;right:2px;top:-14px;background:rgba(255,255,255,.85);padding:0 4px;border-radius:4px}
 
 /* Top10 / 기여 */
 .top10{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
@@ -281,7 +282,7 @@ details.ev .ev-body{padding:0 0 12px}
   .card{padding:15px 13px 13px;border-radius:20px}
   .seg button,.steps button{padding:6px 10px;font-size:11.5px}
   .t10-row{grid-template-columns:22px minmax(0,1fr) 70px 44px;gap:6px}
-  .wf{height:160px}
+  .wf-plot,.wf-lines{height:120px}
   .sumgrid{grid-template-columns:minmax(0,1fr)}
   .r-val{font-size:11px}
   .axis,.tick{font-size:9.5px}
@@ -458,7 +459,7 @@ details.ev .ev-body{padding:0 0 12px}
       if (a.status === 'ms'){
         track = glines() +
           '<span class="bar-ms" style="left:' + pctC(cur.ef) + '"></span>' +
-          '<span class="r-ms-label" style="left:calc(' + pctC(cur.ef) + ' + 10px)">준공 ' + cur.efLabel + '</span>';
+          '<span class="r-ms-label" style="right:calc(' + (100 - pct(cur.ef)).toFixed(2) + '% + 12px)">준공 ' + cur.efLabel + '</span>';
       } else {
         track = glines() +
           '<span class="ghost" style="left:' + pctC(base.es) + ';width:' + widthPct(base.es, base.ef) + '"></span>' +
@@ -576,19 +577,18 @@ details.ev .ev-body{padding:0 0 12px}
       {round: '2', label: 'Round 2', date: r2.date, num: r2.dateNum, delta: '−6일 추가', on: S.round === '2' || S.round === '3' || S.round === 'stop' || S.round === 'all'},
       {round: 'stop', label: '최종 · 종료', date: r2.date, num: r2.dateNum, delta: '총 −12일', on: S.round === 'stop'}
     ];
+    var floorPct = ((M.floorNum - bot) / (top - bot) * 100).toFixed(2);
     $('wf').innerHTML = defs.map(function(d){
       var hh = d.num === top ? '100%' : h(d.num);
-      return '<button type="button" class="wf-col' + (d.on ? ' is-on' : '') + '" data-round="' + d.round + '" style="justify-content:flex-end">' +
+      return '<button type="button" class="wf-col' + (d.on ? ' is-on' : '') + '" data-round="' + d.round + '">' +
         '<div class="wf-top">' + d.label + ' <b>' + d.date + '</b></div>' +
-        '<div class="wf-bar" style="height:' + hh + '"></div>' +
+        '<div class="wf-plot"><div class="wf-bar" style="height:' + hh + '"></div></div>' +
         '<div class="wf-delta">' + d.delta + '</div>' +
       '</button>';
     }).join('');
-    /* 기준선 라인: 목표(0%)와 고정 하한 04/20 */
-    var floorPct = ((M.floorNum - bot) / (top - bot) * 100).toFixed(2);
     $('wfLines').innerHTML =
-      '<div class="wf-line target" style="top:0"><span>목표 03/26</span></div>' +
-      '<div class="wf-line" style="top:' + floorPct + '%"><span>고정 하한 04/20</span></div>';
+      '<div class="wf-line target" style="bottom:0"><span>목표 03/26</span></div>' +
+      '<div class="wf-line" style="bottom:' + floorPct + '%"><span>고정 하한 04/20</span></div>';
   }
 
   /* ---------------- Top10 + 기타 ---------------- */
