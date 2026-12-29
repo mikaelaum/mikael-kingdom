@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>P6 제안 — 반복 단축 루프 미리보기 (공기 전용)</title>
+<style>
+:root{
+  --bg:#f5f5f7; --card:rgba(255,255,255,.86); --line:rgba(15,23,42,.08); --line2:rgba(15,23,42,.14);
+  --ink:#0f172a; --ink2:#334155; --muted:#64748b; --faint:#94a3b8;
+  --cp:#dc2626; --cp-bg:rgba(220,38,38,.08); --cp-line:rgba(220,38,38,.30);
+  --near:#f59e0b; --near-bg:rgba(245,158,11,.10); --near-line:rgba(245,158,11,.36);
+  --fixed:#94a3b8; --fixed-bg:rgba(148,163,184,.16); --fixed-line:rgba(100,116,139,.35);
+  --cut:#16a34a; --cut-bg:rgba(22,163,74,.10); --cut-line:rgba(22,163,74,.32);
+  --accent:#0071e3;
+  --radius:24px;
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(15,23,42,.04), 0 14px 34px rgba(15,23,42,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; word-break:keep-all;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- 상단 헤더 (v36 상단 여백 기준: 18px 16px, 컨트롤까지 20px) ---------- */
+.top{padding:18px 16px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--accent);margin-bottom:6px}
+.top h1{margin:0;font-size:27px;line-height:1.22;letter-spacing:-.035em;font-weight:800}
+.top .sub{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.top-badges{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.badge.b-green{color:#15803d;border-color:var(--cut-line);background:var(--cut-bg)}
+.badge.b-red{color:#b91c1c;border-color:var(--cp-line);background:var(--cp-bg)}
+.badge.b-amber{color:#b45309;border-color:var(--near-line);background:var(--near-bg)}
+.badge.b-slate{color:#475569;border-color:var(--fixed-line);background:var(--fixed-bg)}
+
+.controls{margin-top:20px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.seg,.steps{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:999px;background:rgba(15,23,42,.06);border:1px solid rgba(15,23,42,.04);max-width:100%}
+.seg button,.steps button{border:0;background:transparent;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;transition:background .15s,box-shadow .15s}
+.seg button.on,.steps button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,23,42,.16),0 0 0 1px rgba(15,23,42,.04)}
+.seg button:focus-visible,.steps button:focus-visible{outline:3px solid rgba(0,113,227,.5);outline-offset:1px}
+
+/* ---------- 카드 ---------- */
+.card{margin-top:16px;padding:18px 18px 16px;border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
+  border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
+  box-shadow:var(--shadow);min-width:0}
+.sec-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sec-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.025em}
+.sec-sub{font-size:12px;color:var(--muted);font-weight:600}
+
+/* ---------- 헤드라인 ---------- */
+.hl-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.15fr);gap:8px;align-items:stretch}
+.hl-tile{border:1px solid var(--line);border-radius:18px;padding:11px 12px;background:rgba(255,255,255,.72);text-align:left;min-width:0;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
+button.hl-tile{transition:transform .15s,box-shadow .15s}
+button.hl-tile:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,23,42,.09)}
+.hl-k{font-size:11.5px;font-weight:800;color:var(--muted)}
+.hl-v{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.hl-d{font-size:12px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.hl-tile.t-base{border-color:var(--near-line);background:var(--near-bg)}
+.hl-tile.t-base .hl-v{color:#b45309}
+.hl-tile.t-mid .hl-v{color:#b45309}
+.hl-tile.t-final{border-color:var(--cut-line);background:linear-gradient(180deg,rgba(22,163,74,.14),rgba(22,163,74,.05))}
+.hl-tile.t-final .hl-v{color:#15803d}
+.hl-tile.t-final .hl-d{color:#166534}
+.hl-arrow{align-self:center;font-size:16px;font-weight:800;color:var(--faint)}
+.hl-note{margin-top:10px;font-size:12px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.hl-note b{color:var(--ink2)}
+
+/* ---------- 범례 ---------- */
+.legend{display:flex;gap:6px 12px;flex-wrap:wrap;margin:2px 0 12px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sw{width:14px;height:10px;border-radius:3px;display:inline-block;border:1px solid transparent}
+.sw.cp{background:linear-gradient(90deg,#f87171,#dc2626);border-color:rgba(220,38,38,.4)}
+.sw.near{background:linear-gradient(90deg,#fbbf24,#f59e0b);border-color:rgba(245,158,11,.4)}
+.sw.fixed{background:repeating-linear-gradient(135deg,#cbd5e1 0 3px,#94a3b8 3px 6px);border-color:rgba(100,116,139,.35)}
+.sw.cut{background:linear-gradient(90deg,#4ade80,#16a34a);border-color:rgba(22,163,74,.4)}
+.sw.warn{background:repeating-linear-gradient(135deg,#fde68a 0 3px,#f59e0b 3px 6px);border-color:rgba(245,158,11,.45)}
+
+/* ---------- 축 ---------- */
+.axis{position:relative;height:26px;margin:0 0 4px;margin-left:0;font-size:10.5px;font-weight:700;color:var(--muted)}
+.axis-in{position:relative;height:26px;margin-left:0}
+.tick{position:absolute;bottom:4px;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1}
+.tick.first{transform:none}
+.tick.last{transform:translateX(-100%)}
+.tick.target{color:var(--ink)}
+.tick.floor{color:var(--cp)}
+.tick.base{color:#b45309}
+.axis .tick.top{display:none}
+
+/* ---------- 간트 ---------- */
+.gantt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.row{display:grid;grid-template-columns:212px minmax(0,1fr) 206px;column-gap:12px;align-items:center;padding:7px 10px;border-radius:16px;border:1.5px solid transparent;min-width:0}
+.row.is-cp{background:rgba(220,38,38,.045);border-color:rgba(220,38,38,.16)}
+.row.is-target{background:linear-gradient(180deg,rgba(22,163,74,.10),rgba(22,163,74,.03));border-color:rgba(22,163,74,.30)}
+.row.is-off{opacity:.78}
+.r-info{min-width:0}
+.r-name{font-size:13.5px;font-weight:800;letter-spacing:-.015em;line-height:1.28;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.r-name .aid{font-size:10.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;background:rgba(15,23,42,.06);padding:1px 6px;border-radius:6px}
+.r-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.chip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.7);color:var(--ink2);white-space:nowrap;line-height:1.3}
+.chip.ing{color:#1d4ed8;border-color:rgba(37,99,235,.3);background:rgba(37,99,235,.07)}
+.chip.ns{color:#475569;border-color:var(--fixed-line);background:var(--fixed-bg)}
+.chip.fixed{color:#475569;border-color:var(--fixed-line);background:repeating-linear-gradient(135deg,rgba(203,213,225,.9) 0 4px,rgba(148,163,184,.55) 4px 8px)}
+.chip.warn{color:#b45309;border-color:var(--near-line);background:repeating-linear-gradient(135deg,rgba(253,230,138,.9) 0 4px,rgba(245,158,11,.45) 4px 8px)}
+.chip.cp{color:#b91c1c;border-color:var(--cp-line);background:var(--cp-bg)}
+.chip.near{color:#b45309;border-color:var(--near-line);background:var(--near-bg)}
+.chip.cut{color:#15803d;border-color:var(--cut-line);background:var(--cut-bg)}
+.chip.ms{color:#0f172a;border-color:var(--line2);background:rgba(15,23,42,.06)}
+
+.r-track{position:relative;height:24px;min-width:0;border-radius:8px;background:rgba(100,116,139,.09);overflow:hidden}
+.gline{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed rgba(15,23,42,.35);z-index:2;pointer-events:none}
+.gline.floor{border-left-color:rgba(220,38,38,.55)}
+.gline.base{border-left-color:rgba(180,83,9,.5)}
+.ghost{position:absolute;top:5px;bottom:5px;border-radius:999px;border:1.2px dashed rgba(100,116,139,.55);background:transparent;z-index:1}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:999px;z-index:3;min-width:4px;box-shadow:0 1px 2px rgba(15,23,42,.15),inset 0 1px 0 rgba(255,255,255,.35)}
+.bar.cp{background:linear-gradient(180deg,#f87171,#dc2626)}
+.bar.near{background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+.bar.fixed{background:repeating-linear-gradient(135deg,#cbd5e1 0 5px,#94a3b8 5px 10px);border:1px solid rgba(100,116,139,.4)}
+.bar.warn{background:repeating-linear-gradient(135deg,#fde68a 0 5px,#f59e0b 5px 10px);border:1px solid rgba(245,158,11,.5)}
+.bar-cut{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#4ade80,#16a34a);opacity:.92;z-index:4;min-width:3px}
+.bar-ms{position:absolute;top:50%;width:12px;height:12px;transform:translate(-50%,-50%) rotate(45deg);background:#0f172a;border-radius:2px;z-index:5;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.r-ms-label{position:absolute;top:50%;transform:translateY(-50%);font-size:10.5px;font-weight:800;color:var(--ink);z-index:6;white-space:nowrap;background:rgba(255,255,255,.85);padding:1px 5px;border-radius:6px}
+
+.r-val{font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.45;font-variant-numeric:tabular-nums;min-width:0}
+.r-val b{font-weight:800;color:var(--ink)}
+.r-val .up{color:#15803d}
+.r-val .dim{color:var(--muted);font-weight:600}
+
+/* 그룹 행 (70개 모드) */
+.grow{display:grid;grid-template-columns:212px minmax(0,1fr) 206px;column-gap:12px;align-items:center;padding:8px 10px;border-radius:16px;border:1.5px solid transparent;background:transparent;width:100%;text-align:left;min-width:0}
+button.grow:hover{background:rgba(255,255,255,.75)}
+button.grow.is-open{border-color:rgba(0,113,227,.45);background:linear-gradient(180deg,rgba(239,246,255,.9),rgba(219,234,254,.45));box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.gratio{display:flex;height:6px;border-radius:999px;overflow:hidden;margin-top:5px;background:rgba(100,116,139,.15)}
+.gratio span{display:block;height:100%}
+.gratio .cut{background:#16a34a}.gratio .near{background:#f59e0b}.gratio .fixed{background:#94a3b8}.gratio .warn{background:#f59e0b}
+.gbar{position:absolute;top:4px;bottom:4px;border-radius:999px;z-index:3;display:flex;overflow:hidden;min-width:6px;box-shadow:0 1px 2px rgba(15,23,42,.15)}
+.gbar span{display:block;height:100%}
+.gbar .cut{background:linear-gradient(180deg,#4ade80,#16a34a)}.gbar .near{background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+.gbar .fixed{background:repeating-linear-gradient(135deg,#cbd5e1 0 5px,#94a3b8 5px 10px)}
+.gbar .warn{background:repeating-linear-gradient(135deg,#fde68a 0 5px,#f59e0b 5px 10px)}
+.gclick-note{font-size:10.5px;color:var(--accent);font-weight:700;margin-left:4px}
+
+/* 펼침 패널 */
+.drawer{margin-top:12px;border:1px solid rgba(0,113,227,.22);border-radius:18px;background:rgba(255,255,255,.82);padding:12px 14px}
+.drawer-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.drawer-head h3{margin:0;font-size:15px;font-weight:800}
+.drawer-sub{font-size:11.5px;color:var(--muted);font-weight:600}
+.sub-list{display:flex;flex-direction:column;gap:4px;max-height:330px;overflow-y:auto;padding-right:2px}
+.sub-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 8px;border-radius:10px;background:rgba(248,250,252,.85);border:1px solid rgba(15,23,42,.05)}
+.sub-row .s1{font-size:12px;font-weight:800;min-width:0}
+.sub-row .s1 .aid{font-size:10px;color:var(--muted);font-weight:800;margin-right:4px}
+.sub-row .s2{grid-column:1 / -1;font-size:11px;color:var(--ink2);font-weight:600;font-variant-numeric:tabular-nums}
+.sub-row .imp{font-size:12px;font-weight:800;color:#15803d;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sub-row .imp.zero{color:var(--faint)}
+
+/* ---------- 워터폴 ---------- */
+.wf-wrap{position:relative;min-width:0}
+.wf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:190px;position:relative;z-index:2}
+.wf-col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;border:0;background:transparent;padding:0 4px;min-width:0}
+.wf-col .wf-top{font-size:11px;font-weight:800;color:var(--ink2);text-align:center;margin-bottom:4px;white-space:nowrap}
+.wf-col .wf-top b{font-size:14px;font-variant-numeric:tabular-nums}
+.wf-bar{position:relative;border-radius:12px 12px 6px 6px;min-height:8px;width:100%;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+.wf-col[data-round="0"] .wf-bar{background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:rgba(245,158,11,.4)}
+.wf-col[data-round="1"] .wf-bar{background:linear-gradient(180deg,#fcd34d,#f59e0b);border-color:rgba(245,158,11,.4)}
+.wf-col[data-round="2"],.wf-col[data-round="stop"] .wf-bar{background:linear-gradient(180deg,#4ade80,#16a34a);border-color:rgba(22,163,74,.4)}
+.wf-col.is-on .wf-bar{box-shadow:0 0 0 3px rgba(0,113,227,.35),0 10px 20px rgba(0,113,227,.18)}
+.wf-col .wf-delta{text-align:center;font-size:11px;font-weight:800;color:#15803d;margin-top:4px;font-variant-numeric:tabular-nums}
+.wf-col[data-round="0"] .wf-delta{color:#b45309}
+.wf-lines{position:absolute;left:0;right:0;top:24px;bottom:22px;z-index:1;pointer-events:none}
+.wf-line{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(220,38,38,.55);font-size:10px;font-weight:800;color:var(--cp);padding-top:2px}
+.wf-line.target{border-top:1.5px solid rgba(15,23,42,.45);color:var(--ink2)}
+.wf-line span{position:absolute;right:0;top:-14px;background:rgba(255,255,255,.8);padding:0 4px;border-radius:4px}
+
+/* Top10 / 기여 */
+.top10{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.top10-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.top10-head h3{margin:0;font-size:14px;font-weight:800}
+.top10-head .sum{font-size:11.5px;font-weight:800;color:#15803d;font-variant-numeric:tabular-nums}
+.t10-row{display:grid;grid-template-columns:26px minmax(0,1fr) 120px 56px;gap:8px;align-items:center;font-size:11.5px;font-weight:700;padding:3px 0;font-variant-numeric:tabular-nums}
+.t10-row .rk{color:var(--muted);font-weight:800;text-align:right}
+.t10-row .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t10-row .nm .aid{color:var(--muted);font-size:10px;margin-right:4px}
+.t10-row .tb{height:7px;border-radius:999px;background:rgba(100,116,139,.15);overflow:hidden}
+.t10-row .tb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4ade80,#16a34a)}
+.t10-row.rest .tb i{background:linear-gradient(90deg,#cbd5e1,#94a3b8)}
+.t10-row .v{text-align:right;font-weight:800}
+.t10-foot{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink2);background:rgba(22,163,74,.07);border:1px solid var(--cut-line);border-radius:12px;padding:7px 10px;font-variant-numeric:tabular-nums}
+.t10-foot b{color:#15803d}
+
+/* ---------- 라운드 상세 ---------- */
+.sumgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sumcard{display:flex;flex-direction:column;gap:5px;text-align:left;padding:13px 13px 12px;border-radius:18px;border:1px solid var(--line2);background:rgba(255,255,255,.72);min-width:0;transition:transform .15s,box-shadow .15s}
+.sumcard:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,23,42,.09)}
+.sumcard .sc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sumcard h3{margin:0;font-size:14px;font-weight:800;letter-spacing:-.015em}
+.sumcard .sc-res{font-size:19px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sumcard .sc-desc{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.45}
+.sumcard.r1 .sc-res{color:#b45309}.sumcard.r2 .sc-res{color:#b45309}.sumcard.r3 .sc-res{color:#475569}.sumcard.stop .sc-res{color:#15803d}
+.pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.8);white-space:nowrap}
+.pill.r0{color:#b45309;border-color:var(--near-line);background:var(--near-bg)}
+.pill.r1{color:#b45309;border-color:var(--near-line);background:var(--near-bg)}
+.pill.r2{color:#b45309;border-color:var(--near-line);background:var(--near-bg)}
+.pill.r3{color:#475569;border-color:var(--fixed-line);background:var(--fixed-bg)}
+.pill.stop{color:#15803d;border-color:var(--cut-line);background:var(--cut-bg)}
+
+.detail-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.detail-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.025em}
+.detail-lead{margin:0 0 12px;font-size:13px;color:var(--ink2);line-height:1.6}
+.detail-lead b{font-weight:800;color:var(--ink)}
+.block{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.66);padding:12px 13px;margin-top:10px;min-width:0}
+.block h4{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.block p{margin:6px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.block p b{color:var(--ink);font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kv-item{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.75);min-width:0}
+.kv-item .k{font-size:10.5px;font-weight:800;color:var(--muted)}
+.kv-item .v{font-size:14px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.3}
+.kv-item .v .from{color:var(--muted);font-weight:700;font-size:12px}
+.kv-item .v .ar{color:var(--faint);font-weight:700;margin:0 3px}
+.kv-item .v .to{color:#15803d}
+
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;font-variant-numeric:tabular-nums}
+table.tbl th{font-size:10.5px;font-weight:800;color:var(--muted);text-align:left;padding:5px 6px;border-bottom:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.tbl td{padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:700;color:var(--ink2);overflow-wrap:anywhere}
+table.tbl td b{color:var(--ink)}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
+.tbl-note{font-size:11px;color:var(--muted);font-weight:600;margin-top:6px;line-height:1.5}
+.up{color:#15803d}.dn{color:#b45309}
+
+details.ev{margin-top:10px;border:1px solid rgba(0,113,227,.25);border-radius:16px;background:rgba(239,246,255,.5);padding:0 13px}
+details.ev summary{cursor:pointer;list-style:none;padding:11px 0;font-size:13px;font-weight:800;color:#1d4ed8;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::after{content:'▾';margin-left:auto;font-size:12px}
+details.ev[open] summary::after{content:'▴'}
+details.ev .ev-body{padding:0 0 12px}
+.cc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cc-card{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.8);padding:10px 11px;min-width:0}
+.cc-card h5{margin:0 0 2px;font-size:12px;font-weight:800}
+.cc-card .cc-sub{font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.cc-card.win{border-color:var(--cut-line);box-shadow:0 0 0 2px rgba(22,163,74,.08) inset}
+.verdict{margin-top:10px;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.6;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.verdict b{color:var(--ink)}
+.sto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sto-card{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.72);padding:12px 13px;min-width:0}
+.sto-card h4{margin:0 0 6px;font-size:13px;font-weight:800;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sto-card .big{font-size:22px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.15}
+.sto-card p{margin:6px 0 0;font-size:12px;color:var(--ink2);line-height:1.55}
+.sto-card.sto-lock{border-color:var(--cp-line);background:linear-gradient(180deg,rgba(220,38,38,.05),rgba(255,255,255,.75))}
+.sto-card.sto-lock .big{color:var(--cp)}
+.sto-card.sto-rate .big{color:#b45309}
+.sto-card.sto-warn{border-color:var(--near-line);background:repeating-linear-gradient(135deg,rgba(253,230,138,.28) 0 10px,rgba(255,255,255,.7) 10px 20px)}
+.sto-card.sto-warn .big{color:#b45309}
+.endbox{margin-top:10px;border:1px solid var(--cut-line);border-radius:16px;background:linear-gradient(180deg,rgba(22,163,74,.12),rgba(22,163,74,.04));padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.endbox .eb-l{font-size:12.5px;font-weight:800;color:#166534}
+.endbox .eb-r{font-size:20px;font-weight:800;letter-spacing:-.03em;color:#15803d;font-variant-numeric:tabular-nums}
+.foot{margin-top:18px;padding:0 6px;font-size:11px;color:var(--muted);line-height:1.7;font-weight:600}
+
+/* ---------- 모바일 ---------- */
+@media (max-width:820px){
+  .row,.grow{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .sumgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sto-grid{grid-template-columns:minmax(0,1fr)}
+  .cc-grid{grid-template-columns:minmax(0,1fr)}
+  .hl-flow{grid-template-columns:minmax(0,1fr);gap:6px}
+  .hl-arrow{display:none}
+  .hl-tile{flex-direction:row;align-items:baseline;gap:8px;padding:9px 12px;flex-wrap:wrap}
+  .hl-v{font-size:22px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 10px 40px}
+  .top{padding:18px 12px 0}
+  .controls{padding:0 12px}
+  .top h1{font-size:21px}
+  .card{padding:15px 13px 13px;border-radius:20px}
+  .seg button,.steps button{padding:6px 10px;font-size:11.5px}
+  .t10-row{grid-template-columns:22px minmax(0,1fr) 70px 44px;gap:6px}
+  .wf{height:160px}
+  .sumgrid{grid-template-columns:minmax(0,1fr)}
+  .r-val{font-size:11px}
+  .axis,.tick{font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="top-main">
+      <div class="eyebrow">P6 제안 탭 미리보기 · 공기 전용 · 2026-12-30</div>
+      <h1>반복 단축 루프 — Round 1 → Round 2 → 종료</h1>
+      <p class="sub" id="topSub"></p>
+    </div>
+    <div class="top-badges">
+      <span class="badge b-green">본판 v36 무수정</span>
+      <span class="badge">실측 100 Activity · 21 마일스톤</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="seg" id="modeSeg" role="tablist" aria-label="샘플 CP 전환">
+      <button type="button" data-mode="9" class="on">샘플 CP 9개</button>
+      <button type="button" data-mode="70">샘플 CP 70개</button>
+    </div>
+    <div class="steps" id="roundSteps" role="tablist" aria-label="라운드 선택">
+      <button type="button" data-round="all" class="on">전체 흐름</button>
+      <button type="button" data-round="0">기준선</button>
+      <button type="button" data-round="1">Round 1</button>
+      <button type="button" data-round="2">Round 2</button>
+      <button type="button" data-round="3">Round 3</button>
+      <button type="button" data-round="stop">종료 근거</button>
+    </div>
+  </div>
+
+  <section class="card" id="headlineCard" aria-label="결론"></section>
+
+  <section class="card" id="ganttCard">
+    <div class="sec-head">
+      <h2 id="ganttTitle">공정 흐름</h2>
+      <span class="sec-sub" id="ganttSub"></span>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="axis"><div class="axis-in" id="axis"></div></div>
+    <div class="gantt" id="ganttRows"></div>
+    <div class="drawer" id="drawer" hidden></div>
+  </section>
+
+  <section class="card" id="wfCard">
+    <div class="sec-head">
+      <h2>단축 워터폴</h2>
+      <span class="sec-sub">05/03 → 04/21 · 총 −12일 · 잔여 지연 +26일 (목표 03/26 기준)</span>
+    </div>
+    <div class="wf-wrap" id="wfWrap">
+      <div class="wf-lines" id="wfLines"></div>
+      <div class="wf" id="wf"></div>
+    </div>
+    <div class="top10" id="topBlock"></div>
+  </section>
+
+  <section class="card" id="detailCard">
+    <div id="roundDetail"></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+<script id="pd" type="application/json">{"meta":{"project":"평택 고덕 데이터센터 신축공사 (샘플)","dataDate":"2026-12-18","dataDateLabel":"12/18","target":"2027-03-26","targetLabel":"03/26","targetNum":20903,"baseFinish":"2027-05-03","baseFinishLabel":"05/03","baseFinishNum":20941,"baseGap":38,"axisStart":20805,"axisEnd":20941,"floorNum":20928,"floorLabel":"04/20","generatedStamp":"2026-12-30 06:50 KST","version":"v37 제안 미리보기 · 본판 v36 무수정","activityCount":100,"milestoneCount":21,"fmt":"p6-proposal-preview/v1"},"rounds":[{"key":"base","no":0,"label":"기준선","stepLabel":"기준선","finishLabel":"05/03","finishIso":"2027-05-03","finishNum":20941,"delta":0,"remaining":38,"cp":["A1095","A1098","A1100"],"cpLabel":"A1095 → A1098 → A1100","title":"기준선 · 현재 속도","sub":"05/03 (+38일)","desc":"현재 그래프 그대로의 준공 예상일. CP는 A1095 내부 경량벽체 → A1098 시운전 → A1100 준공 도서·인허가."},{"key":"r1","no":1,"label":"Round 1","stepLabel":"Round 1","finishLabel":"04/27","finishIso":"2027-04-27","finishNum":20935,"delta":-6,"remaining":32,"cp":["A1039","A1040","A1041"],"cpLabel":"A1039 → A1040 → A1041","title":"Round 1 · A1095 내부 경량벽체 Work Rate +25%","sub":"04/27 (−6일)","desc":"진행 중(ING) CP인 A1095를 +25% 조정 → A1095 종료 02/16 → 02/04. A1100으로 이어지던 사슬이 04/21로 내려가고, 차순위 경로 A1039(ING) → A1040(ING) → A1041(착수 전)가 04/27로 올라와 새 CP로 승격."},{"key":"r2","no":2,"label":"Round 2","stepLabel":"Round 2","finishLabel":"04/21","finishIso":"2027-04-21","finishNum":20929,"delta":-12,"remaining":26,"cp":["A1095","A1098","A1100"],"cpLabel":"A1095 → A1098 → A1100","title":"Round 2 · A1039·A1040 지상 3·4층 골조 Work Rate +25%","sub":"04/21 (−6일 추가 · 누적 −12일)","desc":"Round 1에서 새 CP로 승격된 진행 중(ING) 골조 A1039·A1040을 +25% 조정 → 2차 경로가 04/09로 내려가고, 123일 고정 A1100 사슬(A1095 → A1098 → A1100)이 04/21에서 다시 지배."},{"key":"r3","no":3,"label":"Round 3","stepLabel":"Round 3","finishLabel":"04/21","finishIso":"2027-04-21","finishNum":20929,"delta":-12,"remaining":26,"cp":["A1095","A1098","A1100"],"cpLabel":"A1095 → A1098 → A1100","title":"Round 3 · Not Started 양수 Lag 안전 필터 점검","sub":"변동 없음 · 04/21 유지","desc":"착수 전(Not Started) 활동에 걸린 양수 Lag 3건을 점검. 모두 현재 CP 위에 없어 조정 대상에서 빼고 예비 관리로 분류. 양생·법정·안전 대기 고정 Lag은 규칙으로 제외."},{"key":"stop","no":4,"label":"종료 근거","stepLabel":"종료 근거","finishLabel":"04/21","finishIso":"2027-04-21","finishNum":20929,"delta":-12,"remaining":26,"cp":["A1095","A1098","A1100"],"cpLabel":"A1095 → A1098 → A1100","title":"종료 — 더 조정할 수 있는 ING CP 없음","sub":"최종 04/21 · 총 −12일 · 잔여 지연 +26일","desc":"A1100 123일 고정(04/21)이 단일 벽. Work Rate 상한 +25% 도달, A1098은 관계선 역전 경고로 제외, Round 3 필터 0건 → 루프 종료."}],"acts9":[{"id":"A1095","name":"내부 경량벽체","nameEn":"Interior partition walls","trade":"마감","uom":"m²","status":"ing","statusLabel":"진행 중","role":"cp","rem":847.0,"qtyBefore":14.14,"qtyAfter":17.67,"qtyPlan":19.74,"cdBefore":60,"cdAfter":48,"impact":6.0,"targetRound":1,"r":{"base":{"es":20805,"ef":20865,"cd":60,"esLabel":"12/18","efLabel":"02/16"},"r1":{"es":20805,"ef":20853,"cd":48,"esLabel":"12/18","efLabel":"02/04"},"r2":{"es":20805,"ef":20853,"cd":48,"esLabel":"12/18","efLabel":"02/04"}},"note":""},{"id":"A1098","name":"시운전·통합시험","nameEn":"Commissioning & integrated test","trade":"시운전","uom":"%","status":"warn","statusLabel":"역전 경고","role":"cp","rem":211.0,"qtyBefore":4.5,"qtyAfter":4.5,"qtyPlan":5.97,"cdBefore":47,"cdAfter":47,"impact":0.0,"targetRound":null,"r":{"base":{"es":20818,"ef":20865,"cd":47,"esLabel":"12/31","efLabel":"02/16"},"r1":{"es":20806,"ef":20853,"cd":47,"esLabel":"12/19","efLabel":"02/04"},"r2":{"es":20806,"ef":20853,"cd":47,"esLabel":"12/19","efLabel":"02/04"}},"note":""},{"id":"A1100","name":"준공 도서·인허가","nameEn":"Closeout documents & permits","trade":"인허가","uom":"%","status":"fixed","statusLabel":"법정 고정","role":"fixed","rem":300.0,"qtyBefore":2.44,"qtyAfter":2.44,"qtyPlan":2.44,"cdBefore":123,"cdAfter":123,"impact":0.0,"targetRound":null,"r":{"base":{"es":20818,"ef":20941,"cd":123,"esLabel":"12/31","efLabel":"05/03"},"r1":{"es":20806,"ef":20929,"cd":123,"esLabel":"12/19","efLabel":"04/21"},"r2":{"es":20806,"ef":20929,"cd":123,"esLabel":"12/19","efLabel":"04/21"}},"note":""},{"id":"A1039","name":"지상 3층 골조","nameEn":"Above-ground 3F frame","trade":"구조","uom":"m³","status":"ing","statusLabel":"진행 중","role":"near","rem":552.0,"qtyBefore":12.35,"qtyAfter":15.44,"qtyPlan":17.97,"cdBefore":45,"cdAfter":36,"impact":3.0,"targetRound":2,"r":{"base":{"es":20805,"ef":20850,"cd":45,"esLabel":"12/18","efLabel":"02/01"},"r1":{"es":20805,"ef":20850,"cd":45,"esLabel":"12/18","efLabel":"02/01"},"r2":{"es":20805,"ef":20841,"cd":36,"esLabel":"12/18","efLabel":"01/23"}},"note":""},{"id":"A1040","name":"지상 4층 골조","nameEn":"Above-ground 4F frame","trade":"구조","uom":"m³","status":"ing","statusLabel":"진행 중","role":"near","rem":582.0,"qtyBefore":12.56,"qtyAfter":15.7,"qtyPlan":17.37,"cdBefore":46,"cdAfter":37,"impact":3.0,"targetRound":2,"r":{"base":{"es":20850,"ef":20896,"cd":46,"esLabel":"02/01","efLabel":"03/19"},"r1":{"es":20850,"ef":20896,"cd":46,"esLabel":"02/01","efLabel":"03/19"},"r2":{"es":20841,"ef":20878,"cd":37,"esLabel":"01/23","efLabel":"03/01"}},"note":""},{"id":"A1041","name":"지상 5층 골조","nameEn":"Above-ground 5F frame","trade":"구조","uom":"m³","status":"ns","statusLabel":"착수 전","role":"near","rem":480.0,"qtyBefore":12.31,"qtyAfter":12.31,"qtyPlan":12.31,"cdBefore":39,"cdAfter":39,"impact":0.0,"targetRound":null,"r":{"base":{"es":20896,"ef":20935,"cd":39,"esLabel":"03/19","efLabel":"04/27"},"r1":{"es":20896,"ef":20935,"cd":39,"esLabel":"03/19","efLabel":"04/27"},"r2":{"es":20878,"ef":20917,"cd":39,"esLabel":"03/01","efLabel":"04/09"}},"note":""},{"id":"A1042","name":"지상 5층 코어 벽체","nameEn":"Above-ground 5F core wall","trade":"구조","uom":"m³","status":"ns","statusLabel":"착수 전","role":"near","rem":270.0,"qtyBefore":8.44,"qtyAfter":8.44,"qtyPlan":8.44,"cdBefore":32,"cdAfter":32,"impact":0.0,"targetRound":null,"r":{"base":{"es":20903,"ef":20935,"cd":32,"esLabel":"03/26","efLabel":"04/27"},"r1":{"es":20903,"ef":20935,"cd":32,"esLabel":"03/26","efLabel":"04/27"},"r2":{"es":20885,"ef":20917,"cd":32,"esLabel":"03/08","efLabel":"04/09"}},"note":""},{"id":"A1052","name":"지붕 층 골조","nameEn":"Roof frame","trade":"구조","uom":"m²","status":"ns","statusLabel":"착수 전","role":"near","rem":320.0,"qtyBefore":12.8,"qtyAfter":12.8,"qtyPlan":12.8,"cdBefore":25,"cdAfter":25,"impact":0.0,"targetRound":null,"r":{"base":{"es":20910,"ef":20935,"cd":25,"esLabel":"04/02","efLabel":"04/27"},"r1":{"es":20910,"ef":20935,"cd":25,"esLabel":"04/02","efLabel":"04/27"},"r2":{"es":20892,"ef":20917,"cd":25,"esLabel":"03/15","efLabel":"04/09"}},"note":""},{"id":"M21","name":"준공","nameEn":"Completion","trade":"준공","uom":"","status":"ms","statusLabel":"마일스톤","role":"milestone","rem":0,"qtyBefore":0,"qtyAfter":0,"qtyPlan":0,"cdBefore":0,"cdAfter":0,"impact":0.0,"targetRound":null,"r":{"base":{"es":20941,"ef":20941,"cd":0,"esLabel":"05/03","efLabel":"05/03"},"r1":{"es":20929,"ef":20929,"cd":0,"esLabel":"04/21","efLabel":"04/21"},"r2":{"es":20929,"ef":20929,"cd":0,"esLabel":"04/21","efLabel":"04/21"}},"note":"준공 마일스톤 — A1100에 FF 0으로 연결."}],"groups70":[{"gid":"g1","name":"골조 · 지상 3층","parents":["A1039"],"n":12,"cat":"cut","ratio":{"cut":100.0},"subs":["A1039-01","A1039-02","A1039-03","A1039-04","A1039-05","A1039-06","A1039-07","A1039-08","A1039-09","A1039-10","A1039-11","A1039-12"],"r":{"base":{"es":20805,"ef":20850,"esLabel":"12/18","efLabel":"02/01"},"r1":{"es":20805,"ef":20850,"esLabel":"12/18","efLabel":"02/01"},"r2":{"es":20805,"ef":20841,"esLabel":"12/18","efLabel":"01/23"}},"impact":3.0,"qtyBefore":12.35,"qtyAfter":15.44},{"gid":"g2","name":"골조 · 지상 4층","parents":["A1040"],"n":12,"cat":"cut","ratio":{"cut":100.0},"subs":["A1040-01","A1040-02","A1040-03","A1040-04","A1040-05","A1040-06","A1040-07","A1040-08","A1040-09","A1040-10","A1040-11","A1040-12"],"r":{"base":{"es":20850,"ef":20896,"esLabel":"02/01","efLabel":"03/19"},"r1":{"es":20850,"ef":20896,"esLabel":"02/01","efLabel":"03/19"},"r2":{"es":20841,"ef":20878,"esLabel":"01/23","efLabel":"03/01"}},"impact":3.0,"qtyBefore":12.56,"qtyAfter":15.7},{"gid":"g3","name":"골조 · 지상 5층·코어","parents":["A1041","A1042"],"n":16,"cat":"near","ratio":{"near":100.0},"subs":["A1041-01","A1041-02","A1041-03","A1041-04","A1041-05","A1041-06","A1041-07","A1041-08","A1041-09","A1041-10","A1041-11","A1042-01","A1042-02","A1042-03","A1042-04","A1042-05"],"r":{"base":{"es":20896,"ef":20935,"esLabel":"03/19","efLabel":"04/27"},"r1":{"es":20896,"ef":20935,"esLabel":"03/19","efLabel":"04/27"},"r2":{"es":20878,"ef":20917,"esLabel":"03/01","efLabel":"04/09"}},"impact":0.0,"qtyBefore":12.31,"qtyAfter":12.31},{"gid":"g4","name":"골조 · 지붕 층","parents":["A1052"],"n":5,"cat":"near","ratio":{"near":100.0},"subs":["A1052-01","A1052-02","A1052-03","A1052-04","A1052-05"],"r":{"base":{"es":20910,"ef":20935,"esLabel":"04/02","efLabel":"04/27"},"r1":{"es":20910,"ef":20935,"esLabel":"04/02","efLabel":"04/27"},"r2":{"es":20892,"ef":20917,"esLabel":"03/15","efLabel":"04/09"}},"impact":0.0,"qtyBefore":12.8,"qtyAfter":12.8},{"gid":"g5","name":"내장·마감 · 내부 경량벽체","parents":["A1095"],"n":13,"cat":"cut","ratio":{"cut":100.0},"subs":["A1095-01","A1095-02","A1095-03","A1095-04","A1095-05","A1095-06","A1095-07","A1095-08","A1095-09","A1095-10","A1095-11","A1095-12","A1095-13"],"r":{"base":{"es":20805,"ef":20865,"esLabel":"12/18","efLabel":"02/16"},"r1":{"es":20805,"ef":20853,"esLabel":"12/18","efLabel":"02/04"},"r2":{"es":20805,"ef":20853,"esLabel":"12/18","efLabel":"02/04"}},"impact":6.0,"qtyBefore":14.14,"qtyAfter":17.67},{"gid":"g6","name":"시운전 · 통합시험","parents":["A1098"],"n":6,"cat":"warn","ratio":{"warn":100.0},"subs":["A1098-01","A1098-02","A1098-03","A1098-04","A1098-05","A1098-06"],"r":{"base":{"es":20818,"ef":20865,"esLabel":"12/31","efLabel":"02/16"},"r1":{"es":20806,"ef":20853,"esLabel":"12/19","efLabel":"02/04"},"r2":{"es":20806,"ef":20853,"esLabel":"12/19","efLabel":"02/04"}},"impact":0.0,"qtyBefore":4.5,"qtyAfter":4.5},{"gid":"g7","name":"인허가 · 준공 도서·인허가","parents":["A1100"],"n":5,"cat":"fixed","ratio":{"fixed":100.0},"subs":["A1100-01","A1100-02","A1100-03","A1100-04","A1100-05"],"r":{"base":{"es":20818,"ef":20941,"esLabel":"12/31","efLabel":"05/03"},"r1":{"es":20806,"ef":20929,"esLabel":"12/19","efLabel":"04/21"},"r2":{"es":20806,"ef":20929,"esLabel":"12/19","efLabel":"04/21"}},"impact":0.0,"qtyBefore":2.44,"qtyAfter":2.44}],"acts70":[{"id":"A1039-01","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 1구역 기둥","zone":"1구역 기둥","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":60.4,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":4,"cdAfter":4,"impact":0.3,"targetRound":2,"r":{"base":{"es":20805,"ef":20809,"cd":4,"esLabel":"12/18","efLabel":"12/22"},"r1":{"es":20805,"ef":20809,"cd":4,"esLabel":"12/18","efLabel":"12/22"},"r2":{"es":20805,"ef":20809,"cd":4,"esLabel":"12/18","efLabel":"12/22"}},"parentName":"지상 3층 골조"},{"id":"A1039-02","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 1구역 보","zone":"1구역 보","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":56.2,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":5,"cdAfter":4,"impact":0.3,"targetRound":2,"r":{"base":{"es":20809,"ef":20814,"cd":5,"esLabel":"12/22","efLabel":"12/27"},"r1":{"es":20809,"ef":20814,"cd":5,"esLabel":"12/22","efLabel":"12/27"},"r2":{"es":20809,"ef":20813,"cd":4,"esLabel":"12/22","efLabel":"12/26"}},"parentName":"지상 3층 골조"},{"id":"A1039-03","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 1구역 슬래브","zone":"1구역 슬래브","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":52.7,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":4,"cdAfter":3,"impact":0.3,"targetRound":2,"r":{"base":{"es":20814,"ef":20818,"cd":4,"esLabel":"12/27","efLabel":"12/31"},"r1":{"es":20814,"ef":20818,"cd":4,"esLabel":"12/27","efLabel":"12/31"},"r2":{"es":20813,"ef":20816,"cd":3,"esLabel":"12/26","efLabel":"12/29"}},"parentName":"지상 3층 골조"},{"id":"A1039-04","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 2구역 기둥","zone":"2구역 기둥","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":51.8,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":4,"cdAfter":3,"impact":0.3,"targetRound":2,"r":{"base":{"es":20818,"ef":20822,"cd":4,"esLabel":"12/31","efLabel":"01/04"},"r1":{"es":20818,"ef":20822,"cd":4,"esLabel":"12/31","efLabel":"01/04"},"r2":{"es":20816,"ef":20819,"cd":3,"esLabel":"12/29","efLabel":"01/01"}},"parentName":"지상 3층 골조"},{"id":"A1039-05","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 2구역 보","zone":"2구역 보","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":48.4,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":4,"cdAfter":3,"impact":0.3,"targetRound":2,"r":{"base":{"es":20822,"ef":20826,"cd":4,"esLabel":"01/04","efLabel":"01/08"},"r1":{"es":20822,"ef":20826,"cd":4,"esLabel":"01/04","efLabel":"01/08"},"r2":{"es":20819,"ef":20822,"cd":3,"esLabel":"01/01","efLabel":"01/04"}},"parentName":"지상 3층 골조"},{"id":"A1039-06","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 2구역 슬래브","zone":"2구역 슬래브","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":47.5,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":4,"cdAfter":3,"impact":0.3,"targetRound":2,"r":{"base":{"es":20826,"ef":20830,"cd":4,"esLabel":"01/08","efLabel":"01/12"},"r1":{"es":20826,"ef":20830,"cd":4,"esLabel":"01/08","efLabel":"01/12"},"r2":{"es":20822,"ef":20825,"cd":3,"esLabel":"01/04","efLabel":"01/07"}},"parentName":"지상 3층 골조"},{"id":"A1039-07","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 3구역 기둥","zone":"3구역 기둥","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":44.1,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":4,"cdAfter":3,"impact":0.2,"targetRound":2,"r":{"base":{"es":20830,"ef":20834,"cd":4,"esLabel":"01/12","efLabel":"01/16"},"r1":{"es":20830,"ef":20834,"cd":4,"esLabel":"01/12","efLabel":"01/16"},"r2":{"es":20825,"ef":20828,"cd":3,"esLabel":"01/07","efLabel":"01/10"}},"parentName":"지상 3층 골조"},{"id":"A1039-08","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 3구역 보","zone":"3구역 보","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":43.2,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":4,"cdAfter":3,"impact":0.2,"targetRound":2,"r":{"base":{"es":20834,"ef":20838,"cd":4,"esLabel":"01/16","efLabel":"01/20"},"r1":{"es":20834,"ef":20838,"cd":4,"esLabel":"01/16","efLabel":"01/20"},"r2":{"es":20828,"ef":20831,"cd":3,"esLabel":"01/10","efLabel":"01/13"}},"parentName":"지상 3층 골조"},{"id":"A1039-09","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 3구역 슬래브","zone":"3구역 슬래브","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":39.7,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":3,"cdAfter":3,"impact":0.2,"targetRound":2,"r":{"base":{"es":20838,"ef":20841,"cd":3,"esLabel":"01/20","efLabel":"01/23"},"r1":{"es":20838,"ef":20841,"cd":3,"esLabel":"01/20","efLabel":"01/23"},"r2":{"es":20831,"ef":20834,"cd":3,"esLabel":"01/13","efLabel":"01/16"}},"parentName":"지상 3층 골조"},{"id":"A1039-10","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 4구역 기둥","zone":"4구역 기둥","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":38.9,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":3,"cdAfter":3,"impact":0.2,"targetRound":2,"r":{"base":{"es":20841,"ef":20844,"cd":3,"esLabel":"01/23","efLabel":"01/26"},"r1":{"es":20841,"ef":20844,"cd":3,"esLabel":"01/23","efLabel":"01/26"},"r2":{"es":20834,"ef":20837,"cd":3,"esLabel":"01/16","efLabel":"01/19"}},"parentName":"지상 3층 골조"},{"id":"A1039-11","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 4구역 보","zone":"4구역 보","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":35.4,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":3,"cdAfter":2,"impact":0.2,"targetRound":2,"r":{"base":{"es":20844,"ef":20847,"cd":3,"esLabel":"01/26","efLabel":"01/29"},"r1":{"es":20844,"ef":20847,"cd":3,"esLabel":"01/26","efLabel":"01/29"},"r2":{"es":20837,"ef":20839,"cd":2,"esLabel":"01/19","efLabel":"01/21"}},"parentName":"지상 3층 골조"},{"id":"A1039-12","gid":"g1","parent":"A1039","name":"지상 3층 골조 · 4구역 슬래브","zone":"4구역 슬래브","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":33.7,"qtyBefore":12.35,"qtyAfter":15.44,"cdBefore":3,"cdAfter":2,"impact":0.2,"targetRound":2,"r":{"base":{"es":20847,"ef":20850,"cd":3,"esLabel":"01/29","efLabel":"02/01"},"r1":{"es":20847,"ef":20850,"cd":3,"esLabel":"01/29","efLabel":"02/01"},"r2":{"es":20839,"ef":20841,"cd":2,"esLabel":"01/21","efLabel":"01/23"}},"parentName":"지상 3층 골조"},{"id":"A1040-01","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 1구역 기둥","zone":"1구역 기둥","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":63.8,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":5,"cdAfter":4,"impact":0.3,"targetRound":2,"r":{"base":{"es":20850,"ef":20855,"cd":5,"esLabel":"02/01","efLabel":"02/06"},"r1":{"es":20850,"ef":20855,"cd":5,"esLabel":"02/01","efLabel":"02/06"},"r2":{"es":20841,"ef":20845,"cd":4,"esLabel":"01/23","efLabel":"01/27"}},"parentName":"지상 4층 골조"},{"id":"A1040-02","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 1구역 보","zone":"1구역 보","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":59.2,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":5,"cdAfter":4,"impact":0.3,"targetRound":2,"r":{"base":{"es":20855,"ef":20860,"cd":5,"esLabel":"02/06","efLabel":"02/11"},"r1":{"es":20855,"ef":20860,"cd":5,"esLabel":"02/06","efLabel":"02/11"},"r2":{"es":20845,"ef":20849,"cd":4,"esLabel":"01/27","efLabel":"01/31"}},"parentName":"지상 4층 골조"},{"id":"A1040-03","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 1구역 슬래브","zone":"1구역 슬래브","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":55.6,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":4,"cdAfter":4,"impact":0.3,"targetRound":2,"r":{"base":{"es":20860,"ef":20864,"cd":4,"esLabel":"02/11","efLabel":"02/15"},"r1":{"es":20860,"ef":20864,"cd":4,"esLabel":"02/11","efLabel":"02/15"},"r2":{"es":20849,"ef":20853,"cd":4,"esLabel":"01/31","efLabel":"02/04"}},"parentName":"지상 4층 골조"},{"id":"A1040-04","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 2구역 기둥","zone":"2구역 기둥","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":54.6,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":4,"cdAfter":3,"impact":0.3,"targetRound":2,"r":{"base":{"es":20864,"ef":20868,"cd":4,"esLabel":"02/15","efLabel":"02/19"},"r1":{"es":20864,"ef":20868,"cd":4,"esLabel":"02/15","efLabel":"02/19"},"r2":{"es":20853,"ef":20856,"cd":3,"esLabel":"02/04","efLabel":"02/07"}},"parentName":"지상 4층 골조"},{"id":"A1040-05","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 2구역 보","zone":"2구역 보","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":51.0,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":4,"cdAfter":3,"impact":0.3,"targetRound":2,"r":{"base":{"es":20868,"ef":20872,"cd":4,"esLabel":"02/19","efLabel":"02/23"},"r1":{"es":20868,"ef":20872,"cd":4,"esLabel":"02/19","efLabel":"02/23"},"r2":{"es":20856,"ef":20859,"cd":3,"esLabel":"02/07","efLabel":"02/10"}},"parentName":"지상 4층 골조"},{"id":"A1040-06","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 2구역 슬래브","zone":"2구역 슬래브","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":50.1,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":4,"cdAfter":3,"impact":0.3,"targetRound":2,"r":{"base":{"es":20872,"ef":20876,"cd":4,"esLabel":"02/23","efLabel":"02/27"},"r1":{"es":20872,"ef":20876,"cd":4,"esLabel":"02/23","efLabel":"02/27"},"r2":{"es":20859,"ef":20862,"cd":3,"esLabel":"02/10","efLabel":"02/13"}},"parentName":"지상 4층 골조"},{"id":"A1040-07","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 3구역 기둥","zone":"3구역 기둥","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":46.5,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":4,"cdAfter":3,"impact":0.2,"targetRound":2,"r":{"base":{"es":20876,"ef":20880,"cd":4,"esLabel":"02/27","efLabel":"03/03"},"r1":{"es":20876,"ef":20880,"cd":4,"esLabel":"02/27","efLabel":"03/03"},"r2":{"es":20862,"ef":20865,"cd":3,"esLabel":"02/13","efLabel":"02/16"}},"parentName":"지상 4층 골조"},{"id":"A1040-08","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 3구역 보","zone":"3구역 보","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":45.5,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":4,"cdAfter":3,"impact":0.2,"targetRound":2,"r":{"base":{"es":20880,"ef":20884,"cd":4,"esLabel":"03/03","efLabel":"03/07"},"r1":{"es":20880,"ef":20884,"cd":4,"esLabel":"03/03","efLabel":"03/07"},"r2":{"es":20865,"ef":20868,"cd":3,"esLabel":"02/16","efLabel":"02/19"}},"parentName":"지상 4층 골조"},{"id":"A1040-09","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 3구역 슬래브","zone":"3구역 슬래브","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":41.9,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":3,"cdAfter":3,"impact":0.2,"targetRound":2,"r":{"base":{"es":20884,"ef":20887,"cd":3,"esLabel":"03/07","efLabel":"03/10"},"r1":{"es":20884,"ef":20887,"cd":3,"esLabel":"03/07","efLabel":"03/10"},"r2":{"es":20868,"ef":20871,"cd":3,"esLabel":"02/19","efLabel":"02/22"}},"parentName":"지상 4층 골조"},{"id":"A1040-10","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 4구역 기둥","zone":"4구역 기둥","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":41.0,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":3,"cdAfter":3,"impact":0.2,"targetRound":2,"r":{"base":{"es":20887,"ef":20890,"cd":3,"esLabel":"03/10","efLabel":"03/13"},"r1":{"es":20887,"ef":20890,"cd":3,"esLabel":"03/10","efLabel":"03/13"},"r2":{"es":20871,"ef":20874,"cd":3,"esLabel":"02/22","efLabel":"02/25"}},"parentName":"지상 4층 골조"},{"id":"A1040-11","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 4구역 보","zone":"4구역 보","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":37.3,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":3,"cdAfter":2,"impact":0.2,"targetRound":2,"r":{"base":{"es":20890,"ef":20893,"cd":3,"esLabel":"03/13","efLabel":"03/16"},"r1":{"es":20890,"ef":20893,"cd":3,"esLabel":"03/13","efLabel":"03/16"},"r2":{"es":20874,"ef":20876,"cd":2,"esLabel":"02/25","efLabel":"02/27"}},"parentName":"지상 4층 골조"},{"id":"A1040-12","gid":"g2","parent":"A1040","name":"지상 4층 골조 · 4구역 슬래브","zone":"4구역 슬래브","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m³","qty":35.5,"qtyBefore":12.56,"qtyAfter":15.7,"cdBefore":3,"cdAfter":2,"impact":0.2,"targetRound":2,"r":{"base":{"es":20893,"ef":20896,"cd":3,"esLabel":"03/16","efLabel":"03/19"},"r1":{"es":20893,"ef":20896,"cd":3,"esLabel":"03/16","efLabel":"03/19"},"r2":{"es":20876,"ef":20878,"cd":2,"esLabel":"02/27","efLabel":"03/01"}},"parentName":"지상 4층 골조"},{"id":"A1041-01","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 1구역 기둥","zone":"1구역 기둥","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":56.0,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":4,"cdAfter":4,"impact":0.0,"targetRound":null,"r":{"base":{"es":20896,"ef":20900,"cd":4,"esLabel":"03/19","efLabel":"03/23"},"r1":{"es":20896,"ef":20900,"cd":4,"esLabel":"03/19","efLabel":"03/23"},"r2":{"es":20878,"ef":20882,"cd":4,"esLabel":"03/01","efLabel":"03/05"}},"parentName":"지상 5층 골조"},{"id":"A1041-02","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 1구역 보","zone":"1구역 보","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":52.0,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":4,"cdAfter":4,"impact":0.0,"targetRound":null,"r":{"base":{"es":20900,"ef":20904,"cd":4,"esLabel":"03/23","efLabel":"03/27"},"r1":{"es":20900,"ef":20904,"cd":4,"esLabel":"03/23","efLabel":"03/27"},"r2":{"es":20882,"ef":20886,"cd":4,"esLabel":"03/05","efLabel":"03/09"}},"parentName":"지상 5층 골조"},{"id":"A1041-03","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 1구역 슬래브","zone":"1구역 슬래브","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":48.8,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":4,"cdAfter":4,"impact":0.0,"targetRound":null,"r":{"base":{"es":20904,"ef":20908,"cd":4,"esLabel":"03/27","efLabel":"03/31"},"r1":{"es":20904,"ef":20908,"cd":4,"esLabel":"03/27","efLabel":"03/31"},"r2":{"es":20886,"ef":20890,"cd":4,"esLabel":"03/09","efLabel":"03/13"}},"parentName":"지상 5층 골조"},{"id":"A1041-04","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 2구역 기둥","zone":"2구역 기둥","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":48.0,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":4,"cdAfter":4,"impact":0.0,"targetRound":null,"r":{"base":{"es":20908,"ef":20912,"cd":4,"esLabel":"03/31","efLabel":"04/04"},"r1":{"es":20908,"ef":20912,"cd":4,"esLabel":"03/31","efLabel":"04/04"},"r2":{"es":20890,"ef":20894,"cd":4,"esLabel":"03/13","efLabel":"03/17"}},"parentName":"지상 5층 골조"},{"id":"A1041-05","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 2구역 보","zone":"2구역 보","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":44.8,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":4,"cdAfter":4,"impact":0.0,"targetRound":null,"r":{"base":{"es":20912,"ef":20916,"cd":4,"esLabel":"04/04","efLabel":"04/08"},"r1":{"es":20912,"ef":20916,"cd":4,"esLabel":"04/04","efLabel":"04/08"},"r2":{"es":20894,"ef":20898,"cd":4,"esLabel":"03/17","efLabel":"03/21"}},"parentName":"지상 5층 골조"},{"id":"A1041-06","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 2구역 슬래브","zone":"2구역 슬래브","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":44.0,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":4,"cdAfter":4,"impact":0.0,"targetRound":null,"r":{"base":{"es":20916,"ef":20920,"cd":4,"esLabel":"04/08","efLabel":"04/12"},"r1":{"es":20916,"ef":20920,"cd":4,"esLabel":"04/08","efLabel":"04/12"},"r2":{"es":20898,"ef":20902,"cd":4,"esLabel":"03/21","efLabel":"03/25"}},"parentName":"지상 5층 골조"},{"id":"A1041-07","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 3구역 기둥","zone":"3구역 기둥","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":40.8,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":3,"cdAfter":3,"impact":0.0,"targetRound":null,"r":{"base":{"es":20920,"ef":20923,"cd":3,"esLabel":"04/12","efLabel":"04/15"},"r1":{"es":20920,"ef":20923,"cd":3,"esLabel":"04/12","efLabel":"04/15"},"r2":{"es":20902,"ef":20905,"cd":3,"esLabel":"03/25","efLabel":"03/28"}},"parentName":"지상 5층 골조"},{"id":"A1041-08","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 3구역 보","zone":"3구역 보","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":40.0,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":3,"cdAfter":3,"impact":0.0,"targetRound":null,"r":{"base":{"es":20923,"ef":20926,"cd":3,"esLabel":"04/15","efLabel":"04/18"},"r1":{"es":20923,"ef":20926,"cd":3,"esLabel":"04/15","efLabel":"04/18"},"r2":{"es":20905,"ef":20908,"cd":3,"esLabel":"03/28","efLabel":"03/31"}},"parentName":"지상 5층 골조"},{"id":"A1041-09","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 3구역 슬래브","zone":"3구역 슬래브","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":36.8,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":3,"cdAfter":3,"impact":0.0,"targetRound":null,"r":{"base":{"es":20926,"ef":20929,"cd":3,"esLabel":"04/18","efLabel":"04/21"},"r1":{"es":20926,"ef":20929,"cd":3,"esLabel":"04/18","efLabel":"04/21"},"r2":{"es":20908,"ef":20911,"cd":3,"esLabel":"03/31","efLabel":"04/03"}},"parentName":"지상 5층 골조"},{"id":"A1041-10","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 4구역 기둥","zone":"4구역 기둥","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":36.0,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":3,"cdAfter":3,"impact":0.0,"targetRound":null,"r":{"base":{"es":20929,"ef":20932,"cd":3,"esLabel":"04/21","efLabel":"04/24"},"r1":{"es":20929,"ef":20932,"cd":3,"esLabel":"04/21","efLabel":"04/24"},"r2":{"es":20911,"ef":20914,"cd":3,"esLabel":"04/03","efLabel":"04/06"}},"parentName":"지상 5층 골조"},{"id":"A1041-11","gid":"g3","parent":"A1041","name":"지상 5층 골조 · 4구역 보","zone":"4구역 보","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":32.8,"qtyBefore":12.31,"qtyAfter":12.31,"cdBefore":3,"cdAfter":3,"impact":0.0,"targetRound":null,"r":{"base":{"es":20932,"ef":20935,"cd":3,"esLabel":"04/24","efLabel":"04/27"},"r1":{"es":20932,"ef":20935,"cd":3,"esLabel":"04/24","efLabel":"04/27"},"r2":{"es":20914,"ef":20917,"cd":3,"esLabel":"04/06","efLabel":"04/09"}},"parentName":"지상 5층 골조"},{"id":"A1042-01","gid":"g3","parent":"A1042","name":"지상 5층 코어 벽체 · 코어 1구간 철근","zone":"코어 1구간 철근","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":60.5,"qtyBefore":8.44,"qtyAfter":8.44,"cdBefore":7,"cdAfter":7,"impact":0.0,"targetRound":null,"r":{"base":{"es":20903,"ef":20910,"cd":7,"esLabel":"03/26","efLabel":"04/02"},"r1":{"es":20903,"ef":20910,"cd":7,"esLabel":"03/26","efLabel":"04/02"},"r2":{"es":20885,"ef":20892,"cd":7,"esLabel":"03/08","efLabel":"03/15"}},"parentName":"지상 5층 코어 벽체"},{"id":"A1042-02","gid":"g3","parent":"A1042","name":"지상 5층 코어 벽체 · 코어 1구간 거푸집","zone":"코어 1구간 거푸집","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":56.3,"qtyBefore":8.44,"qtyAfter":8.44,"cdBefore":7,"cdAfter":7,"impact":0.0,"targetRound":null,"r":{"base":{"es":20910,"ef":20917,"cd":7,"esLabel":"04/02","efLabel":"04/09"},"r1":{"es":20910,"ef":20917,"cd":7,"esLabel":"04/02","efLabel":"04/09"},"r2":{"es":20892,"ef":20899,"cd":7,"esLabel":"03/15","efLabel":"03/22"}},"parentName":"지상 5층 코어 벽체"},{"id":"A1042-03","gid":"g3","parent":"A1042","name":"지상 5층 코어 벽체 · 코어 1구간 타설","zone":"코어 1구간 타설","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":52.8,"qtyBefore":8.44,"qtyAfter":8.44,"cdBefore":6,"cdAfter":6,"impact":0.0,"targetRound":null,"r":{"base":{"es":20917,"ef":20923,"cd":6,"esLabel":"04/09","efLabel":"04/15"},"r1":{"es":20917,"ef":20923,"cd":6,"esLabel":"04/09","efLabel":"04/15"},"r2":{"es":20899,"ef":20905,"cd":6,"esLabel":"03/22","efLabel":"03/28"}},"parentName":"지상 5층 코어 벽체"},{"id":"A1042-04","gid":"g3","parent":"A1042","name":"지상 5층 코어 벽체 · 코어 2구간 철근·타설","zone":"코어 2구간 철근·타설","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":51.9,"qtyBefore":8.44,"qtyAfter":8.44,"cdBefore":6,"cdAfter":6,"impact":0.0,"targetRound":null,"r":{"base":{"es":20923,"ef":20929,"cd":6,"esLabel":"04/15","efLabel":"04/21"},"r1":{"es":20923,"ef":20929,"cd":6,"esLabel":"04/15","efLabel":"04/21"},"r2":{"es":20905,"ef":20911,"cd":6,"esLabel":"03/28","efLabel":"04/03"}},"parentName":"지상 5층 코어 벽체"},{"id":"A1042-05","gid":"g3","parent":"A1042","name":"지상 5층 코어 벽체 · 코어 2구간 마감","zone":"코어 2구간 마감","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m³","qty":48.5,"qtyBefore":8.44,"qtyAfter":8.44,"cdBefore":6,"cdAfter":6,"impact":0.0,"targetRound":null,"r":{"base":{"es":20929,"ef":20935,"cd":6,"esLabel":"04/21","efLabel":"04/27"},"r1":{"es":20929,"ef":20935,"cd":6,"esLabel":"04/21","efLabel":"04/27"},"r2":{"es":20911,"ef":20917,"cd":6,"esLabel":"04/03","efLabel":"04/09"}},"parentName":"지상 5층 코어 벽체"},{"id":"A1052-01","gid":"g4","parent":"A1052","name":"지붕 층 골조 · 지붕 1구역 철골","zone":"지붕 1구역 철골","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m²","qty":71.8,"qtyBefore":12.8,"qtyAfter":12.8,"cdBefore":6,"cdAfter":6,"impact":0.0,"targetRound":null,"r":{"base":{"es":20910,"ef":20916,"cd":6,"esLabel":"04/02","efLabel":"04/08"},"r1":{"es":20910,"ef":20916,"cd":6,"esLabel":"04/02","efLabel":"04/08"},"r2":{"es":20892,"ef":20898,"cd":6,"esLabel":"03/15","efLabel":"03/21"}},"parentName":"지붕 층 골조"},{"id":"A1052-02","gid":"g4","parent":"A1052","name":"지붕 층 골조 · 지붕 2구역 철골","zone":"지붕 2구역 철골","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m²","qty":66.7,"qtyBefore":12.8,"qtyAfter":12.8,"cdBefore":5,"cdAfter":5,"impact":0.0,"targetRound":null,"r":{"base":{"es":20916,"ef":20921,"cd":5,"esLabel":"04/08","efLabel":"04/13"},"r1":{"es":20916,"ef":20921,"cd":5,"esLabel":"04/08","efLabel":"04/13"},"r2":{"es":20898,"ef":20903,"cd":5,"esLabel":"03/21","efLabel":"03/26"}},"parentName":"지붕 층 골조"},{"id":"A1052-03","gid":"g4","parent":"A1052","name":"지붕 층 골조 · 지붕 1구역 데크","zone":"지붕 1구역 데크","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m²","qty":62.6,"qtyBefore":12.8,"qtyAfter":12.8,"cdBefore":5,"cdAfter":5,"impact":0.0,"targetRound":null,"r":{"base":{"es":20921,"ef":20926,"cd":5,"esLabel":"04/13","efLabel":"04/18"},"r1":{"es":20921,"ef":20926,"cd":5,"esLabel":"04/13","efLabel":"04/18"},"r2":{"es":20903,"ef":20908,"cd":5,"esLabel":"03/26","efLabel":"03/31"}},"parentName":"지붕 층 골조"},{"id":"A1052-04","gid":"g4","parent":"A1052","name":"지붕 층 골조 · 지붕 2구역 데크","zone":"지붕 2구역 데크","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m²","qty":61.5,"qtyBefore":12.8,"qtyAfter":12.8,"cdBefore":5,"cdAfter":5,"impact":0.0,"targetRound":null,"r":{"base":{"es":20926,"ef":20931,"cd":5,"esLabel":"04/18","efLabel":"04/23"},"r1":{"es":20926,"ef":20931,"cd":5,"esLabel":"04/18","efLabel":"04/23"},"r2":{"es":20908,"ef":20913,"cd":5,"esLabel":"03/31","efLabel":"04/05"}},"parentName":"지붕 층 골조"},{"id":"A1052-05","gid":"g4","parent":"A1052","name":"지붕 층 골조 · 지붕 처마·마무리","zone":"지붕 처마·마무리","cat":"near","status":"ns","statusLabel":"착수 전","uom":"m²","qty":57.4,"qtyBefore":12.8,"qtyAfter":12.8,"cdBefore":4,"cdAfter":4,"impact":0.0,"targetRound":null,"r":{"base":{"es":20931,"ef":20935,"cd":4,"esLabel":"04/23","efLabel":"04/27"},"r1":{"es":20931,"ef":20935,"cd":4,"esLabel":"04/23","efLabel":"04/27"},"r2":{"es":20913,"ef":20917,"cd":4,"esLabel":"04/05","efLabel":"04/09"}},"parentName":"지붕 층 골조"},{"id":"A1095-01","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지하 1층","zone":"지하 1층","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":88.1,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":7,"cdAfter":5,"impact":0.7,"targetRound":1,"r":{"base":{"es":20805,"ef":20812,"cd":7,"esLabel":"12/18","efLabel":"12/25"},"r1":{"es":20805,"ef":20810,"cd":5,"esLabel":"12/18","efLabel":"12/23"},"r2":{"es":20805,"ef":20810,"cd":5,"esLabel":"12/18","efLabel":"12/23"}},"parentName":"내부 경량벽체"},{"id":"A1095-02","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 1층 A구역","zone":"지상 1층 A구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":81.8,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":6,"cdAfter":5,"impact":0.6,"targetRound":1,"r":{"base":{"es":20812,"ef":20818,"cd":6,"esLabel":"12/25","efLabel":"12/31"},"r1":{"es":20810,"ef":20815,"cd":5,"esLabel":"12/23","efLabel":"12/28"},"r2":{"es":20810,"ef":20815,"cd":5,"esLabel":"12/23","efLabel":"12/28"}},"parentName":"내부 경량벽체"},{"id":"A1095-03","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 1층 B구역","zone":"지상 1층 B구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":76.8,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":5,"cdAfter":4,"impact":0.5,"targetRound":1,"r":{"base":{"es":20818,"ef":20823,"cd":5,"esLabel":"12/31","efLabel":"01/05"},"r1":{"es":20815,"ef":20819,"cd":4,"esLabel":"12/28","efLabel":"01/01"},"r2":{"es":20815,"ef":20819,"cd":4,"esLabel":"12/28","efLabel":"01/01"}},"parentName":"내부 경량벽체"},{"id":"A1095-04","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 2층 A구역","zone":"지상 2층 A구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":75.5,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":5,"cdAfter":4,"impact":0.5,"targetRound":1,"r":{"base":{"es":20823,"ef":20828,"cd":5,"esLabel":"01/05","efLabel":"01/10"},"r1":{"es":20819,"ef":20823,"cd":4,"esLabel":"01/01","efLabel":"01/05"},"r2":{"es":20819,"ef":20823,"cd":4,"esLabel":"01/01","efLabel":"01/05"}},"parentName":"내부 경량벽체"},{"id":"A1095-05","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 2층 B구역","zone":"지상 2층 B구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":70.5,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":5,"cdAfter":4,"impact":0.5,"targetRound":1,"r":{"base":{"es":20828,"ef":20833,"cd":5,"esLabel":"01/10","efLabel":"01/15"},"r1":{"es":20823,"ef":20827,"cd":4,"esLabel":"01/05","efLabel":"01/09"},"r2":{"es":20823,"ef":20827,"cd":4,"esLabel":"01/05","efLabel":"01/09"}},"parentName":"내부 경량벽체"},{"id":"A1095-06","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 3층 A구역","zone":"지상 3층 A구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":69.2,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":5,"cdAfter":4,"impact":0.5,"targetRound":1,"r":{"base":{"es":20833,"ef":20838,"cd":5,"esLabel":"01/15","efLabel":"01/20"},"r1":{"es":20827,"ef":20831,"cd":4,"esLabel":"01/09","efLabel":"01/13"},"r2":{"es":20827,"ef":20831,"cd":4,"esLabel":"01/09","efLabel":"01/13"}},"parentName":"내부 경량벽체"},{"id":"A1095-07","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 3층 B구역","zone":"지상 3층 B구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":64.2,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":5,"cdAfter":4,"impact":0.5,"targetRound":1,"r":{"base":{"es":20838,"ef":20843,"cd":5,"esLabel":"01/20","efLabel":"01/25"},"r1":{"es":20831,"ef":20835,"cd":4,"esLabel":"01/13","efLabel":"01/17"},"r2":{"es":20831,"ef":20835,"cd":4,"esLabel":"01/13","efLabel":"01/17"}},"parentName":"내부 경량벽체"},{"id":"A1095-08","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 4층 A구역","zone":"지상 4층 A구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":62.9,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":4,"cdAfter":4,"impact":0.4,"targetRound":1,"r":{"base":{"es":20843,"ef":20847,"cd":4,"esLabel":"01/25","efLabel":"01/29"},"r1":{"es":20835,"ef":20839,"cd":4,"esLabel":"01/17","efLabel":"01/21"},"r2":{"es":20835,"ef":20839,"cd":4,"esLabel":"01/17","efLabel":"01/21"}},"parentName":"내부 경량벽체"},{"id":"A1095-09","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 4층 B구역","zone":"지상 4층 B구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":57.9,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":4,"cdAfter":3,"impact":0.4,"targetRound":1,"r":{"base":{"es":20847,"ef":20851,"cd":4,"esLabel":"01/29","efLabel":"02/02"},"r1":{"es":20839,"ef":20842,"cd":3,"esLabel":"01/21","efLabel":"01/24"},"r2":{"es":20839,"ef":20842,"cd":3,"esLabel":"01/21","efLabel":"01/24"}},"parentName":"내부 경량벽체"},{"id":"A1095-10","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 5층 A구역","zone":"지상 5층 A구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":56.6,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":4,"cdAfter":3,"impact":0.4,"targetRound":1,"r":{"base":{"es":20851,"ef":20855,"cd":4,"esLabel":"02/02","efLabel":"02/06"},"r1":{"es":20842,"ef":20845,"cd":3,"esLabel":"01/24","efLabel":"01/27"},"r2":{"es":20842,"ef":20845,"cd":3,"esLabel":"01/24","efLabel":"01/27"}},"parentName":"내부 경량벽체"},{"id":"A1095-11","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지상 5층 B구역","zone":"지상 5층 B구역","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":51.6,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":4,"cdAfter":3,"impact":0.4,"targetRound":1,"r":{"base":{"es":20855,"ef":20859,"cd":4,"esLabel":"02/06","efLabel":"02/10"},"r1":{"es":20845,"ef":20848,"cd":3,"esLabel":"01/27","efLabel":"01/30"},"r2":{"es":20845,"ef":20848,"cd":3,"esLabel":"01/27","efLabel":"01/30"}},"parentName":"내부 경량벽체"},{"id":"A1095-12","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 코어실","zone":"코어실","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":49.1,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":3,"cdAfter":3,"impact":0.3,"targetRound":1,"r":{"base":{"es":20859,"ef":20862,"cd":3,"esLabel":"02/10","efLabel":"02/13"},"r1":{"es":20848,"ef":20851,"cd":3,"esLabel":"01/30","efLabel":"02/02"},"r2":{"es":20848,"ef":20851,"cd":3,"esLabel":"01/30","efLabel":"02/02"}},"parentName":"내부 경량벽체"},{"id":"A1095-13","gid":"g5","parent":"A1095","name":"내부 경량벽체 · 지붕 층","zone":"지붕 층","cat":"cut","status":"ing","statusLabel":"진행 중","uom":"m²","qty":42.8,"qtyBefore":14.14,"qtyAfter":17.67,"cdBefore":3,"cdAfter":2,"impact":0.3,"targetRound":1,"r":{"base":{"es":20862,"ef":20865,"cd":3,"esLabel":"02/13","efLabel":"02/16"},"r1":{"es":20851,"ef":20853,"cd":2,"esLabel":"02/02","efLabel":"02/04"},"r2":{"es":20851,"ef":20853,"cd":2,"esLabel":"02/02","efLabel":"02/04"}},"parentName":"내부 경량벽체"},{"id":"A1098-01","gid":"g6","parent":"A1098","name":"시운전·통합시험 · 전기 계통 시험","zone":"전기 계통 시험","cat":"warn","status":"warn","statusLabel":"역전 경고","uom":"%","qty":40.2,"qtyBefore":4.5,"qtyAfter":4.5,"cdBefore":9,"cdAfter":9,"impact":0.0,"targetRound":null,"r":{"base":{"es":20818,"ef":20827,"cd":9,"esLabel":"12/31","efLabel":"01/09"},"r1":{"es":20806,"ef":20815,"cd":9,"esLabel":"12/19","efLabel":"12/28"},"r2":{"es":20806,"ef":20815,"cd":9,"esLabel":"12/19","efLabel":"12/28"}},"parentName":"시운전·통합시험"},{"id":"A1098-02","gid":"g6","parent":"A1098","name":"시운전·통합시험 · 기계 계통 시험","zone":"기계 계통 시험","cat":"warn","status":"warn","statusLabel":"역전 경고","uom":"%","qty":37.4,"qtyBefore":4.5,"qtyAfter":4.5,"cdBefore":8,"cdAfter":8,"impact":0.0,"targetRound":null,"r":{"base":{"es":20827,"ef":20835,"cd":8,"esLabel":"01/09","efLabel":"01/17"},"r1":{"es":20815,"ef":20823,"cd":8,"esLabel":"12/28","efLabel":"01/05"},"r2":{"es":20815,"ef":20823,"cd":8,"esLabel":"12/28","efLabel":"01/05"}},"parentName":"시운전·통합시험"},{"id":"A1098-03","gid":"g6","parent":"A1098","name":"시운전·통합시험 · 공조·덕트 시험","zone":"공조·덕트 시험","cat":"warn","status":"warn","statusLabel":"역전 경고","uom":"%","qty":35.1,"qtyBefore":4.5,"qtyAfter":4.5,"cdBefore":8,"cdAfter":8,"impact":0.0,"targetRound":null,"r":{"base":{"es":20835,"ef":20843,"cd":8,"esLabel":"01/17","efLabel":"01/25"},"r1":{"es":20823,"ef":20831,"cd":8,"esLabel":"01/05","efLabel":"01/13"},"r2":{"es":20823,"ef":20831,"cd":8,"esLabel":"01/05","efLabel":"01/13"}},"parentName":"시운전·통합시험"},{"id":"A1098-04","gid":"g6","parent":"A1098","name":"시운전·통합시험 · 소방 연동 시험","zone":"소방 연동 시험","cat":"warn","status":"warn","statusLabel":"역전 경고","uom":"%","qty":34.5,"qtyBefore":4.5,"qtyAfter":4.5,"cdBefore":8,"cdAfter":8,"impact":0.0,"targetRound":null,"r":{"base":{"es":20843,"ef":20851,"cd":8,"esLabel":"01/25","efLabel":"02/02"},"r1":{"es":20831,"ef":20839,"cd":8,"esLabel":"01/13","efLabel":"01/21"},"r2":{"es":20831,"ef":20839,"cd":8,"esLabel":"01/13","efLabel":"01/21"}},"parentName":"시운전·통합시험"},{"id":"A1098-05","gid":"g6","parent":"A1098","name":"시운전·통합시험 · 통합 시나리오 시험","zone":"통합 시나리오 시험","cat":"warn","status":"warn","statusLabel":"역전 경고","uom":"%","qty":32.2,"qtyBefore":4.5,"qtyAfter":4.5,"cdBefore":7,"cdAfter":7,"impact":0.0,"targetRound":null,"r":{"base":{"es":20851,"ef":20858,"cd":7,"esLabel":"02/02","efLabel":"02/09"},"r1":{"es":20839,"ef":20846,"cd":7,"esLabel":"01/21","efLabel":"01/28"},"r2":{"es":20839,"ef":20846,"cd":7,"esLabel":"01/21","efLabel":"01/28"}},"parentName":"시운전·통합시험"},{"id":"A1098-06","gid":"g6","parent":"A1098","name":"시운전·통합시험 · 재시험·인수","zone":"재시험·인수","cat":"warn","status":"warn","statusLabel":"역전 경고","uom":"%","qty":31.6,"qtyBefore":4.5,"qtyAfter":4.5,"cdBefore":7,"cdAfter":7,"impact":0.0,"targetRound":null,"r":{"base":{"es":20858,"ef":20865,"cd":7,"esLabel":"02/09","efLabel":"02/16"},"r1":{"es":20846,"ef":20853,"cd":7,"esLabel":"01/28","efLabel":"02/04"},"r2":{"es":20846,"ef":20853,"cd":7,"esLabel":"01/28","efLabel":"02/04"}},"parentName":"시운전·통합시험"},{"id":"A1100-01","gid":"g7","parent":"A1100","name":"준공 도서·인허가 · 준공 도면 정리","zone":"준공 도면 정리","cat":"fixed","status":"fixed","statusLabel":"법정 고정","uom":"%","qty":67.3,"qtyBefore":2.44,"qtyAfter":2.44,"cdBefore":27,"cdAfter":27,"impact":0.0,"targetRound":null,"r":{"base":{"es":20818,"ef":20845,"cd":27,"esLabel":"12/31","efLabel":"01/27"},"r1":{"es":20806,"ef":20833,"cd":27,"esLabel":"12/19","efLabel":"01/15"},"r2":{"es":20806,"ef":20833,"cd":27,"esLabel":"12/19","efLabel":"01/15"}},"parentName":"준공 도서·인허가"},{"id":"A1100-02","gid":"g7","parent":"A1100","name":"준공 도서·인허가 · 시공 상세·품질 도서","zone":"시공 상세·품질 도서","cat":"fixed","status":"fixed","statusLabel":"법정 고정","uom":"%","qty":62.5,"qtyBefore":2.44,"qtyAfter":2.44,"cdBefore":26,"cdAfter":26,"impact":0.0,"targetRound":null,"r":{"base":{"es":20845,"ef":20871,"cd":26,"esLabel":"01/27","efLabel":"02/22"},"r1":{"es":20833,"ef":20859,"cd":26,"esLabel":"01/15","efLabel":"02/10"},"r2":{"es":20833,"ef":20859,"cd":26,"esLabel":"01/15","efLabel":"02/10"}},"parentName":"준공 도서·인허가"},{"id":"A1100-03","gid":"g7","parent":"A1100","name":"준공 도서·인허가 · 사용승인 신청","zone":"사용승인 신청","cat":"fixed","status":"fixed","statusLabel":"법정 고정","uom":"%","qty":58.7,"qtyBefore":2.44,"qtyAfter":2.44,"cdBefore":24,"cdAfter":24,"impact":0.0,"targetRound":null,"r":{"base":{"es":20871,"ef":20895,"cd":24,"esLabel":"02/22","efLabel":"03/18"},"r1":{"es":20859,"ef":20883,"cd":24,"esLabel":"02/10","efLabel":"03/06"},"r2":{"es":20859,"ef":20883,"cd":24,"esLabel":"02/10","efLabel":"03/06"}},"parentName":"준공 도서·인허가"},{"id":"A1100-04","gid":"g7","parent":"A1100","name":"준공 도서·인허가 · 관계 기관 협의","zone":"관계 기관 협의","cat":"fixed","status":"fixed","statusLabel":"법정 고정","uom":"%","qty":57.7,"qtyBefore":2.44,"qtyAfter":2.44,"cdBefore":24,"cdAfter":24,"impact":0.0,"targetRound":null,"r":{"base":{"es":20895,"ef":20919,"cd":24,"esLabel":"03/18","efLabel":"04/11"},"r1":{"es":20883,"ef":20907,"cd":24,"esLabel":"03/06","efLabel":"03/30"},"r2":{"es":20883,"ef":20907,"cd":24,"esLabel":"03/06","efLabel":"03/30"}},"parentName":"준공 도서·인허가"},{"id":"A1100-05","gid":"g7","parent":"A1100","name":"준공 도서·인허가 · 현장 점검·보완","zone":"현장 점검·보완","cat":"fixed","status":"fixed","statusLabel":"법정 고정","uom":"%","qty":53.8,"qtyBefore":2.44,"qtyAfter":2.44,"cdBefore":22,"cdAfter":22,"impact":0.0,"targetRound":null,"r":{"base":{"es":20919,"ef":20941,"cd":22,"esLabel":"04/11","efLabel":"05/03"},"r1":{"es":20907,"ef":20929,"cd":22,"esLabel":"03/30","efLabel":"04/21"},"r2":{"es":20907,"ef":20929,"cd":22,"esLabel":"03/30","efLabel":"04/21"}},"parentName":"준공 도서·인허가"},{"id":"M21","gid":"g7","parent":"M21","name":"준공 마일스톤","zone":"준공","cat":"fixed","status":"ms","statusLabel":"마일스톤","uom":"","qty":0,"qtyBefore":0,"qtyAfter":0,"cdBefore":0,"cdAfter":0,"impact":0.0,"targetRound":null,"r":{"base":{"es":20941,"ef":20941,"cd":0,"esLabel":"05/03","efLabel":"05/03"},"r1":{"es":20929,"ef":20929,"cd":0,"esLabel":"04/21","efLabel":"04/21"},"r2":{"es":20929,"ef":20929,"cd":0,"esLabel":"04/21","efLabel":"04/21"}},"parentName":"준공"}],"top10":{"items":[{"id":"A1095-01","name":"내부 경량벽체 · 지하 1층","gid":"g5","impact":0.7,"cat":"cut","zone":"지하 1층"},{"id":"A1095-02","name":"내부 경량벽체 · 지상 1층 A구역","gid":"g5","impact":0.6,"cat":"cut","zone":"지상 1층 A구역"},{"id":"A1095-03","name":"내부 경량벽체 · 지상 1층 B구역","gid":"g5","impact":0.5,"cat":"cut","zone":"지상 1층 B구역"},{"id":"A1095-04","name":"내부 경량벽체 · 지상 2층 A구역","gid":"g5","impact":0.5,"cat":"cut","zone":"지상 2층 A구역"},{"id":"A1095-05","name":"내부 경량벽체 · 지상 2층 B구역","gid":"g5","impact":0.5,"cat":"cut","zone":"지상 2층 B구역"},{"id":"A1095-06","name":"내부 경량벽체 · 지상 3층 A구역","gid":"g5","impact":0.5,"cat":"cut","zone":"지상 3층 A구역"},{"id":"A1095-07","name":"내부 경량벽체 · 지상 3층 B구역","gid":"g5","impact":0.5,"cat":"cut","zone":"지상 3층 B구역"},{"id":"A1095-08","name":"내부 경량벽체 · 지상 4층 A구역","gid":"g5","impact":0.4,"cat":"cut","zone":"지상 4층 A구역"},{"id":"A1095-09","name":"내부 경량벽체 · 지상 4층 B구역","gid":"g5","impact":0.4,"cat":"cut","zone":"지상 4층 B구역"},{"id":"A1095-10","name":"내부 경량벽체 · 지상 5층 A구역","gid":"g5","impact":0.4,"cat":"cut","zone":"지상 5층 A구역"}],"topSum":5.0,"restCount":60,"restSum":7.0,"total":12.0,"error":0.0},"top9":{"items":[{"id":"A1095","name":"내부 경량벽체","impact":6.0,"role":"cp"},{"id":"A1039","name":"지상 3층 골조","impact":3.0,"role":"near"},{"id":"A1040","name":"지상 4층 골조","impact":3.0,"role":"near"},{"id":"A1098","name":"시운전·통합시험","impact":0.0,"role":"cp"},{"id":"A1100","name":"준공 도서·인허가","impact":0.0,"role":"fixed"},{"id":"A1041","name":"지상 5층 골조","impact":0.0,"role":"near"},{"id":"A1042","name":"지상 5층 코어 벽체","impact":0.0,"role":"near"},{"id":"A1052","name":"지붕 층 골조","impact":0.0,"role":"near"},{"id":"M21","name":"준공","impact":0.0,"role":"milestone"}],"sum":12.0,"total":12.0,"error":0.0},"crosscheck":{"v1711":{"targets":["A1039","A1040"],"mult":1.25,"rows":[{"id":"A1039","name":"지상 3층 골조","uom":"m³","rem":552.0,"qtyBefore":12.35,"qtyAfter":15.44,"qtyPlan":17.97,"cdBefore":45,"cdAfter":36,"mult":1.25,"status":"ing"},{"id":"A1040","name":"지상 4층 골조","uom":"m³","rem":582.0,"qtyBefore":12.56,"qtyAfter":15.7,"qtyPlan":17.37,"cdBefore":46,"cdAfter":37,"mult":1.25,"status":"ing"}],"finishLabel":"04/21","finish":"2027-04-21","delta":-12,"remaining":26,"cp":["A1095","A1098","A1100"],"cpLabel":"A1095 → A1098 → A1100","path":[{"id":"A1039","name":"지상 3층 골조","status":"ing","esLabel":"12/18","efLabel":"01/23","es":20805,"ef":20841,"cd":36,"isTarget":true,"onCP":false},{"id":"A1040","name":"지상 4층 골조","status":"ing","esLabel":"01/23","efLabel":"03/01","es":20841,"ef":20878,"cd":37,"isTarget":true,"onCP":false},{"id":"A1041","name":"지상 5층 골조","status":"ns","esLabel":"03/01","efLabel":"04/09","es":20878,"ef":20917,"cd":39,"isTarget":false,"onCP":false},{"id":"A1042","name":"지상 5층 코어 벽체","status":"ns","esLabel":"03/08","efLabel":"04/09","es":20885,"ef":20917,"cd":32,"isTarget":false,"onCP":false},{"id":"A1052","name":"지붕 층 골조","status":"ns","esLabel":"03/15","efLabel":"04/09","es":20892,"ef":20917,"cd":25,"isTarget":false,"onCP":false},{"id":"A1095","name":"내부 경량벽체","status":"ing","esLabel":"12/18","efLabel":"02/04","es":20805,"ef":20853,"cd":48,"isTarget":false,"onCP":true},{"id":"A1098","name":"시운전·통합시험","status":"warn","esLabel":"12/19","efLabel":"02/04","es":20806,"ef":20853,"cd":47,"isTarget":false,"onCP":true},{"id":"A1100","name":"준공 도서·인허가","status":"fixed","esLabel":"12/19","efLabel":"04/21","es":20806,"ef":20929,"cd":123,"isTarget":false,"onCP":true},{"id":"M21","name":"준공","status":"ms","esLabel":"04/21","efLabel":"04/21","es":20929,"ef":20929,"cd":0,"isTarget":false,"onCP":false}],"secondaryEnd":20917,"secondaryEndLabel":"04/09"},"v1542":{"targets":["A1041","A1042","A1052"],"mult":1.25,"rows":[{"id":"A1041","name":"지상 5층 골조","uom":"m³","rem":480.0,"qtyBefore":12.31,"qtyAfter":15.39,"qtyPlan":12.31,"cdBefore":39,"cdAfter":31,"mult":1.25,"status":"ns"},{"id":"A1042","name":"지상 5층 코어 벽체","uom":"m³","rem":270.0,"qtyBefore":8.44,"qtyAfter":10.55,"qtyPlan":8.44,"cdBefore":32,"cdAfter":26,"mult":1.25,"status":"ns"},{"id":"A1052","name":"지붕 층 골조","uom":"m²","rem":320.0,"qtyBefore":12.8,"qtyAfter":16.0,"qtyPlan":12.8,"cdBefore":25,"cdAfter":20,"mult":1.25,"status":"ns"}],"finishLabel":"04/21","finish":"2027-04-21","delta":-12,"remaining":26,"cp":["A1095","A1098","A1100"],"cpLabel":"A1095 → A1098 → A1100","path":[{"id":"A1039","name":"지상 3층 골조","status":"ing","esLabel":"12/18","efLabel":"02/01","es":20805,"ef":20850,"cd":45,"isTarget":false,"onCP":false},{"id":"A1040","name":"지상 4층 골조","status":"ing","esLabel":"02/01","efLabel":"03/19","es":20850,"ef":20896,"cd":46,"isTarget":false,"onCP":false},{"id":"A1041","name":"지상 5층 골조","status":"ns","esLabel":"03/19","efLabel":"04/19","es":20896,"ef":20927,"cd":31,"isTarget":true,"onCP":false},{"id":"A1042","name":"지상 5층 코어 벽체","status":"ns","esLabel":"03/26","efLabel":"04/21","es":20903,"ef":20929,"cd":26,"isTarget":true,"onCP":false},{"id":"A1052","name":"지붕 층 골조","status":"ns","esLabel":"03/30","efLabel":"04/19","es":20907,"ef":20927,"cd":20,"isTarget":true,"onCP":false},{"id":"A1095","name":"내부 경량벽체","status":"ing","esLabel":"12/18","efLabel":"02/04","es":20805,"ef":20853,"cd":48,"isTarget":false,"onCP":true},{"id":"A1098","name":"시운전·통합시험","status":"warn","esLabel":"12/19","efLabel":"02/04","es":20806,"ef":20853,"cd":47,"isTarget":false,"onCP":true},{"id":"A1100","name":"준공 도서·인허가","status":"fixed","esLabel":"12/19","efLabel":"04/21","es":20806,"ef":20929,"cd":123,"isTarget":false,"onCP":true},{"id":"M21","name":"준공","status":"ms","esLabel":"04/21","efLabel":"04/21","es":20929,"ef":20929,"cd":0,"isTarget":false,"onCP":false}],"secondaryEnd":20929,"secondaryEndLabel":"04/21"},"verdict":"두 계산 모두 같은 결론(04/21 · −12일 · 잔여 +26일)이며 Round 2 이후 지배 경로(c2)도 A1095 → A1098 → A1100으로 같다. 차이는 계산 버전이 아니라, Round 1에서 승격된 같은 경로 (A1039 → A1040 → A1041 → A1042/A1052) 위에서 상류(진행 중 3·4층 골조)를 조정하느냐 하류(착수 전 5층·지붕)를 조정하느냐의 구간 차이다. 루프 규칙(새로 승격된 ING CP 우선)에 따라 17:11 안(A1039·A1040 2건)을 채택한다 — 조정 대상 2건으로 끝나고, 실적이 있는 진행 중 활동이라 현장 확인이 가능하다."},"lagFilter":{"pairs":[{"pred":"A1065","predName":"기계설비 덕트 설치","predStatus":"delay","succ":"A1078","succName":"기계실 배관 지지대","succStatus":"not_started","type":"SS","lag":14,"onC2":false,"succTF":56,"predTF":77,"label":"A1065 → A1078 SS+14"},{"pred":"A1093","predName":"승강기 설치","predStatus":"not_started","succ":"A1094","succName":"승강기 호출·표시기","succStatus":"not_started","type":"SS","lag":7,"onC2":false,"succTF":7,"predTF":7,"label":"A1093 → A1094 SS+7"},{"pred":"A1041","predName":"지상 5층 골조","predStatus":"ns","succ":"A1042","succName":"지상 5층 코어 벽체","succStatus":"ns","type":"SS","lag":7,"onC2":false,"succTF":42,"predTF":42,"label":"A1041 → A1042 SS+7"}],"posTotal":23,"excludedCount":20,"note":"양수 Lag 23건 중 착수 전(Not Started) 활동이 걸린 3건만 점검 대상. 나머지 20건은 완료·진행 중 구간이거나 양생·법정·안전 대기 고정 Lag으로 규칙 제외."},"stop":{"lockActivity":"A1100","lockName":"준공 도서·인허가","lockCd":123,"lockStartLabel":"12/19","lockFinish":"04/21","lockFinishIso":"2027-04-21","floorLabel":"04/20","floorIso":"2027-04-20","rateCap":1.25,"rateCheck":[{"id":"A1095","name":"내부 경량벽체","uom":"m²","before":14.14,"after":17.67,"plan":19.74,"pct":90},{"id":"A1039","name":"지상 3층 골조","uom":"m³","before":12.35,"after":15.44,"plan":17.97,"pct":86},{"id":"A1040","name":"지상 4층 골조","uom":"m³","before":12.56,"after":15.7,"plan":17.37,"pct":90}],"a1098_excl":{"id":"A1098","name":"시운전·통합시험","aloneFinish":"05/13","aloneDelta":10,"withR2Finish":"05/01","withR2Delta":-2}},"waterfall":{"steps":[{"key":"base","label":"기준선","date":"05/03","dateNum":20941,"delta":0,"cumulative":0},{"key":"r1","label":"Round 1","date":"04/27","dateNum":20935,"delta":-6,"cumulative":-6},{"key":"r2","label":"Round 2","date":"04/21","dateNum":20929,"delta":-6,"cumulative":-12}],"finalDate":"04/21","finalDelta":-12,"remaining":26,"lockLine":{"label":"A1100 고정 하한","date":"04/21","num":20929}}}</script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('pd').textContent);
+  var M = D.meta;
+  var SPAN = M.axisEnd - M.axisStart;
+  var S = {mode: 9, round: 'all', openGroup: null};
+  var $ = function(id){ return document.getElementById(id); };
+
+  function pct(n){ return (n - M.axisStart) / SPAN * 100; }
+  function pctC(n){ return Math.max(0, Math.min(100, pct(n))).toFixed(2) + '%'; }
+  function widthPct(a, b){ return Math.max(0.6, pct(b) - pct(a)).toFixed(2) + '%'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function dayTxt(n){ return (n>0 ? ('+' + n) : (n<0 ? ('−' + Math.abs(n)) : '0')); }
+  function signed(n){ return (n>0 ? ('+' + n) : (n<0 ? ('−' + Math.abs(n)) : '0')); }
+
+  var ROUND_BY_KEY = {};
+  D.rounds.forEach(function(r){ ROUND_BY_KEY[r.key] = r; });
+  function activeRoundKey(){ return S.round === '0' ? 'base' : S.round === '1' ? 'r1' : 'r2'; }
+  function activeRoundMeta(){ return S.round === '0' ? ROUND_BY_KEY.base : S.round === '1' ? ROUND_BY_KEY.r1 : ROUND_BY_KEY.r2; }
+  function stepKey(){ return S.round === 'all' ? 'r2' : S.round === '3' ? 'r2' : S.round === 'stop' ? 'r2' : S.round === '2' ? 'r2' : S.round === '1' ? 'r1' : 'base'; }
+
+  $('topSub').textContent = M.project + ' · 기준일 ' + M.dataDateLabel + ' · 목표 ' + M.targetLabel + ' · 실측 그래프 재시뮬레이션(공기 전용, 비용 미산정)';
+
+  /* ---------------- 헤드라인 ---------------- */
+  function renderHeadline(){
+    var r1 = ROUND_BY_KEY.r1, r2 = ROUND_BY_KEY.r2;
+    $('headlineCard').innerHTML =
+      '<div class="hl-flow">' +
+        '<button type="button" class="hl-tile t-base" data-round="0"><span class="hl-k">기준선 · 현재 속도</span><span class="hl-v">' + ROUND_BY_KEY.base.finishLabel + '</span><span class="hl-d">+38일</span></button>' +
+        '<span class="hl-arrow">→</span>' +
+        '<button type="button" class="hl-tile t-mid" data-round="1"><span class="hl-k">Round 1 · A1095 내부 경량벽체</span><span class="hl-v">' + r1.finishLabel + '</span><span class="hl-d">−6일</span></button>' +
+        '<span class="hl-arrow">→</span>' +
+        '<button type="button" class="hl-tile t-mid" data-round="2"><span class="hl-k">Round 2 · A1039·A1040 3·4층 골조</span><span class="hl-v">' + r2.finishLabel + '</span><span class="hl-d">−6일 추가</span></button>' +
+        '<span class="hl-arrow">→</span>' +
+        '<button type="button" class="hl-tile t-final" data-round="stop"><span class="hl-k">최종 (Round 3 · 종료)</span><span class="hl-v">' + r2.finishLabel + '</span><span class="hl-d">총 −12일 · 잔여 지연 +26일</span></button>' +
+      '</div>' +
+      '<div class="hl-note"><span>목표 <b>03/26</b></span><span>고정 하한 <b>04/20</b> (A1100 준공 도서·인허가 123일)</span><span>최종 <b>04/21</b> = 고정 하한 +1일</span><span>잔여 지연 <b>+26일</b></span></div>';
+  }
+
+  /* ---------------- 범례 ---------------- */
+  function renderLegend(){
+    $('legend').innerHTML =
+      '<span class="lg"><i class="sw cp"></i>CP 빨강 · 임계경로</span>' +
+      '<span class="lg"><i class="sw near"></i>Near-CP 주황 · 차순위 승격 경로</span>' +
+      '<span class="lg"><i class="sw fixed"></i>고정 회색 빗금 · 인허가·법정</span>' +
+      '<span class="lg"><i class="sw cut"></i>최종 단축 초록 · 달성</span>' +
+      '<span class="lg"><i class="sw warn"></i>역전 경고 빗금 · 조정 제외</span>';
+  }
+
+  /* ---------------- 축 ---------------- */
+  function renderAxis(){
+    var ticks = [
+      {n: M.axisStart, l: '12/18', cls: 'first'},
+      {n: 20833, l: '01/15', cls: ''},
+      {n: 20864, l: '02/15', cls: ''},
+      {n: M.targetNum, l: '03/26 목표', cls: 'target'},
+      {n: M.floorNum, l: '04/20 하한', cls: 'floor'},
+      {n: 20935, l: '04/27', cls: ''},
+      {n: M.axisEnd, l: '05/03', cls: 'last base'}
+    ];
+    $('axis').innerHTML = ticks.map(function(t){
+      return '<span class="tick ' + t.cls + '" style="left:' + pctC(t.n) + '">' + t.l + '</span>';
+    }).join('') +
+    '<span class="tick target" style="left:' + pctC(M.targetNum) + ';top:0;bottom:auto;transform:translateX(-50%)">|</span>';
+  }
+
+  function glines(){
+    return '<i class="gline" style="left:' + pctC(M.targetNum) + '"></i>' +
+           '<i class="gline floor" style="left:' + pctC(M.floorNum) + '"></i>' +
+           '<i class="gline base" style="left:' + pctC(M.axisEnd) + '"></i>';
+  }
+
+  /* ---------------- 간트 (CP 9개) ---------------- */
+  function roleClass(r){ return r === 'cp' ? 'cp' : r === 'near' ? 'near' : r === 'fixed' ? 'fixed' : r === 'milestone' ? 'ms' : 'near'; }
+
+  function statusChip(a){
+    /* a: acts9 item */
+    if (a.status === 'ms') return '<span class="chip ms">마일스톤</span>';
+    if (a.id === 'A1098') return '<span class="chip warn">역전 경고 · 조정 제외</span>';
+    if (a.status === 'fixed') return '<span class="chip fixed">법정 고정 123일</span>';
+    if (a.status === 'ing') return '<span class="chip ing">진행 중(ING)</span>';
+    return '<span class="chip ns">착수 전(Not Started)</span>';
+  }
+
+  function renderGantt9(){
+    var rk = activeRoundKey();
+    var meta = activeRoundMeta();
+    var cpChain = meta.cp;
+    var html = '';
+    D.acts9.forEach(function(a){
+      var cur = a.r[rk], base = a.r.base;
+      var isCP = cpChain.indexOf(a.id) >= 0;
+      var isTarget = (S.round === '1' && a.targetRound === 1) || (S.round === '2' && a.targetRound === 2);
+      var hasCut = base.ef > cur.ef && a.status !== 'ms';
+      var cls = 'row' + (isCP ? ' is-cp' : '') + (isTarget ? ' is-target' : '') + ((S.round !== 'all' && !isCP && !isTarget) ? ' is-off' : '');
+
+      var chips = statusChip(a);
+      if (isCP) chips += '<span class="chip cp">현재 CP</span>';
+      if (!isCP && a.role === 'near') chips += '<span class="chip near">Near-CP</span>';
+      if (a.targetRound === 1) chips += '<span class="chip cut">Round 1 · ×1.25' + (S.round === '1' || S.round === '2' || S.round === 'all' ? ' 적용' : '') + '</span>';
+      if (a.targetRound === 2) chips += '<span class="chip cut">Round 2 · ×1.25' + (S.round === '2' || S.round === 'all' ? ' 적용' : '') + '</span>';
+
+      var track;
+      if (a.status === 'ms'){
+        track = glines() +
+          '<span class="bar-ms" style="left:' + pctC(cur.ef) + '"></span>' +
+          '<span class="r-ms-label" style="left:calc(' + pctC(cur.ef) + ' + 10px)">준공 ' + cur.efLabel + '</span>';
+      } else {
+        track = glines() +
+          '<span class="ghost" style="left:' + pctC(base.es) + ';width:' + widthPct(base.es, base.ef) + '"></span>' +
+          '<span class="bar ' + roleClass(a.role) + '" style="left:' + pctC(cur.es) + ';width:' + widthPct(cur.es, cur.ef) + '"></span>' +
+          (hasCut ? '<span class="bar-cut" style="left:' + pctC(cur.ef) + ';width:' + widthPct(cur.ef, base.ef) + '"></span>' : '');
+      }
+
+      var val;
+      if (a.status === 'ms'){
+        val = '<b>준공 마일스톤</b><br><span class="dim">' + cur.efLabel + ' · A1100 FF 0</span>';
+      } else if (a.targetRound){
+        var up = (cur.ef < base.ef) || (S.round === 'all') || (S.round === '2' && a.targetRound === 2) || (S.round === '1' && a.targetRound === 1);
+        val = '<b>Qty/일 ' + a.qtyBefore.toFixed(2) + ' <span class="' + (up ? 'up' : '') + '">→ ' + a.qtyAfter.toFixed(2) + '</span></b> ' + esc(a.uom) +
+              '<br><b>CD ' + a.cdBefore + ' → ' + a.cdAfter + '일</b> · <span class="dim">' + cur.esLabel + ' → ' + cur.efLabel + '</span>' +
+              '<br><span class="dim">기준 ' + base.esLabel + ' → ' + base.efLabel + '</span>';
+      } else {
+        val = '<b>Qty/일 ' + a.qtyBefore.toFixed(2) + ' ' + esc(a.uom) + '</b><br><b>CD ' + a.cdBefore + '일</b> · <span class="dim">' + cur.esLabel + ' → ' + cur.efLabel + '</span>' +
+              (base.ef !== cur.ef ? '<br><span class="dim">기준 ' + base.esLabel + ' → ' + base.efLabel + '</span>' : '');
+      }
+
+      html += '<div class="' + cls + '" data-id="' + a.id + '">' +
+        '<div class="r-info"><div class="r-name"><span class="aid">' + a.id + '</span><span>' + esc(a.name) + '</span></div><div class="r-chips">' + chips + '</div></div>' +
+        '<div class="r-track">' + track + '</div>' +
+        '<div class="r-val">' + val + '</div>' +
+      '</div>';
+    });
+    $('ganttRows').innerHTML = html;
+    $('ganttTitle').textContent = '공정 흐름 · 샘플 CP 9개 (실측 체인)';
+    $('ganttSub').textContent = S.round === 'all' ? 'Round 2 적용 후 최종 상태 · CP A1095 → A1098 → A1100' :
+      (S.round === '0' ? '기준선 · CP A1095 → A1098 → A1100' :
+      S.round === '1' ? 'Round 1 적용 후 · CP A1039 → A1040 → A1041' :
+      S.round === '3' ? 'Round 3 변동 없음 · Round 2 상태 유지' : 'Round 2 적용 후 · CP A1095 → A1098 → A1100');
+  }
+
+  /* ---------------- 간트 (CP 70개 · WBS 묶음) ---------------- */
+  function catLabel(c){ return c === 'cut' ? '단축 가능' : c === 'near' ? 'Near-CP' : c === 'fixed' ? '고정' : '역전 경고'; }
+
+  function renderGantt70(){
+    var rk = activeRoundKey();
+    var html = '';
+    D.groups70.forEach(function(g){
+      var cur = g.r[rk], base = g.r.base;
+      var hasCut = base.ef > cur.ef;
+      var isOpen = S.openGroup === g.gid;
+      var ratioHtml = Object.keys(g.ratio).map(function(k){
+        return '<span class="' + k + '" style="width:' + g.ratio[k] + '%"></span>';
+      }).join('');
+      var segs = Object.keys(g.ratio).map(function(k){
+        return '<span class="' + k + '" style="width:' + g.ratio[k] + '%" title="' + catLabel(k) + ' ' + g.ratio[k] + '%"></span>';
+      }).join('');
+
+      var chips = '';
+      if (g.cat === 'cut') chips += '<span class="chip cut">단축 가능 · ×1.25</span>';
+      if (g.cat === 'near') chips += '<span class="chip near">Near-CP · 착수 전</span>';
+      if (g.cat === 'fixed') chips += '<span class="chip fixed">고정 123일</span>';
+      if (g.cat === 'warn') chips += '<span class="chip warn">역전 경고 · 제외</span>';
+      chips += '<span class="chip">' + g.n + '개 활동</span>';
+
+      var val;
+      if (g.cat === 'cut') val = '<b>단축 기여 −' + g.impact.toFixed(1) + '일</b><br><b>Qty/일 ' + g.qtyBefore.toFixed(2) + ' → ' + g.qtyAfter.toFixed(2) + '</b><br><span class="dim">' + cur.esLabel + ' → ' + cur.efLabel + '</span>';
+      else if (g.cat === 'near') val = '<b>단축 기여 0일</b> <span class="dim">(예비)</span><br><span class="dim">' + cur.esLabel + ' → ' + cur.efLabel + '</span>';
+      else if (g.cat === 'fixed') val = '<b>고정 · 123일</b><br><span class="dim">' + cur.esLabel + ' → ' + cur.efLabel + '</span>';
+      else val = '<b>조정 제외</b> <span class="dim">(역전 경고)</span><br><span class="dim">' + cur.esLabel + ' → ' + cur.efLabel + '</span>';
+
+      html += '<button type="button" class="grow' + (isOpen ? ' is-open' : '') + '" data-group="' + g.gid + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+        '<div class="r-info"><div class="r-name"><span>' + esc(g.name) + '</span><span class="gclick-note">' + (isOpen ? '닫기 ▴' : '활동 펼치기 ▾') + '</span></div>' +
+          '<div class="r-chips">' + chips + '</div><div class="gratio">' + ratioHtml + '</div></div>' +
+        '<div class="r-track">' + glines() +
+          '<span class="ghost" style="left:' + pctC(base.es) + ';width:' + widthPct(base.es, base.ef) + '"></span>' +
+          '<span class="gbar" style="left:' + pctC(cur.es) + ';width:' + widthPct(cur.es, cur.ef) + '">' + segs + '</span>' +
+          (hasCut ? '<span class="bar-cut" style="left:' + pctC(cur.ef) + ';width:' + widthPct(cur.ef, base.ef) + '"></span>' : '') +
+        '</div>' +
+        '<div class="r-val">' + val + '</div>' +
+      '</button>';
+    });
+    $('ganttRows').innerHTML = html;
+    $('ganttTitle').textContent = '공정 흐름 · 샘플 CP 70개 (WBS·공종 묶음 7줄)';
+    $('ganttSub').textContent = '실측 9개 체인을 층·구역별로 세분한 70개 샘플(가정) · 묶음 막대를 누르면 개별 활동이 펼쳐짐';
+  }
+
+  /* ---------------- 펼침 패널 ---------------- */
+  function renderDrawer(){
+    var d = $('drawer');
+    if (S.mode !== 70 || !S.openGroup){ d.hidden = true; d.innerHTML = ''; return; }
+    var g = null; D.groups70.forEach(function(x){ if (x.gid === S.openGroup) g = x; });
+    if (!g){ d.hidden = true; return; }
+    var rk = activeRoundKey();
+    var subs = D.acts70.filter(function(x){ return x.gid === g.gid; });
+    subs.sort(function(a, b){ return a.r.base.es - b.r.base.es || (a.id < b.id ? -1 : 1); });
+    var rows = subs.map(function(x){
+      var cur = x.r[rk];
+      var imp = x.impact > 0 ? '<span class="imp">−' + x.impact.toFixed(1) + '일</span>' : '<span class="imp zero">0일</span>';
+      var qtyTxt = x.status === 'ms' ? '마일스톤' : ('Qty/일 ' + x.qtyBefore.toFixed(2) + (x.qtyAfter !== x.qtyBefore ? ' → ' + x.qtyAfter.toFixed(2) : '') + ' ' + esc(x.uom) + ' · 잔여 ' + x.qty + ' ' + esc(x.uom));
+      var cdTxt = x.status === 'ms' ? '' : (' · CD ' + x.cdBefore + (x.cdAfter !== x.cdBefore ? ' → ' + x.cdAfter : '') + '일');
+      return '<div class="sub-row">' +
+        '<div class="s1"><span class="aid">' + x.id + '</span>' + esc(x.name) + '</div>' + imp +
+        '<div class="s2">' + esc(x.statusLabel) + ' · ' + qtyTxt + cdTxt + ' · ' + cur.esLabel + ' → ' + cur.efLabel + '</div>' +
+      '</div>';
+    }).join('');
+    var ratioTxt = Object.keys(g.ratio).map(function(k){ return catLabel(k) + ' ' + g.ratio[k] + '%'; }).join(' · ');
+    d.hidden = false;
+    d.innerHTML = '<div class="drawer-head"><h3>' + esc(g.name) + '</h3>' +
+      '<span class="drawer-sub">' + g.n + '개 활동 · ' + esc(ratioTxt) + ' · 단축 기여 합 −' + g.impact.toFixed(1) + '일</span></div>' +
+      '<div class="sub-list">' + rows + '</div>';
+  }
+
+  /* ---------------- 워터폴 ---------------- */
+  function renderWaterfall(){
+    var base = D.waterfall.steps[0], r1 = D.waterfall.steps[1], r2 = D.waterfall.steps[2];
+    var top = M.baseFinishNum, bot = M.targetNum;
+    function h(n){ return ((n - bot) / (top - bot) * 100).toFixed(2) + '%'; }
+    var defs = [
+      {round: '0', label: '기준선', date: base.date, num: base.dateNum, delta: '+38일', on: S.round === '0' || S.round === 'all'},
+      {round: '1', label: 'Round 1', date: r1.date, num: r1.dateNum, delta: '−6일', on: S.round === '1' || S.round === 'all'},
+      {round: '2', label: 'Round 2', date: r2.date, num: r2.dateNum, delta: '−6일 추가', on: S.round === '2' || S.round === '3' || S.round === 'stop' || S.round === 'all'},
+      {round: 'stop', label: '최종 · 종료', date: r2.date, num: r2.dateNum, delta: '총 −12일', on: S.round === 'stop'}
+    ];
+    $('wf').innerHTML = defs.map(function(d){
+      var hh = d.num === top ? '100%' : h(d.num);
+      return '<button type="button" class="wf-col' + (d.on ? ' is-on' : '') + '" data-round="' + d.round + '" style="justify-content:flex-end">' +
+        '<div class="wf-top">' + d.label + ' <b>' + d.date + '</b></div>' +
+        '<div class="wf-bar" style="height:' + hh + '"></div>' +
+        '<div class="wf-delta">' + d.delta + '</div>' +
+      '</button>';
+    }).join('');
+    /* 기준선 라인: 목표(0%)와 고정 하한 04/20 */
+    var floorPct = ((M.floorNum - bot) / (top - bot) * 100).toFixed(2);
+    $('wfLines').innerHTML =
+      '<div class="wf-line target" style="top:0"><span>목표 03/26</span></div>' +
+      '<div class="wf-line" style="top:' + floorPct + '%"><span>고정 하한 04/20</span></div>';
+  }
+
+  /* ---------------- Top10 + 기타 ---------------- */
+  function renderTop(){
+    var el = $('topBlock');
+    if (S.mode === 70){
+      var t = D.top10;
+      var maxImp = t.items[0].impact || 1;
+      var rows = t.items.map(function(x, i){
+        var w = Math.max(4, x.impact / maxImp * 100).toFixed(1) + '%';
+        return '<div class="t10-row"><span class="rk">' + (i + 1) + '</span><span class="nm"><span class="aid">' + x.id + '</span>' + esc(x.name) + '</span><span class="tb"><i style="width:' + w + '"></i></span><span class="v">−' + x.impact.toFixed(1) + '일</span></div>';
+      }).join('');
+      var rw = Math.max(4, t.restSum / maxImp * 100).toFixed(1) + '%';
+      rows += '<div class="t10-row rest"><span class="rk">+</span><span class="nm">기타 ' + t.restCount + '개 묶음</span><span class="tb"><i style="width:' + rw + '"></i></span><span class="v">−' + t.restSum.toFixed(1) + '일</span></div>';
+      el.innerHTML = '<div class="top10-head"><h3>단축 기여 Top 10 + 기타 ' + t.restCount + '개 묶음</h3><span class="sum">전체 70개 합 −' + t.total.toFixed(1) + '일 · 오차 ' + t.error.toFixed(1) + '일</span></div>' + rows +
+        '<div class="t10-foot">Top 10 합계 <b>−' + t.topSum.toFixed(1) + '일</b> + 기타 ' + t.restCount + '개 <b>−' + t.restSum.toFixed(1) + '일</b> = <b>−' + (t.topSum + t.restSum).toFixed(1) + '일</b> · 전체 70개 합 −' + t.total.toFixed(1) + '일 · <b>합계 오차 ' + t.error.toFixed(1) + '일</b></div>';
+    } else {
+      var t9 = D.top9;
+      var items = t9.items.filter(function(x){ return x.impact > 0; });
+      var zeros = t9.items.length - items.length;
+      var max9 = items[0].impact || 1;
+      var rows9 = items.map(function(x, i){
+        var w = Math.max(4, x.impact / max9 * 100).toFixed(1) + '%';
+        return '<div class="t10-row"><span class="rk">' + (i + 1) + '</span><span class="nm"><span class="aid">' + x.id + '</span>' + esc(x.name) + '</span><span class="tb"><i style="width:' + w + '"></i></span><span class="v">−' + x.impact.toFixed(1) + '일</span></div>';
+      }).join('');
+      rows9 += '<div class="t10-row rest"><span class="rk">+</span><span class="nm">기타 0일 활동 ' + zeros + '개 묶음</span><span class="tb"><i style="width:4%"></i></span><span class="v">0.0일</span></div>';
+      el.innerHTML = '<div class="top10-head"><h3>활동별 단축 기여 (9개 체인)</h3><span class="sum">전체 9개 합 −' + t9.total.toFixed(1) + '일 · 오차 ' + t9.error.toFixed(1) + '일</span></div>' + rows9 +
+        '<div class="t10-foot">상위 3개 합계 <b>−' + t9.sum.toFixed(1) + '일</b> + 기타 ' + zeros + '개 <b>0.0일</b> = <b>−' + t9.total.toFixed(1) + '일</b> · <b>합계 오차 ' + t9.error.toFixed(1) + '일</b></div>';
+    }
+  }
+
+  /* ---------------- 라운드 상세 ---------------- */
+  function kv(k, v){ return '<div class="kv-item"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
+  function fromTo(a, b){ return '<span class="from">' + a + '</span><span class="ar">→</span><span class="to">' + b + '</span>'; }
+
+  function targetBlock(ids, rk){
+    var rows = ids.map(function(id){
+      var a = null; D.acts9.forEach(function(x){ if (x.id === id) a = x; });
+      var cur = a.r[rk], base = a.r.base;
+      return '<tr><td><b>' + a.id + ' ' + esc(a.name) + '</b></td>' +
+        '<td class="num">' + a.qtyBefore.toFixed(2) + ' → <b class="up">' + a.qtyAfter.toFixed(2) + '</b> ' + esc(a.uom) + '</td>' +
+        '<td class="num">' + a.cdBefore + ' → <b class="up">' + a.cdAfter + '</b>일</td>' +
+        '<td class="num">' + base.esLabel + ' → ' + base.efLabel + ' <span class="dn">⇒</span> ' + cur.esLabel + ' → ' + cur.efLabel + '</td></tr>';
+    }).join('');
+    return '<table class="tbl"><colgroup><col style="width:28%"><col style="width:22%"><col style="width:16%"><col style="width:34%"></colgroup>' +
+      '<thead><tr><th>활동</th><th class="num">Qty/일 (Work Rate)</th><th class="num">잔여 CD</th><th class="num">ES → EF (기준 ⇒ 결과)</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function renderDetail(){
+    var el = $('roundDetail');
+    if (S.round === 'all'){
+      el.innerHTML =
+        '<div class="sec-head"><h2>전체 흐름 — 4단계 요약</h2><span class="sec-sub">카드를 누르면 해당 라운드로 이동</span></div>' +
+        '<div class="sumgrid">' +
+          '<button type="button" class="sumcard r1" data-round="1"><div class="sc-top"><span class="pill r1">Round 1</span></div><h3>A1095 내부 경량벽체 +25%</h3><div class="sc-res">04/27 · −6일</div><div class="sc-desc">진행 중(ING) CP 조절 → 2차 경로 A1039·A1040(ING) → A1041(착수 전) 승격</div></button>' +
+          '<button type="button" class="sumcard r2" data-round="2"><div class="sc-top"><span class="pill r2">Round 2</span></div><h3>A1039·A1040 지상 3·4층 골조 +25%</h3><div class="sc-res">04/21 · 누적 −12일</div><div class="sc-desc">새로 승격된 ING CP 조절 → 123일 고정 A1100 사슬이 04/21에서 다시 지배</div></button>' +
+          '<button type="button" class="sumcard r3" data-round="3"><div class="sc-top"><span class="pill r3">Round 3</span></div><h3>Not Started 양수 Lag 안전 필터</h3><div class="sc-res">변동 없음</div><div class="sc-desc">3건 모두 현재 CP 아님 · 예비 관리 대상 · 고정 Lag 제외</div></button>' +
+          '<button type="button" class="sumcard stop" data-round="stop"><div class="sc-top"><span class="pill stop">종료 근거</span></div><h3>A1100 123일 고정 · +25% 상한</h3><div class="sc-res">최종 04/21 · 잔여 +26일</div><div class="sc-desc">A1098 역전 경고 제외 · 더 조정할 ING CP 없음 → 루프 종료</div></button>' +
+        '</div>';
+      return;
+    }
+
+    var rk = activeRoundKey();
+    if (S.round === '0'){
+      el.innerHTML =
+        '<div class="detail-head"><span class="pill r0">기준선</span><h3>기준선 — 현재 속도 그대로</h3><span class="badge b-amber">05/03 · +38일</span></div>' +
+        '<p class="detail-lead">현재 그래프의 CP는 <b>A1095 내부 경량벽체 → A1098 시운전·통합시험 → A1100 준공 도서·인허가</b>. A1095(60일)가 02/16에 끝나고, A1098(47일)은 FF 0으로 02/16 종료, A1100(123일)은 A1098 착수(12/31)에 SS 0으로 붙어 <b>05/03</b>에 끝난다. 차순위 경로 A1039 → A1040 → A1041·A1042·A1052는 04/27.</p>' +
+        '<div class="block"><h4>기준선 주요 값</h4>' + targetBlock(['A1095', 'A1098', 'A1100'], 'base') + '</div>' +
+        '<div class="block"><h4>차순위 경로 (Near-CP) — 04/27</h4>' + targetBlock(['A1039', 'A1040', 'A1041', 'A1042', 'A1052'], 'base') + '</div>';
+      return;
+    }
+    if (S.round === '1'){
+      el.innerHTML =
+        '<div class="detail-head"><span class="pill r1">Round 1</span><h3>A1095 내부 경량벽체 — Work Rate +25%</h3><span class="badge b-green">05/03 → 04/27 · −6일</span></div>' +
+        '<p class="detail-lead">진행 중(ING) CP인 <b>A1095 내부 경량벽체</b>의 Work Rate를 <b>+25%</b>로 올린다. 잔여 847 m²를 60일 → 48일(CD −12일)에 끝내 02/16 → 02/04로 당긴다.</p>' +
+        '<div class="block"><h4>조정 대상 — 진행 중(ING) CP 1건</h4>' + targetBlock(['A1095'], 'r1') +
+          '<div class="kv" style="margin-top:8px">' + kv('Work Rate', '14.14 → 17.67 m²/일 (×1.25)') + kv('잔여 CD', '60 → 48일 (−12일)') + kv('ES → EF', '12/18 → 02/16 ⇒ 12/18 → 02/04') + kv('준공 예상', '05/03 → 04/27 (−6일)') + '</div></div>' +
+        '<div class="block"><h4>왜 새 CP가 A1039·A1040(ING) → A1041(착수 전)으로 승격되나</h4>' +
+          '<p>A1095가 02/04에 끝나면 A1098(FF 0) 착수 <b>12/19</b>, A1100(SS 0) 종료 <b>04/21</b>로 내려간다. A1100 사슬은 이제 꼭대기가 아니다.</p>' +
+          '<p>차순위 경로는 그대로 <b>A1039 지상 3층 골조(45일) → A1040 지상 4층 골조(46일) → A1041 지상 5층 골조(39일)</b>로 <b>04/27</b>. A1042(SS+7)와 A1052(FF 0)도 04/27에 같이 끝나 이 경로가 새 CP로 승격된다. 그중 진행 중(ING)은 <b>A1039·A1040</b> 둘 → Round 2 대상. A1041·A1042·A1052는 착수 전(Not Started)이라 조정하지 않는다.</p></div>';
+      return;
+    }
+    if (S.round === '2'){
+      var c1 = D.crosscheck.v1711, c2 = D.crosscheck.v1542;
+      el.innerHTML =
+        '<div class="detail-head"><span class="pill r2">Round 2</span><h3>A1039·A1040 지상 3·4층 골조 — Work Rate +25%</h3><span class="badge b-green">04/27 → 04/21 · −6일 추가 · 누적 −12일</span></div>' +
+        '<p class="detail-lead">Round 1에서 새 CP로 승격된 진행 중(ING) 골조 <b>A1039 지상 3층</b>·<b>A1040 지상 4층</b>을 <b>+25%</b> 조정. 2차 경로 전체가 04/09로 내려가고, 123일 고정 <b>A1100</b> 사슬(A1095 → A1098 → A1100)이 <b>04/21</b>에서 다시 지배한다.</p>' +
+        '<div class="block"><h4>조정 대상 — 새로 승격된 ING CP 2건</h4>' + targetBlock(['A1039', 'A1040'], 'r2') +
+          '<div class="kv" style="margin-top:8px">' + kv('A1039 Work Rate', '12.35 → 15.44 m³/일 (×1.25)') + kv('A1040 Work Rate', '12.56 → 15.70 m³/일 (×1.25)') + kv('CD', '45 → 36 · 46 → 37일') + kv('준공 예상', '04/27 → 04/21 (누적 −12일)') + '</div></div>' +
+        '<div class="block"><h4>결과 — 2차 경로 04/09로 하강 · CP 재이동</h4>' +
+          '<p>A1039 EF 02/01 → 01/23, A1040 EF 03/19 → 03/01. 이에 물린 <b>A1041 · A1042 · A1052도 04/09</b>로 내려와 더 이상 꼭대기가 아니다. 남은 벽은 <b>A1100 준공 도서·인허가 123일 고정</b>(12/19 착수 → 04/21) 하나. Round 2 이후 CP(c2)는 <b>A1095 → A1098 → A1100</b>이며, 이 위에 조정 가능한 ING 활동은 없다(A1095는 이미 +25% 적용 · A1098은 역전 경고 제외 · A1100은 법정 고정).</p></div>' +
+        '<details class="ev"><summary>근거 보기 — 15:42 vs 17:11 교차 대조 (c2 경로 · Qty/일 변화 전·후)</summary><div class="ev-body">' +
+          '<div class="cc-grid">' +
+            '<div class="cc-card win"><h5>17:11 안 (채택) — 상류 · 진행 중</h5><div class="cc-sub">Round 1(A1095 +25%) 후 Round 2 대상 A1039·A1040 → 결과 ' + c1.finishLabel + ' (총 ' + signed(c1.delta) + '일 · 잔여 +' + c1.remaining + '일)</div>' + ccTable(c1) + '</div>' +
+            '<div class="cc-card"><h5>15:42 안 — 하류 · 착수 전</h5><div class="cc-sub">Round 1(A1095 +25%) 후 Round 2 대상 A1041·A1042·A1052 → 결과 ' + c2.finishLabel + ' (총 ' + signed(c2.delta) + '일 · 잔여 +' + c2.remaining + '일)</div>' + ccTable(c2) + '</div>' +
+          '</div>' +
+          '<div class="block" style="margin-top:10px"><h4>두 안의 Round 2 이후 경로(c2) · 2차 경로 끝</h4>' +
+            '<table class="tbl"><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup><thead><tr><th>구분</th><th>17:11 안 (A1039·A1040)</th><th>15:42 안 (A1041·A1042·A1052)</th></tr></thead><tbody>' +
+            '<tr><td><b>c2 (지배 CP)</b></td><td>' + c1.cpLabel + '</td><td>' + c2.cpLabel + '</td></tr>' +
+            '<tr><td><b>2차 경로 끝</b></td><td>' + c1.secondaryEndLabel + ' (A1041·A1042·A1052)</td><td>' + c2.secondaryEndLabel + ' (A1042)</td></tr>' +
+            '<tr><td><b>준공 예상</b></td><td><b>' + c1.finishLabel + '</b> · ' + signed(c1.delta) + '일</td><td><b>' + c2.finishLabel + '</b> · ' + signed(c2.delta) + '일</td></tr>' +
+            '</tbody></table></div>' +
+          '<div class="verdict">' + esc(D.crosscheck.verdict) + '</div>' +
+        '</div></details>';
+      return;
+    }
+    if (S.round === '3'){
+      var lf = D.lagFilter;
+      var rows = lf.pairs.map(function(p){
+        return '<tr><td><b>' + p.pred + ' ' + esc(p.predName) + '</b> (' + (p.predStatus === 'ns' ? '착수 전' : '진행 중') + ')</td><td>→ ' + esc(p.succName) + ' (' + (p.succStatus === 'ns' ? '착수 전' : '진행 중') + ')</td>' +
+          '<td class="num"><b>' + p.type + '+' + p.lag + '</b></td><td class="num">' + (p.onC2 ? '현재 CP' : '현재 CP 아님') + '</td><td><b>예비 관리 대상</b></td></tr>';
+      }).join('');
+      el.innerHTML =
+        '<div class="detail-head"><span class="pill r3">Round 3</span><h3>Not Started 양수 Lag 안전 필터 점검</h3><span class="badge b-slate">변동 없음 · 04/21 유지</span></div>' +
+        '<p class="detail-lead">착수 전(Not Started) 활동에 걸린 양수 Lag만 안전 점검 대상으로 삼는다. <b>양생·법정·안전 대기 고정 Lag은 규칙으로 제외</b>. 점검 결과 3건 모두 <b>현재 CP(A1095 → A1098 → A1100) 위에 없어</b> 조정하지 않고 예비 관리로 둔다.</p>' +
+        '<div class="block"><h4>점검 대상 3건 — 모두 현재 CP 아님 · 예비 관리 대상</h4>' +
+          '<table class="tbl"><colgroup><col style="width:30%"><col style="width:24%"><col style="width:12%"><col style="width:16%"><col style="width:18%"></colgroup>' +
+          '<thead><tr><th>선행 (Lag)</th><th>후행</th><th class="num">관계</th><th class="num">현재 CP</th><th>판정</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<p class="tbl-note">' + esc(lf.note) + ' 현재 CP 위 0건 → 이번 루프에서 Lag 조정 없음.</p></div>';
+      return;
+    }
+    /* stop */
+    var st = D.stop;
+    var rc = st.rateCheck.map(function(x){
+      return '<tr><td><b>' + x.id + ' ' + esc(x.name) + '</b></td><td class="num">' + x.before.toFixed(2) + ' → <b class="up">' + x.after.toFixed(2) + '</b> ' + esc(x.uom) + '/일</td><td class="num">계획 ' + x.plan.toFixed(2) + '</td><td class="num"><b>' + x.pct + '%</b></td></tr>';
+    }).join('');
+    var a98 = st.a1098_excl;
+    el.innerHTML =
+      '<div class="detail-head"><span class="pill stop">종료 근거</span><h3>더 조정할 수 있는 진행 중(ING) CP 없음 — 루프 종료</h3><span class="badge b-green">최종 04/21 · 총 −12일 · 잔여 지연 +26일</span></div>' +
+      '<p class="detail-lead">Round 2 후 현재 CP는 <b>A1095 → A1098 → A1100</b>. A1095는 +25% 적용 완료, A1100은 123일 법정 고정, A1098은 관계선 역전 경고로 제외. Round 3 Lag 필터도 0건 → 여기서 멈춘다.</p>' +
+      '<div class="sto-grid">' +
+        '<div class="sto-card sto-lock"><h4><span class="chip fixed">고정</span>A1100 준공 도서·인허가</h4><div class="big">123일 · ' + st.lockFinish + '</div>' +
+          '<p><b>단일 잠김 날짜.</b> ' + st.lockStartLabel + ' 착수 + 123일 = <b>' + st.lockFinish + '</b>. Work Rate를 더 올려도 이 123일 본체는 움직이지 않는다. 이론 하한 ' + st.floorLabel + '은 기준일(12/18) 착수 가정.</p></div>' +
+        '<div class="sto-card sto-rate"><h4><span class="chip cut">상한</span>Work Rate +25%</h4><div class="big">×1.25</div>' +
+          '<p><b>현장 확인 가능한 범위</b>(잔업·작업 동선 개선)로 상한을 둔다. 2교대·인력 증원은 확인 없이 가정하지 않는다. +25% 후에도 계획 속도 이하:</p>' +
+          '<table class="tbl" style="margin-top:6px"><colgroup><col style="width:40%"><col style="width:28%"><col style="width:18%"><col style="width:14%"></colgroup>' +
+          '<thead><tr><th>활동</th><th class="num">Qty/일 +25%</th><th class="num">계획</th><th class="num">비율</th></tr></thead><tbody>' + rc + '</tbody></table></div>' +
+        '<div class="sto-card sto-warn"><h4><span class="chip warn">제외</span>A1098 시운전·통합시험</h4><div class="big">역전 경고</div>' +
+          '<p><b>FF 0(A1095 → A1098) + SS 0(A1098 → A1100) 구조.</b> A1098을 +25% 줄이면 기간이 짧아져 FF의 <b>ES = EF − 기간</b>이 오히려 늦어지고, A1100 SS 착수까지 밀린다.</p>' +
+          '<p>검증: A1098 +25% 단독 → <b>' + a98.aloneFinish + '</b> (' + signed(a98.aloneDelta) + '일 뒤로) · Round 2 상태에서도 → <b>' + a98.withR2Finish + '</b> (' + signed(a98.withR2Delta) + '일 뒤로). 계산상 역전이므로 조정 대상에서 제외.</p></div>' +
+      '</div>' +
+      '<div class="endbox"><span class="eb-l">종료 조건 충족 — 고정 123일(A1100) + ING CP 조정 없음 + Round 3 필터 0건</span><span class="eb-r">최종 04/21 · 총 −12일 · 잔여 +26일</span></div>';
+  }
+
+  function ccTable(cc){
+    var rows = cc.rows.map(function(x){
+      return '<tr><td><b>' + x.id + ' ' + esc(x.name) + '</b></td><td class="num">' + x.qtyBefore.toFixed(2) + ' → <b class="up">' + x.qtyAfter.toFixed(2) + '</b> ' + esc(x.uom) + '/일</td><td class="num">' + x.cdBefore + ' → <b class="up">' + x.cdAfter + '</b>일</td></tr>';
+    }).join('');
+    var path = cc.path.map(function(p){
+      return '<span class="chip ' + (p.isTarget ? 'cut' : p.onCP ? 'cp' : 'ns') + '">' + p.id + ' ' + p.esLabel + '→' + p.efLabel + '</span>';
+    }).join(' ');
+    return '<table class="tbl"><colgroup><col style="width:36%"><col style="width:36%"><col style="width:28%"></colgroup>' +
+      '<thead><tr><th>Round 2 대상</th><th class="num">Qty/일 전 → 후</th><th class="num">CD 전 → 후</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="tbl-note">c2 경로: ' + cc.cpLabel + ' · 2차 경로 끝 ' + cc.secondaryEndLabel + '</p>' +
+      '<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">' + path + '</div>';
+  }
+
+  /* ---------------- 렌더 ---------------- */
+  function render(){
+    var btns = document.querySelectorAll('#modeSeg button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', Number(btns[i].getAttribute('data-mode')) === S.mode);
+    var rb = document.querySelectorAll('#roundSteps button');
+    for (var j = 0; j < rb.length; j++) rb[j].classList.toggle('on', rb[j].getAttribute('data-round') === S.round);
+
+    renderLegend();
+    renderAxis();
+    if (S.mode === 70) renderGantt70(); else renderGantt9();
+    renderDrawer();
+    renderWaterfall();
+    renderTop();
+    renderDetail();
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-mode],[data-round],[data-group]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-mode')){
+      S.mode = Number(t.getAttribute('data-mode'));
+      S.openGroup = null;
+      render();
+      return;
+    }
+    if (t.hasAttribute('data-group') && t.closest('#ganttRows')){
+      var gid = t.getAttribute('data-group');
+      S.openGroup = (S.openGroup === gid) ? null : gid;
+      render();
+      return;
+    }
+    if (t.hasAttribute('data-round')){
+      S.round = t.getAttribute('data-round');
+      render();
+      return;
+    }
+  });
+
+  $('foot').innerHTML = '근거: #fx-report-data (v36 실측 100 Activity + 21 마일스톤 · 기준일 ' + M.dataDate + ') · v36_rc_data.json 그래프 CPM 재시뮬레이션 · 공기 전용(비용 미산정) · 샘플 데이터 · 원본 docs/p6_combined_report.html(v36) 무수정 · 생성 ' + M.generatedStamp + ' · ' + M.version;
+
+  renderHeadline();
+  render();
+})();
+</script>
+</body>
+</html>
