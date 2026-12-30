@@ -8775,7 +8775,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       var col = it.cpRelated ? CP : (it.completed ? '#2563eb' : (onTime ? '#16a34a' : AMBER));
       var mk = it.cpRelated ? 'v32ArrCP' : (it.completed ? 'v32ArrBlue' : (onTime ? 'v32ArrGreen' : 'v32ArrAmber'));
       if (dm) { col = GRAY_LINE; mk = 'v32ArrDim'; }
-      var sw = hi ? 2.2 : 1.8;
+      var sw = 1.8;
       var op = dm ? 0.2 : (spot ? 1 : 0.78);
       s += '<path class="v32-pv-conn' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="conn" d="M' + sx + ' ' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-dasharray="4 3" stroke-linecap="round" opacity="' + op + '" marker-end="url(#' + mk + ')"/>';
     });
