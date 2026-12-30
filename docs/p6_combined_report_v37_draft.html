@@ -2856,7 +2856,7 @@ body.drawer-open{overflow:hidden}
         <button type="button" class="cm-btn" id="cmPrintCurrent">현재 탭 인쇄</button>
         <div class="cm-print-wrap">
           <button type="button" class="cm-btn cm-btn-primary" id="cmPrintAll">전체(2개 탭) 인쇄</button>
-          <span class="cm-ver" id="cmVerBadge" data-release="v36"><span class="p6i18n" data-ko="v36 · 생성 2026-12-29 14:31">v36 · 생성 2026-12-29 14:31</span></span>
+          <span class="cm-ver" id="cmVerBadge" data-release="v37"><span class="p6i18n" data-ko="v37 · 생성 2026-12-30 17:57">v37 · 생성 2026-12-30 17:57</span></span>
           <span class="cm-made" id="cmMadeBy">made by mikael.aum</span>
         </div>
       </div>
@@ -2885,7 +2885,7 @@ body.drawer-open{overflow:hidden}
     <div class="ph-sub" id="fx-printSub"></div>
   </div>
   <div class="ph-right">
-    <div class="ph-brandrow"><span class="ph-ver" id="fx-printVer"><span class="p6i18n" data-ko="v36 · 생성 2026-12-29 14:31">v36 · 생성 2026-12-29 14:31</span></span><span class="ph-by">made by mikael.aum</span></div>
+    <div class="ph-brandrow"><span class="ph-ver" id="fx-printVer"><span class="p6i18n" data-ko="v37 · 생성 2026-12-30 17:57">v37 · 생성 2026-12-30 17:57</span></span><span class="ph-by">made by mikael.aum</span></div>
     <div class="ph-meta" id="fx-printMeta"></div>
   </div>
 </div>
@@ -3264,7 +3264,7 @@ body.drawer-open{overflow:hidden}
 <div class="print-only print-head" id="pp-printHead">
   <div><div class="ph-title" id="pp-printTitle"><span class="p6i18n" data-ko="P6 제안 보고서">P6 제안 보고서</span></div><div class="ph-sub" id="pp-printSub"></div></div>
   <div class="ph-right">
-    <div class="ph-brandrow"><span class="ph-ver" id="pp-printVer"><span class="p6i18n" data-ko="v37 초안 r7 · 생성 2026-12-30 16:40">v37 초안 r7 · 생성 2026-12-30 16:40</span></span><span class="ph-by">made by mikael.aum</span></div>
+    <div class="ph-brandrow"><span class="ph-ver" id="pp-printVer"><span class="p6i18n" data-ko="v37 · 생성 2026-12-30 17:57">v37 · 생성 2026-12-30 17:57</span></span><span class="ph-by">made by mikael.aum</span></div>
     <div class="ph-meta" id="pp-printMeta"></div>
   </div>
 </div>
@@ -3316,14 +3316,14 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
 <script id="v33-i18n-patch">
 (function () {
   var I = window.__P6I18N; if (!I) return;
-  var S = {"P6 제안 보고서": "P6 Proposal Report", "v36 · 생성 2026-12-29 14:31": "v36 · Generated 2026-12-29 14:31"};
+  var S = {"P6 제안 보고서": "P6 Proposal Report", "v37 · 생성 2026-12-30 17:57": "v37 · Generated 2026-12-30 17:57"};
   for (var k in S) if (I.static[k] === undefined) I.static[k] = S[k];
 })();
 </script>
 <script id="v37-i18n-patch">
 (function () {
   var I = window.__P6I18N; if (!I) return;
-  var S = {"P6 제안 보고서": "P6 Proposal Report", "v37 초안 r7 · 생성 2026-12-30 16:40": "v37 draft r7 · Generated 2026-12-30 16:40"};
+  var S = {"P6 제안 보고서": "P6 Proposal Report", "v37 · 생성 2026-12-30 17:57": "v37 · Generated 2026-12-30 17:57"};
   for (var k in S) if (I.static[k] === undefined) I.static[k] = S[k];
 })();
 </script>
@@ -8572,6 +8572,30 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
        · 제때(delta 0) 마일스톤은 왼쪽 ◆ 와 오른쪽 ● 를 같은 Y 로 고정 → 수평 →
        · 지연(delta > 0)은 오른쪽 ● 가 왼쪽 ◆ 보다 항상 아래 → ↘
      ===================================================================== */
+  /* v37 승격 — 왼쪽 이름 줄바꿈: 괄호 묶음(`공조기(AHU)`)은 괄호 안에서 끊지 않는다.
+     단어가 nameW 보다 아주 조금 커도(≤ nameW+4, 오른쪽 계획일 앞 여백으로 흡수) 괄호 묶음은
+     통째로 한 줄에 두고, 다음 단어부터 다음 줄에 놓는다 → 모바일 390px `공조기(AHU)` / `설치 완료` */
+  function wrapName(txt, maxW, font) {
+    var words = String(txt == null ? '' : txt).split(/\s+/).filter(function (w) { return w.length; });
+    var lines = [], cur = '';
+    words.forEach(function (w) {
+      var test = cur ? (cur + ' ' + w) : w;
+      if (textW(test, font) <= maxW) { cur = test; return; }
+      if (cur) { lines.push(cur); cur = ''; }
+      var ww = textW(w, font);
+      var paren = /\([^)]*\)/.test(w);
+      if (ww <= maxW || (paren && ww <= maxW + 4)) { cur = w; return; }
+      var seg = '';
+      for (var i = 0; i < w.length; i++) {
+        var t = seg + w[i];
+        if (textW(t, font) > maxW && seg) { lines.push(seg); seg = w[i]; }
+        else seg = t;
+      }
+      cur = seg;
+    });
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
   function buildPivot(all, vis) {
     var host = el('v32RailScroll');
     var W = Math.max(300, Math.floor((host && host.clientWidth) ? host.clientWidth : 620));
@@ -8589,7 +8613,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var xRailR = Math.round(compact ? W * 0.68 : W - 194);
     var xLabel = xRailR + (compact ? 7 : 15);
     var xPlan = xRailL - (compact ? 6 : 10);
-    var nameW = Math.max(36, xPlan - planW - 8 - xName);
+    var nameW = Math.max(36, xPlan - planW - (compact ? 4 : 8) - xName);   /* 모바일: 이름 끝 여백 4px — `공조기(AHU)`(65px) 한 줄에 들어가게 66px */
     var topH = 46;
     var LH = 15;                         /* 이름 한 줄 높이 */
     var padL = compact ? 8 : 10;         /* 왼쪽 이웃 행 사이 숨통 */
@@ -8601,7 +8625,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     /* 1) 왼쪽 목록 행 — 계획일 순(원래 순서). 줄바꿈 줄 수로 행 높이 · 간격을 정한다 */
     var rows = [], i;
     vis.forEach(function (it) {
-      var lines = wrapText(it.nm, nameW, fName);
+      var lines = wrapName(it.nm, nameW, fName);
       rows.push({ it: it, lines: lines, plan: dayN(it.plan), fc: dayN(forecastOf(it)) });
     });
     var cut = dayN(cutDate());
@@ -10519,7 +10543,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     if (sub) sub.textContent = L('기준일 ' + M.dataDateLabel + ' · 목표 ' + M.targetLabel + ' → 제안 ' + br.finalLabel + ' (−' + br.totalSave + '일 · 잔여 +' + br.finalRemaining + '일)',
       'Data date ' + M.dataDateLabel + ' · target ' + M.targetLabel + ' → proposal ' + br.finalLabel + ' (−' + br.totalSave + 'd · remaining +' + br.finalRemaining + 'd)');
     var meta = $('pp-printMeta');
-    if (meta) meta.innerHTML = esc('v37 초안 · 제안 탭') + '<br>' + L('기준일 ', 'Data date ') + esc(M.dataDate) + L(' · 샘플 데이터', ' · Sample data');
+    if (meta) meta.innerHTML = esc('v37 · 제안 탭') + '<br>' + L('기준일 ', 'Data date ') + esc(M.dataDate) + L(' · 샘플 데이터', ' · Sample data');
     var foot = $('pp-printFoot');
     if (foot) foot.textContent = L('제안 탭은 가정 시뮬레이션(실 CPM 재계산 · Zero-Waste Crashing · 공기 전용)이며 확정 일정이 아닙니다. 원본 v36은 수정하지 않았습니다. ', 'Proposal tab is an assumption simulation (real CPM recalculation · Zero-Waste Crashing · duration only), not a fixed schedule. Original v36 untouched. ') + M.generatedStamp;
   }
