@@ -2521,6 +2521,7 @@ body.drawer-open{overflow:hidden}
 #ppRoot .evtbl .bl{display:block;white-space:nowrap}
 #ppRoot .math{margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(248,250,252,.9);font-size:13px;color:var(--ink-2);line-height:1.7}
 #ppRoot .math b{color:var(--ink);font-weight:800}
+#ppRoot .pp-formula-note{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(248,250,252,.9);font-size:13px;font-weight:700;color:var(--ink);line-height:1.6}
 #ppRoot .math code,#ppRoot .block code{font-family:var(--mono);font-size:12px;background:rgba(15,23,42,.06);padding:1px 5px;border-radius:6px}
 #ppRoot .chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.45;margin:1px 0}
 #ppRoot .chip.cp{color:var(--c-cp);background:var(--c-cp-bg);border-color:var(--c-cp-line)}
@@ -10353,7 +10354,8 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       '<div class="block"><h4>⑦ 공기 전용</h4>' +
         '<p>이 보고서는 <b>날짜(공기)만</b> 계산한다. 원본 <code>docs/p6_combined_report.html</code>(v36)은 수정하지 않는다.</p></div>' +
       (FX ? ('<div class="block"><h4>⑧ 실적·예측 탭 출처 — 본판 v36 #fx-report-data 원문</h4>' +
-        '<p><b>완료 예측(01~04)</b> — 전체 공정률 계획 ' + FX.progress.planned + '% · 실적 ' + FX.progress.actual + '% (차이 ' + FX.progress.diff + '%p) · 잔여 ' + FX.progress.forecastableRemaining + '% · 기준선 목표 ' + FX.targetLabel + ' → P50 ' + FX.p50Label + ' (+' + FX.delayP50 + '일, ' + FX.p50Weeks + '주) · P80 ' + FX.p80Label + ' (+' + FX.delayP80 + '일, ' + FX.p80Weeks + '주). 모두 out_v36.html <code>#fx-report-data</code>(sha256 ' + esc((FX.sourceSha256 || '').slice(0, 16)) + '…)의 값을 그대로 옮겼다.</p></div>') : '');
+        '<p><b>완료 예측(01~04)</b> — 전체 공정률 계획 ' + FX.progress.planned + '% · 실적 ' + FX.progress.actual + '% (차이 ' + FX.progress.diff + '%p) · 잔여 ' + FX.progress.forecastableRemaining + '% · 기준선 목표 ' + FX.targetLabel + ' → P50 ' + FX.p50Label + ' (+' + FX.delayP50 + '일, ' + FX.p50Weeks + '주) · P80 ' + FX.p80Label + ' (+' + FX.delayP80 + '일, ' + FX.p80Weeks + '주). 모두 out_v36.html <code>#fx-report-data</code>(sha256 ' + esc((FX.sourceSha256 || '').slice(0, 16)) + '…)의 값을 그대로 옮겼다.</p></div>') : '') +
+      '<p class="pp-formula-note" id="ppFormulaNote">' + L('일수 산정식 안내: 하위 작업은 올림(ceil), 부모 공정은 v36 원본 보존으로 반올림(round) 적용', 'Duration formula note: sub-activities use ceiling (ceil); parent activities keep v36 source rounding (round).') + '</p>';
   }
 
   var TOC = [
