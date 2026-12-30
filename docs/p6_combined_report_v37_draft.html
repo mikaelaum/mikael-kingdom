@@ -2791,6 +2791,10 @@ body.drawer-open{overflow:hidden}
   #ppRoot .print-foot{border-top:1px solid #d2d2d7;padding-top:4px;margin-top:10px;font-size:7pt;color:#6e6e73;line-height:1.5}
 }
 
+/* v37 r5 — 전체 타임라인: 단일 달력 날짜 축 (완료 예측 탭 드로어) */
+#fxRoot .v32-pv .v32-pv-txt{paint-order:stroke;stroke:rgba(250,251,253,.92);stroke-width:3.2px;stroke-linejoin:round}
+#fxRoot .v32-pv .v32-pv-node,#fxRoot .v32-pv .v32-pv-plan,#fxRoot .v32-pv .v32-pv-lbl,#fxRoot .v32-pv .v32-pv-pillbg,#fxRoot .v32-pv .v32-pv-pilltxt{pointer-events:auto}
+
 </style>
 </head>
 <body>
@@ -3234,7 +3238,7 @@ body.drawer-open{overflow:hidden}
 <div class="print-only print-head" id="pp-printHead">
   <div><div class="ph-title" id="pp-printTitle"><span class="p6i18n" data-ko="P6 제안 보고서">P6 제안 보고서</span></div><div class="ph-sub" id="pp-printSub"></div></div>
   <div class="ph-right">
-    <div class="ph-brandrow"><span class="ph-ver" id="pp-printVer"><span class="p6i18n" data-ko="v37 초안 r4 · 생성 2026-12-30 14:05">v37 초안 r4 · 생성 2026-12-30 14:05</span></span><span class="ph-by">made by mikael.aum</span></div>
+    <div class="ph-brandrow"><span class="ph-ver" id="pp-printVer"><span class="p6i18n" data-ko="v37 초안 r5 · 생성 2026-12-30 15:45">v37 초안 r5 · 생성 2026-12-30 15:45</span></span><span class="ph-by">made by mikael.aum</span></div>
     <div class="ph-meta" id="pp-printMeta"></div>
   </div>
 </div>
@@ -3293,8 +3297,15 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
 <script id="v37-i18n-patch">
 (function () {
   var I = window.__P6I18N; if (!I) return;
-  var S = {"P6 제안 보고서": "P6 Proposal Report", "v37 초안 r4 · 생성 2026-12-30 14:05": "v37 draft r4 · Generated 2026-12-30 14:05"};
+  var S = {"P6 제안 보고서": "P6 Proposal Report", "v37 초안 r5 · 생성 2026-12-30 15:45": "v37 draft r5 · Generated 2026-12-30 15:45"};
   for (var k in S) if (I.static[k] === undefined) I.static[k] = S[k];
+})();
+</script>
+<script id="v37r5-i18n-patch">
+(function () {
+  var I = window.__P6I18N; if (!I) return;
+  var S = {"전체 타임라인 — 단일 달력 날짜 축 세로 타임라인": "Full timeline — single calendar-axis vertical timeline", "단일 달력 날짜 축 — 왼쪽 계획 ◆ · 오른쪽 실적/예상 ● · 사선 화살표 = 밀림 폭 (↘ 지연 · → 정상 · ↗ 단축) · 행을 클릭하면 그 마일스톤만 색상": "Single calendar axis — left plan ◆ · right actual/forecast ● · dashed arrow = slippage (↘ delayed · → on time · ↗ early) · click a row to keep only that milestone colored", "마일스톤 (계획 → 예상)": "Milestone (plan → forecast)"};
+  for (var k in S) { if (I.js[k] === undefined) I.js[k] = S[k]; if (I.static[k] === undefined) I.static[k] = S[k]; }
 })();
 </script>
 <script id="fx-engine">
@@ -8534,80 +8545,130 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     packKey(list, top, bot, 15, 'ly');
   }
 
+  /* ---------------- v37 r5 — 단일 달력 날짜 축 타임라인 ----------------
+     왼쪽 계획 ◆ · 오른쪽 실적/예상 ● 모두 같은 dateToY(날짜) 축 위에 찍는다.
+       · 정상(0일) → 수평(→) · 지연(+N일) → 아래(↘) · 단축(−N일) → 위(↗)
+     · 같은 날(점이 겹칠 만큼 가까운 날) 묶음은 y(날짜)를 1px도 흔들지 않고
+       레일 좌우 가로 오프셋으로만 최소 간격(dx) 만큼 펼친다.
+     · 왼쪽 날짜 눈금은 1열 고정(월초 굵게 · 15일 옅게).
+     · 오른쪽 라벨(코드·계획→실적/예상·이름·지연 알약)은 minGap 30px 로
+       최소 제곱(PAV) 배치하고 점에서 지시선으로 잇는다.
+  -------------------------------------------------------------------- */
   function buildPivot(all, vis) {
     var host = el('v32RailScroll');
     var W = Math.max(300, Math.floor((host && host.clientWidth) ? host.clientWidth : 620));
     var compact = W < 560;
-    var fsName = compact ? 11 : 12.5;
+    var MONO = 'ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace';
+    var fsCode = compact ? 9.5 : 11, fsName = compact ? 9.5 : 11.5;
+    var fsPlan = compact ? 8.5 : 10, fsFc = compact ? 9 : 10.5;
+    var fCode = '800 ' + fsCode + 'px ' + SANS;
     var fName = '600 ' + fsName + 'px ' + SANS;
-    var fCode = '800 ' + (compact ? 10 : 11) + 'px ' + SANS;
-    var fDate = '600 10.5px ' + SANS;
-    var fPlan = '600 ' + (compact ? 9.5 : 10.8) + 'px ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace';
-    var planW = Math.ceil(textW('00/00', fPlan));
-    var xChip = compact ? 6 : 20;
-    var chipWN = compact ? 38 : 44, chipWC = compact ? 52 : 60;
-    var xName = xChip + (compact ? 58 : 76);
-    var xRailL = Math.round(compact ? W * 0.46 : W - 290);
-    var xRailR = Math.round(compact ? W * 0.68 : W - 194);
-    var xLabel = xRailR + (compact ? 7 : 15);
-    var xPlan = xRailL - (compact ? 6 : 10);
-    var nameW = Math.max(36, xPlan - planW - 8 - xName);
-    var topH = 46;
-    var GAP = 28;   /* 완료(M1~M8)와 미래(M9~M21) 사이 — 기준일 12/18 구분선이 들어갈 여백 */
-    var pillW = compact ? 42 : 50, pillH = 18;
+    var fPlan = '600 ' + fsPlan + 'px ' + MONO;
+    var fFc = '800 ' + fsFc + 'px ' + MONO;
+    var pillW = compact ? 38 : 46, pillH = compact ? 16 : 18;
+    var dxC = compact ? 15 : 17;          /* 같은 날 묶음 — 레일 좌우 가로 간격 */
+    var topH = compact ? 42 : 48;
+    var PAD_T = 12, PAD_B = 20;
+    var MIN_GAP = 30;                     /* 라벨·뱃지 최소 세로 간격 (28~32px) */
     var spot = !!state.hiCode;
 
-    /* 1) 행 배치 — 원래 순서(계획일 순) 그대로, 완료|미래 경계에 세로 여백을 둔다 */
-    var rows = [], y = topH, gapC = null, seenFuture = false, i;
-    vis.forEach(function (it) {
-      if (!it.completed && !seenFuture) {
-        seenFuture = true;
-        gapC = y + GAP / 2;
-        y += GAP;
-      }
-      var lines = wrapText(it.nm, nameW, fName);
-      var rh = Math.max(compact ? 40 : 44, lines.length * 15 + 18);
-      rows.push({ it: it, top: y, h: rh, cy: y + rh / 2, lines: lines });
-      y += rh;
-    });
-    if (gapC == null) gapC = topH + GAP / 2;
-    var railTop = topH - 2, railBottom = Math.max(topH + 20, y), H = railBottom + 14;
-    var gapTop = gapC - GAP / 2, gapBot = gapC + GAP / 2;
-
-    /* 2) 날짜 스케일 — 기준일 앞(완료)은 위 구간, 뒤(미래)는 아래 구간에 각각 매핑.
-          기준일 12/18 선은 완료·미래 슬롯 사이 여백 한가운데(= gapC)에 온다. */
+    /* 1) 단일 달력 축 — 계획일·실적/예상일·기준일이 모두 같은 dateToY(date) 를 쓴다 */
     var dvals = [];
-    rows.forEach(function (r) {
-      var a = dayN(r.it.plan); if (a != null) dvals.push(a);
-      var b = dayN(forecastOf(r.it)); if (b != null) dvals.push(b);
+    vis.forEach(function (it) {
+      var a = dayN(it.plan); if (a != null) dvals.push(a);
+      var b = dayN(forecastOf(it)); if (b != null) dvals.push(b);
     });
     var ci = dayN(cutDate()); if (ci != null) dvals.push(ci);
     if (!dvals.length) dvals = [0, 1];
-    var dMin = Math.min.apply(null, dvals) - 4, dMax = Math.max.apply(null, dvals) + 4;
-    var cut = (ci == null) ? Math.round((dMin + dMax) / 2) : ci;
-    function yDate(d) {
-      if (d <= cut) {
-        var span1 = Math.max(1, cut - dMin);
-        return railTop + (d - dMin) / span1 * Math.max(0, gapTop - railTop);
+    var dMin = Math.min.apply(null, dvals) - 3;
+    var dMax = Math.max.apply(null, dvals) + 3;
+    var spanDays = Math.max(1, dMax - dMin);
+    var scale = compact ? 4.8 : 5.2;      /* px / day — 32일 = 166px 사선 */
+    var railTop = topH + PAD_T;
+    var railBottom = railTop + spanDays * scale;
+    var H = Math.ceil(railBottom + PAD_B);
+    function dateToY(d) { return railTop + (d - dMin) * scale; }
+    function isoToY(iso) { var d = dayN(iso); return dateToY(d == null ? dMin : d); }
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    /* 2) 같은 날(또는 점이 겹칠 만큼 가까운 날) 묶음 — 가로 오프셋만 분산, y 는 날짜 그대로 */
+    function fanOffsets(key) {
+      var arr = vis.map(function (it) { return { it: it, y: isoToY(key(it)) }; });
+      arr.sort(function (a, b) { return (a.y - b.y) || (codeNum(a.it.code) - codeNum(b.it.code)); });
+      var out = {}, half = 0, i = 0, j, k;
+      while (i < arr.length) {
+        j = i + 1;
+        while (j < arr.length && (arr[j].y - arr[j - 1].y) < dxC) j++;
+        var n = j - i;
+        for (k = 0; k < n; k++) {
+          var off = (k - (n - 1) / 2) * dxC;
+          out[arr[i + k].it.code] = off;
+          if (Math.abs(off) > half) half = Math.abs(off);
+        }
+        i = j;
       }
-      var span2 = Math.max(1, dMax - cut);
-      return gapBot + (d - cut) / span2 * Math.max(0, railBottom - gapBot);
+      return { off: out, half: half };
+    }
+    var planFan = fanOffsets(function (it) { return it.plan; });
+    var fcFan = fanOffsets(function (it) { return forecastOf(it); });
+
+    /* 3) 열 좌표 — 왼쪽 날짜 눈금 1열 · 계획 레일 ◆ · 실적/예상 레일 ● · 라벨 · 지연 알약 */
+    var ctxt = T('기준일') + ' ' + mmdd(cutDate());
+    var cwid = Math.round(textW(ctxt, '800 ' + (compact ? 8 : 9.5) + 'px ' + SANS) + 12);
+    var xTickR = Math.max(compact ? 48 : 64, (ci != null ? cwid + 4 : 0), Math.round(textW('00/00', '800 ' + fsFc + 'px ' + MONO) + 8));
+    var halfDia = 7, halfDot = 7.6;
+    var xRailL = Math.round(xTickR + (compact ? 6 : 8) + planFan.half + halfDia);
+    var xRailR = xRailL + (compact ? 60 : 84);
+    var xLabel = Math.round(xRailR + fcFan.half + halfDot + (compact ? 6 : 8));
+    var pillX = W - 6 - pillW;
+
+    /* 4) 점 모델 — startY = dateToY(계획일) · endY = dateToY(실적/예상일) (오프셋 없음) */
+    var nodes = vis.map(function (it) {
+      var pIso = it.plan || '', fIso = forecastOf(it) || it.plan || '';
+      var pd = dayN(pIso), fd = dayN(fIso);
+      return {
+        it: it, planIso: pIso, fcIso: fIso, planD: pd, fcD: fd,
+        delta: (pd != null && fd != null) ? (fd - pd) : 0,
+        py: isoToY(pIso), fy: isoToY(fIso),
+        px: xRailL + (planFan.off[it.code] || 0),
+        fx: xRailR + (fcFan.off[it.code] || 0),
+        ly: isoToY(fIso)
+      };
+    });
+
+    /* 5) 라벨 세로 배치 — minGap 30px · 최소 제곱(PAV)으로 점에서 가장 가까운 자리 */
+    var labTop = topH + 2, labBot = H - 12;
+    (function () {
+      var arr = nodes.slice().sort(function (a, b) { return (a.ly - b.ly) || (codeNum(a.it.code) - codeNum(b.it.code)); });
+      var blocks = [], i, k;
+      for (i = 0; i < arr.length; i++) {
+        blocks.push({ m: arr[i].ly - i * MIN_GAP, n: 1 });
+        while (blocks.length > 1 && blocks[blocks.length - 2].m > blocks[blocks.length - 1].m) {
+          var b2 = blocks.pop(), b1 = blocks.pop();
+          blocks.push({ m: (b1.m * b1.n + b2.m * b2.n) / (b1.n + b2.n), n: b1.n + b2.n });
+        }
+      }
+      var out = [], bi;
+      for (bi = 0; bi < blocks.length; bi++) for (k = 0; k < blocks[bi].n; k++) out.push(blocks[bi].m);
+      for (i = 0; i < arr.length; i++) arr[i].ly = out[i] + i * MIN_GAP;
+      if (arr.length && arr[0].ly < labTop) {
+        arr[0].ly = labTop;
+        for (i = 1; i < arr.length; i++) if (arr[i].ly < arr[i - 1].ly + MIN_GAP) arr[i].ly = arr[i - 1].ly + MIN_GAP;
+      }
+      if (arr.length && arr[arr.length - 1].ly > labBot) {
+        arr[arr.length - 1].ly = labBot;
+        for (i = arr.length - 2; i >= 0; i--) if (arr[i].ly > arr[i + 1].ly - MIN_GAP) arr[i].ly = arr[i + 1].ly - MIN_GAP;
+      }
+    })();
+    function fitText(txt, font, maxW) {
+      var tx = String(txt == null ? '' : txt);
+      if (textW(tx, font) <= maxW) return tx;
+      var lo = 0, hi = tx.length;
+      while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (textW(tx.slice(0, mid) + '…', font) <= maxW) lo = mid; else hi = mid - 1; }
+      return tx.slice(0, lo) + '…';
     }
 
-    var nodes = rows.map(function (r) {
-      var f = forecastOf(r.it);
-      var dn = dayN(f); if (dn == null) dn = dayN(r.it.plan);
-      var raw = (dn == null) ? railTop : yDate(dn);
-      return { r: r, raw: raw, y: raw, ly: raw, date: f };
-    });
-    var doneNodes = [], futNodes = [];
-    nodes.forEach(function (n) { if (n.r.it.completed) doneNodes.push(n); else futNodes.push(n); });
-    placeGroup(doneNodes, railTop + 8, gapTop - 3);
-    placeGroup(futNodes, gapBot + 9, railBottom - 4);
-    var nodeOf = {};
-    nodes.forEach(function (n) { nodeOf[n.r.it.code] = n; });
-
-    var s = '<svg id="v32Pivot" class="v32-pv' + (spot ? ' is-spot' : '') + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('전체 타임라인 — 90° 세로 피벗 2단 레일')) + '">';
+    var s = '<svg id="v32Pivot" class="v32-pv' + (spot ? ' is-spot' : '') + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('전체 타임라인 — 단일 달력 날짜 축 세로 타임라인')) + '">';
     s += '<defs>'
       + '<marker id="v32ArrAmber" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="' + AMBER + '"/></marker>'
       + '<marker id="v32ArrCP" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="' + CP + '"/></marker>'
@@ -8621,122 +8682,127 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       + '</defs>';
 
     /* 열 머리글 */
-    if (!compact) s += '<text x="' + xName + '" y="25" font-size="11.5" font-weight="800" fill="#64748b">' + esc(T('마일스톤명')) + '</text>';
-    s += headerPill(xRailL, 10, 22, '◆ ' + T('계획'), '#334155', 'rgba(100,116,139,.45)', '#fff');
-    s += headerPill(xRailR, 10, 22, T('실적/예상') + ' ●', '#92400e', 'rgba(245,158,11,.6)', 'rgba(255,251,235,.95)');
-    if (!compact) s += '<text x="' + (W - 6) + '" y="25" text-anchor="end" font-size="11.5" font-weight="800" fill="#64748b">' + esc(T('예상 지연')) + '</text>';
-
-    /* 행 구분선 · 선택 밴드 (행 클릭 = 그 마일스톤 선택) */
-    rows.forEach(function (r) {
-      var hi = state.hiCode === r.it.code;
-      s += '<line class="v32-pv-sep" x1="4" y1="' + r.top.toFixed(1) + '" x2="' + (W - 4) + '" y2="' + r.top.toFixed(1) + '" stroke="rgba(15,23,42,.055)" stroke-width="1"/>';
-      s += '<rect class="v32-pv-band' + (hi ? ' is-hi' : '') + '" data-code="' + esc(r.it.code) + '" data-kind="band" x="2" y="' + (r.top + 1).toFixed(1) + '" width="' + (W - 4) + '" height="' + (r.h - 2).toFixed(1) + '" rx="10"/>';
-    });
-
-    /* 기준일 가로 점선 + 캡슐 — 완료|미래 여백(gapC) 한가운데라 어떤 글자도 관통하지 않는다 */
-    if (ci != null) {
-      var cutY = gapC;
-      s += '<line class="v32-pv-cut" x1="' + (xRailL - 10) + '" y1="' + cutY.toFixed(1) + '" x2="' + (W - 6) + '" y2="' + cutY.toFixed(1) + '" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="5 4" opacity=".55"/>';
-      var ctxt = T('기준일') + ' ' + mmdd(cutDate());
-      var cwid = Math.round(textW(ctxt, '800 10px ' + SANS) + 16);
-      var ccx = Math.round((xRailL + xRailR) / 2);
-      s += '<rect class="v32-pv-cutbg" x="' + (ccx - cwid / 2) + '" y="' + (cutY - 9).toFixed(1) + '" width="' + cwid + '" height="18" rx="9" fill="rgba(255,255,255,.97)" stroke="rgba(0,113,227,.4)" stroke-width="1"/>';
-      s += '<text class="v32-pv-cuttxt" x="' + ccx + '" y="' + (cutY + 3.6).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#0066cc">' + esc(ctxt) + '</text>';
+    var hdL = '◆ ' + T('계획'), hdR = T('실적/예상') + ' ●';
+    s += headerPill(xRailL, 10, 22, hdL, '#334155', 'rgba(100,116,139,.45)', '#fff');
+    s += headerPill(xRailR, 10, 22, hdR, '#92400e', 'rgba(245,158,11,.6)', 'rgba(255,251,235,.95)');
+    s += '<text x="' + (W - 6) + '" y="25" text-anchor="end" font-size="11.5" font-weight="800" fill="#64748b">' + esc(T('예상 지연')) + '</text>';
+    if (!compact) {
+      var htxt = T('마일스톤 (계획 → 예상)');
+      s += '<text class="v32-pv-hd" x="' + (pillX - 56) + '" y="25" text-anchor="end" font-size="11.5" font-weight="800" fill="#64748b">' + esc(htxt) + '</text>';
     }
 
-    /* 2단 세로 레일 */
-    s += '<line x1="' + xRailL + '" y1="' + railTop + '" x2="' + xRailL + '" y2="' + railBottom + '" stroke="url(#v32RailL)" stroke-width="2.6" stroke-linecap="round" opacity=".72"/>';
-    s += '<line x1="' + xRailR + '" y1="' + railTop + '" x2="' + xRailR + '" y2="' + railBottom + '" stroke="url(#v32RailR)" stroke-width="3.4" stroke-linecap="round" opacity=".92"/>';
+    /* 6) 왼쪽 날짜 눈금 1열 — 월초(굵게) · 15일(옅게) + 옅은 가로 격자 */
+    for (var d = dMin + 1; d < dMax; d++) {
+      var dt = new Date(d * 86400000), dom = dt.getUTCDate();
+      if (dom !== 1 && dom !== 15) continue;
+      if (ci != null && Math.abs(d - ci) <= 4) continue;
+      var ty = dateToY(d), major = (dom === 1);
+      var lab = pad2(dt.getUTCMonth() + 1) + '/' + pad2(dom);
+      var iso = dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dom);
+      s += '<line class="v32-pv-grid' + (major ? ' is-major' : '') + '" x1="' + (xTickR + 6) + '" y1="' + ty.toFixed(1) + '" x2="' + (W - 6) + '" y2="' + ty.toFixed(1) + '" stroke="' + (major ? 'rgba(100,116,139,.17)' : 'rgba(100,116,139,.09)') + '" stroke-width="1"/>';
+      s += '<text class="v32-pv-tick mono' + (major ? ' is-major' : '') + '" data-date="' + iso + '" data-y="' + ty.toFixed(1) + '" x="' + xTickR + '" y="' + (ty + 3.2).toFixed(1) + '" text-anchor="end" font-size="' + (compact ? 8.5 : 10) + '" font-weight="' + (major ? 800 : 600) + '" fill="' + (major ? '#64748b' : '#94a3b8') + '">' + esc(lab) + '</text>';
+    }
 
-    /* 사선 점선 연결 + 화살촉 ▸ (계획 ◆ → 실적/예상 ●) — 선택 집중 시 나머지는 회색 */
-    rows.forEach(function (r) {
-      var it = r.it, n = nodeOf[it.code];
-      var hi = state.hiCode === it.code, dm = spot && !hi;
-      var sx = xRailL + 7, sy = r.cy, ex0 = xRailR, ey0 = n.y;
-      var dx = ex0 - sx, dy = ey0 - sy, len = Math.sqrt(dx * dx + dy * dy) || 1;
-      var ex = ex0 - (dx / len) * 10.5, ey = ey0 - (dy / len) * 10.5;
+    /* 7) 기준일 가로 점선 + 왼쪽 눈금 캡슐 */
+    if (ci != null) {
+      var cutY = dateToY(ci);
+      s += '<line class="v32-pv-cut" x1="' + (xTickR + 2) + '" y1="' + cutY.toFixed(1) + '" x2="' + (W - 6) + '" y2="' + cutY.toFixed(1) + '" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="5 4" opacity=".5"/>';
+      s += '<rect class="v32-pv-cutbg" x="' + (xTickR - cwid) + '" y="' + (cutY - 9).toFixed(1) + '" width="' + cwid + '" height="18" rx="9" fill="rgba(255,255,255,.97)" stroke="rgba(0,113,227,.4)" stroke-width="1"/>';
+      s += '<text class="v32-pv-cuttxt" x="' + (xTickR - cwid / 2).toFixed(1) + '" y="' + (cutY + 3.4).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 8 : 9.5) + '" font-weight="800" fill="#0066cc">' + esc(ctxt) + '</text>';
+    }
+
+    /* 8) 두 레일 — 같은 날짜 축 위의 왼쪽 계획 ◆ · 오른쪽 실적/예상 ● */
+    s += '<line class="v32-pv-rail" x1="' + xRailL + '" y1="' + railTop.toFixed(1) + '" x2="' + xRailL + '" y2="' + railBottom.toFixed(1) + '" stroke="url(#v32RailL)" stroke-width="2.6" stroke-linecap="round" opacity=".72"/>';
+    s += '<line class="v32-pv-rail" x1="' + xRailR + '" y1="' + railTop.toFixed(1) + '" x2="' + xRailR + '" y2="' + railBottom.toFixed(1) + '" stroke="url(#v32RailR)" stroke-width="3.4" stroke-linecap="round" opacity=".92"/>';
+
+    /* 행 클릭 밴드 — 라벨 줄(ly) 기준 */
+    nodes.forEach(function (n) {
+      var hi = state.hiCode === n.it.code;
+      s += '<rect class="v32-pv-band' + (hi ? ' is-hi' : '') + '" data-code="' + esc(n.it.code) + '" data-kind="band" x="2" y="' + (n.ly - 14).toFixed(1) + '" width="' + (W - 4) + '" height="28" rx="9"/>';
+    });
+
+    /* 9) 사선 점선 연결 — ◆(계획일) → ●(실적/예상일) 두 점을 정확히 잇는다 (0일=수평 →, +N일=아래 ↘, −N일=위 ↗) */
+    nodes.forEach(function (n) {
+      var it = n.it, hi = state.hiCode === it.code, dm = spot && !hi;
+      var sx = n.px + 8.4, sy = n.py, ex0 = n.fx - 8.4, ey0 = n.fy;
+      var vx = ex0 - sx, vy = ey0 - sy, len = Math.sqrt(vx * vx + vy * vy) || 1;
+      var ex = ex0 - (vx / len) * 1.2, ey = ey0 - (vy / len) * 1.2;
       var col = it.cpRelated ? CP : (it.completed ? '#2563eb' : AMBER);
       var mk = it.cpRelated ? 'v32ArrCP' : (it.completed ? 'v32ArrBlue' : 'v32ArrAmber');
       if (dm) { col = GRAY_LINE; mk = 'v32ArrDim'; }
       var sw = it.cpRelated ? 2.6 : 1.8;
       if (hi) sw += 0.6;
       var op = dm ? 0.45 : (hi ? 1 : 0.88);
-      s += '<path class="v32-pv-conn' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="conn" d="M' + sx + ' ' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-dasharray="' + (it.cpRelated ? '6 3.5' : '5 4') + '" stroke-linecap="round" opacity="' + op + '" marker-end="url(#' + mk + ')"/>';
+      s += '<path class="v32-pv-conn' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="conn" data-delta="' + n.delta + '" data-sy="' + n.py.toFixed(1) + '" data-ey="' + n.fy.toFixed(1) + '" d="M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-dasharray="' + (it.cpRelated ? '6 3.5' : '5 4') + '" stroke-linecap="round" opacity="' + op + '" marker-end="url(#' + mk + ')"/>';
     });
 
-    /* 왼쪽 레일 계획 ◆ */
-    rows.forEach(function (r) {
-      var x = xRailL, cy = r.cy, hi = state.hiCode === r.it.code, dm = spot && !hi;
-      s += '<polygon class="v32-pv-plan' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(r.it.code) + '" data-kind="plan" points="' + x + ',' + (cy - 7) + ' ' + (x + 7) + ',' + cy + ' ' + x + ',' + (cy + 7) + ' ' + (x - 7) + ',' + cy + '" fill="' + (dm ? GRAY_LINE : '#64748b') + '" stroke="#fff" stroke-width="1.6"/>';
-    });
-
-    /* 오른쪽 레일 실적/예상 ● — 지배 CP = 빨강 노드 · 빨강 글로우 */
+    /* 왼쪽 레일 계획 ◆ — y = dateToY(계획일) */
     nodes.forEach(function (n) {
-      var it = n.r.it, hi = state.hiCode === it.code, dm = spot && !hi;
+      var hi = state.hiCode === n.it.code, dm = spot && !hi;
+      var x = n.px, cy = n.py;
+      s += '<polygon class="v32-pv-plan' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(n.it.code) + '" data-kind="plan" data-date="' + esc(n.planIso) + '" data-y="' + cy.toFixed(1) + '" points="' + x + ',' + (cy - 7).toFixed(1) + ' ' + (x + 7) + ',' + cy.toFixed(1) + ' ' + x + ',' + (cy + 7).toFixed(1) + ' ' + (x - 7) + ',' + cy.toFixed(1) + '" fill="' + (dm ? GRAY_LINE : '#64748b') + '" stroke="#fff" stroke-width="1.6"/>';
+    });
+
+    /* 오른쪽 레일 실적/예상 ● — y = dateToY(실적/예상일) · 지배 CP = 빨강 노드 · 빨강 글로우
+       (글로우는 모든 점 아래에 먼저 깔아 같은 날 묶음에서도 점이 가려지지 않는다) */
+    nodes.forEach(function (n) {
+      var it = n.it, hi = state.hiCode === it.code, dm = spot && !hi;
+      if (dm || !(it.cpRelated || hi)) return;
+      var haloFill = it.cpRelated ? 'rgba(220,38,38,.15)' : (it.completed ? 'rgba(0,113,227,.12)' : 'rgba(217,119,6,.15)');
+      s += '<circle class="v32-pv-halo" data-code="' + esc(it.code) + '" cx="' + n.fx + '" cy="' + n.fy.toFixed(1) + '" r="' + (it.cpRelated ? 10.4 : 9.6) + '" fill="' + haloFill + '"/>';
+    });
+    nodes.forEach(function (n) {
+      var it = n.it, hi = state.hiCode === it.code, dm = spot && !hi;
       var fill = it.cpRelated ? 'url(#v32GlowCP)' : (it.completed ? 'url(#v32GlowBlue)' : 'url(#v32GlowAmber)');
       if (dm) fill = GRAY_LINE;
-      if (!dm && (it.cpRelated || hi)) {
-        var haloFill = it.cpRelated ? 'rgba(220,38,38,.16)' : (it.completed ? 'rgba(0,113,227,.13)' : 'rgba(217,119,6,.16)');
-        s += '<circle class="v32-pv-halo" data-code="' + esc(it.code) + '" cx="' + xRailR + '" cy="' + n.y.toFixed(1) + '" r="' + (it.cpRelated ? 14 : 12) + '" fill="' + haloFill + '"/>';
-      }
-      s += '<circle class="v32-pv-node' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="node" cx="' + xRailR + '" cy="' + n.y.toFixed(1) + '" r="6.4" fill="' + fill + '" stroke="#fff" stroke-width="2"/>';
-      if (hi) s += '<circle class="v32-pv-ghost" cx="' + xRailR + '" cy="' + n.y.toFixed(1) + '" r="11.5" stroke="' + (it.cpRelated ? 'rgba(220,38,38,.5)' : 'rgba(0,113,227,.4)') + '"/>';
+      s += '<circle class="v32-pv-node' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="node" data-date="' + esc(n.fcIso) + '" data-y="' + n.fy.toFixed(1) + '" data-delta="' + n.delta + '" cx="' + n.fx + '" cy="' + n.fy.toFixed(1) + '" r="6.4" fill="' + fill + '" stroke="#fff" stroke-width="2"/>';
+      if (hi) s += '<circle class="v32-pv-ghost" cx="' + n.fx + '" cy="' + n.fy.toFixed(1) + '" r="10.8" stroke="' + (it.cpRelated ? 'rgba(220,38,38,.5)' : 'rgba(0,113,227,.4)') + '"/>';
     });
 
-    /* 지시선 · 실적/예상 라벨(코드 날짜 CP) · 지연 알약 */
+    /* 지시선 — 점(●)에서 라벨 줄(ly)까지 */
     nodes.forEach(function (n) {
-      var it = n.r.it, ly = n.ly, hi = state.hiCode === it.code, dm = spot && !hi;
-      var lx1 = xRailR + 7, ly1 = n.y, lx2 = xLabel - 4, ly2 = ly;
-      if (Math.abs(ly2 - ly1) > 1.2 || Math.abs(lx2 - lx1) > 5) {
-        s += '<line class="v32-pv-lead' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x1="' + lx1 + '" y1="' + ly1.toFixed(1) + '" x2="' + lx2 + '" y2="' + ly2.toFixed(1) + '" stroke="' + (dm ? GRAY_LINE : 'rgba(15,23,42,.18)') + '"/>';
+      var it = n.it, hi = state.hiCode === it.code, dm = spot && !hi;
+      var lx1 = n.fx + 7.8, ly1 = n.fy, lx2 = xLabel - 5, ly2 = n.ly;
+      if (Math.abs(ly2 - ly1) > 1.0 || Math.abs(lx2 - lx1) > 4) {
+        s += '<line class="v32-pv-lead' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" x1="' + lx1.toFixed(1) + '" y1="' + ly1.toFixed(1) + '" x2="' + lx2.toFixed(1) + '" y2="' + ly2.toFixed(1) + '" stroke="' + (dm ? GRAY_LINE : 'rgba(15,23,42,.20)') + '"/>';
       }
+    });
+
+    /* 라벨(코드 · CP · 계획→실적/예상 · 이름) + 지연 알약 */
+    nodes.forEach(function (n) {
+      var it = n.it, ly = n.ly, hi = state.hiCode === it.code, dm = spot && !hi;
       var codeCol = it.cpRelated ? CP_INK : (it.completed ? '#1d4ed8' : '#334155');
       if (dm) codeCol = GRAY_TEXT;
-      var dateCol = dm ? GRAY_TEXT : '#6e6e73';
-      var dateTxt = mmdd(forecastOf(it));
-      s += '<g class="v32-pv-lbl' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '">';
-      s += '<text x="' + xLabel + '" y="' + (ly + 4).toFixed(1) + '" font-size="' + (compact ? 10 : 11) + '" font-weight="800" fill="' + codeCol + '">' + esc(it.code);
-      if (!compact) s += '<tspan dx="4" font-size="10.5" font-weight="600" fill="' + dateCol + '">' + esc(dateTxt) + '</tspan>';
-      s += '</text></g>';
-      if (it.cpRelated && !compact) {
-        var w1 = textW(it.code, fCode), w2 = textW(dateTxt, fDate);
-        var cpx = xLabel + w1 + 4 + w2 + 5;
-        s += '<rect class="v32-pv-cpbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + cpx.toFixed(1) + '" y="' + (ly - 8).toFixed(1) + '" width="18" height="11.5" rx="4" fill="' + (dm ? GRAY_CPBG : CP) + '"/>';
-        s += '<text class="v32-pv-cptxt' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (cpx + 9).toFixed(1) + '" y="' + (ly + 0.8).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="' + (dm ? GRAY_TEXT : '#fff') + '" class="mono">CP</text>';
+      var x = xLabel, cx;
+      s += '<g class="v32-pv-lbl' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" data-ly="' + ly.toFixed(1) + '">';
+      s += '<text class="v32-pv-txt v32-pv-codetxt" x="' + x + '" y="' + (ly + 4).toFixed(1) + '" font-size="' + fsCode + '" font-weight="800" fill="' + codeCol + '">' + esc(it.code) + '</text>';
+      cx = x + textW(it.code, fCode) + 4;
+      if (it.cpRelated) {
+        s += '<rect class="v32-pv-cpbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly - 8).toFixed(1) + '" width="18" height="11.5" rx="4" fill="' + (dm ? GRAY_CPBG : CP) + '"/>';
+        s += '<text class="v32-pv-cptxt mono' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (cx + 9).toFixed(1) + '" y="' + (ly + 0.8).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="' + (dm ? GRAY_TEXT : '#fff') + '">CP</text>';
+        cx += 18 + 4;
       }
+      s += '<text class="v32-pv-txt v32-pv-pdatetxt" x="' + cx.toFixed(1) + '" y="' + (ly + 3.6).toFixed(1) + '" font-size="' + fsPlan + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : '#94a3b8') + '">' + esc(mmdd(n.planIso)) + '</text>';
+      cx += textW('00/00', fPlan) + 3;
+      s += '<text class="v32-pv-txt v32-pv-arrowtxt" x="' + cx.toFixed(1) + '" y="' + (ly + 3.6).toFixed(1) + '" font-size="' + fsPlan + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : '#94a3b8') + '">→</text>';
+      cx += textW('→', fPlan) + 3;
+      var fcCol = dm ? GRAY_TEXT : (it.completed ? '#1d4ed8' : (it.cpRelated ? CP_INK : '#1f2937'));
+      s += '<text class="v32-pv-txt v32-pv-fdatetxt" x="' + cx.toFixed(1) + '" y="' + (ly + 3.6).toFixed(1) + '" font-size="' + fsFc + '" font-weight="800" fill="' + fcCol + '">' + esc(mmdd(n.fcIso)) + '</text>';
+      cx += textW('00/00', fFc) + 6;
+      if (!compact) {
+        s += '<text class="v32-pv-txt v32-pv-name' + (hi ? ' is-hi' : '') + '" x="' + cx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-size="' + fsName + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : (it.completed ? '#64748b' : '#1d1d1f')) + '">' + esc(fitText(it.nm, fName, pillX - 10 - cx)) + '</text>';
+      } else {
+        s += '<text class="v32-pv-txt v32-pv-name' + (hi ? ' is-hi' : '') + '" x="' + x + '" y="' + (ly + 16).toFixed(1) + '" font-size="' + fsName + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : (it.completed ? '#64748b' : '#1d1d1f')) + '">' + esc(fitText(it.nm, fName, W - 8 - x)) + '</text>';
+      }
+      s += '</g>';
       var pTxt, pFill, pStroke, pCol;
       if (it.completed) { pTxt = T('완료'); pFill = 'rgba(37,99,235,.12)'; pStroke = 'rgba(37,99,235,.38)'; pCol = '#1d4ed8'; }
       else if (it.diff != null && it.diff > 0) { pTxt = '+' + it.diff + dayUnit(); pFill = it.cpRelated ? 'rgba(220,38,38,.10)' : 'rgba(245,158,11,.16)'; pStroke = it.cpRelated ? 'rgba(220,38,38,.48)' : 'rgba(245,158,11,.55)'; pCol = it.cpRelated ? CP_INK : AMBER_INK; }
       else { pTxt = T('정상'); pFill = 'rgba(245,158,11,.08)'; pStroke = 'rgba(245,158,11,.32)'; pCol = AMBER_INK; }
       if (dm) { pFill = GRAY_BG; pStroke = GRAY_LINE; pCol = GRAY_TEXT; }
-      var px = W - 6 - pillW, py = ly - pillH / 2;
-      s += '<rect class="v32-pv-pillbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + px + '" y="' + py.toFixed(1) + '" width="' + pillW + '" height="' + pillH + '" rx="9" fill="' + pFill + '" stroke="' + pStroke + '"/>';
-      s += '<text class="v32-pv-pilltxt' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (px + pillW / 2) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + pCol + '">' + esc(pTxt) + '</text>';
-    });
-
-    /* 왼쪽 목록: 월 · 코드 칩 · 이름(원문, 줄바꿈 anywhere) · 계획일 */
-    var lastM = '';
-    rows.forEach(function (r) {
-      var it = r.it, cy = r.cy, hi = state.hiCode === it.code, dm = spot && !hi;
-      var mo = String(it.plan || '').slice(5, 7);
-      if (!compact && mo && mo !== lastM) {
-        lastM = mo;
-        s += '<text x="12" y="' + cy.toFixed(1) + '" transform="rotate(-90 12 ' + cy.toFixed(1) + ')" text-anchor="middle" font-size="9.5" font-weight="800" fill="#94a3b8">' + esc(T('{m}월').replace('{m}', String(parseInt(mo, 10)))) + '</text>';
-      }
-      var cw = it.cpRelated ? chipWC : chipWN;
-      var chFill = it.cpRelated ? 'rgba(220,38,38,.10)' : (it.completed ? 'rgba(37,99,235,.08)' : 'rgba(100,116,139,.10)');
-      var chStroke = it.cpRelated ? 'rgba(220,38,38,.48)' : (it.completed ? 'rgba(37,99,235,.32)' : 'rgba(100,116,139,.30)');
-      var chTxt = it.cpRelated ? CP_INK : (it.completed ? '#1d4ed8' : '#334155');
-      var cpTxtCol = CP_INK;
-      if (dm) { chFill = GRAY_BG; chStroke = GRAY_LINE; chTxt = GRAY_TEXT; cpTxtCol = GRAY_TEXT; }
-      s += '<rect class="v32-pv-chipbg' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + xChip + '" y="' + (cy - 10).toFixed(1) + '" width="' + cw + '" height="20" rx="6" fill="' + chFill + '" stroke="' + chStroke + '"/>';
-      s += '<text class="v32-pv-chipcode' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (xChip + (it.cpRelated ? (compact ? 15 : 17) : cw / 2)) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 10.5 : 11.5) + '" font-weight="800" fill="' + chTxt + '" class="mono">' + esc(it.code) + '</text>';
-      if (it.cpRelated) s += '<text class="v32-pv-chipcp' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (xChip + cw - (compact ? 10 : 12)) + '" y="' + (cy + 3.4).toFixed(1) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="' + cpTxtCol + '" class="mono">CP</text>';
-      var y0n = cy - (r.lines.length * 15) / 2 + 11.5;
-      r.lines.forEach(function (ln, li) {
-        s += '<text class="v32-pv-name' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + xName + '" y="' + (y0n + li * 15).toFixed(1) + '" font-size="' + fsName + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : (it.completed ? '#64748b' : '#1d1d1f')) + '">' + esc(ln) + '</text>';
-      });
-      s += '<text class="v32-pv-plandate' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + xPlan + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-size="' + (compact ? 9.5 : 10.8) + '" fill="' + (dm ? GRAY_TEXT : '#64748b') + '" font-weight="600" class="mono">' + esc(mmdd(it.plan)) + '</text>';
+      var py = ly - pillH / 2;
+      s += '<rect class="v32-pv-pillbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + pillX + '" y="' + py.toFixed(1) + '" width="' + pillW + '" height="' + pillH + '" rx="9" fill="' + pFill + '" stroke="' + pStroke + '"/>';
+      s += '<text class="v32-pv-pilltxt' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (pillX + pillW / 2) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 9.5 : 10.5) + '" font-weight="800" fill="' + pCol + '">' + esc(pTxt) + '</text>';
     });
 
     s += '</svg>';
@@ -8760,7 +8826,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var clb = el('v32DrawerClose'); if (clb) clb.setAttribute('aria-label', T('세로 피벗 드로어 닫기'));
     var swl = el('v32HideDone'); if (swl) swl.setAttribute('aria-label', T('완료 마일스톤 숨기기'));
     var ttl = el('v32DrawerTitle'); if (ttl) ttl.textContent = T('전체 타임라인') + ' (' + all.length + ')';
-    var sub = el('v32DrawerSub'); if (sub) sub.textContent = T('90° 세로 피벗 2단 레일 — 왼쪽 계획 ◆ · 오른쪽 실적/예상 ● · 사선 화살표 = 밀림 폭 · 행을 클릭하면 그 마일스톤만 색상');
+    var sub = el('v32DrawerSub'); if (sub) sub.textContent = T('단일 달력 날짜 축 — 왼쪽 계획 ◆ · 오른쪽 실적/예상 ● · 사선 화살표 = 밀림 폭 (↘ 지연 · → 정상 · ↗ 단축) · 행을 클릭하면 그 마일스톤만 색상');
     var sw = el('v32HideDone');
     if (sw) {
       sw.setAttribute('aria-checked', state.hideDone ? 'true' : 'false');
@@ -8979,8 +9045,8 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
 /* ====================================================================
    v37 draft (r4) — 제안 탭 (v36 1:1 복제 위에 제안 탭만 최소 이식)
    · 01 제안 요약: 계획 03/26 → 조치 전 예상 05/03 → 제안 적용 예상 04/20 · 13일 회복
-   · 범위 토글(인허가 포함 04/20 ↔ 시공만 04/06) · 모드(지배 CP 9개 ↔ 확장 검토 70개)
-   · 샘플 데이터 출처 1줄 명시 (9개 = 100개 Activity 샘플 추출 · 70개 = 대규모 묶음 표시 테스트용)
+   · 범위 토글(인허가 포함 04/20 ↔ 시공만 04/06) · 범위는 지배 CP 9개 고정 (테스트용 확장 검토 70개 토글 제거)
+   · 샘플 데이터 출처 1줄 명시 (지배 CP 9개 = 100개 Activity 샘플 추출)
    · 드로어 호버 카드 정확히 3줄: 코드·공정명 / 잔여 물량·기간 / 속도(또는 제약 배지)
    · 02 R1 → R6 역동 축소 막대: 단계 알약(모바일 1줄 가로 스크롤) · 재생 버튼·자동 재생 없음
         누적 막대 = 남은 기간(CP #334155 / 비CP #64748b) + 누적 단축 기간 1개 회색 빗금(내부 구분선 0)
@@ -9071,13 +9137,9 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
               '<span class="pp-scope-sep" aria-hidden="true">↔</span>' +
               '<button type="button" class="pp-scope-btn" data-scope="noa1100" aria-pressed="false">' + L('시공만 04/06', 'Construction only 04/06') + '</button>' +
             '</div>' +
-            '<div class="pp-mode" id="ppModeSeg" role="group" aria-label="' + L('지배 CP · 확장 검토 전환', 'Dominant CP / scale check switch') + '">' +
-              '<button type="button" class="pp-mode-btn is-on" data-mode="9" aria-pressed="true">' + L('지배 CP 9개', 'Dominant CP (9)') + '</button>' +
-              '<button type="button" class="pp-mode-btn" data-mode="70" aria-pressed="false">' + L('확장 검토 70개', 'Scale check (70)') + '</button>' +
-            '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="pp-origin" id="ppOrigin">' + L('샘플 데이터 기준 · 지배 CP 9개 = 100개 Activity 샘플 추출 · 확장 검토 70개 = 대규모 묶음 표시 테스트용', 'Sample data · Dominant CP 9 = extracted from the 100-Activity sample · Scale check 70 = WBS grouping display test') + '</div>' +
+        '<div class="pp-origin" id="ppOrigin">' + L('샘플 데이터 기준 · 지배 CP 9개 = 100개 Activity 샘플 추출', 'Sample data · Dominant CP 9 = extracted from the 100-Activity sample') + '</div>' +
         '<article class="pp-card" id="ppCard">' +
           '<div class="pp-chead">' +
             '<div class="pp-chead-l">' +
@@ -9255,14 +9317,12 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
 
   function buildRows() {
     var sc = SC();
-    var data = (S.mode === 70) ? sc.groups70 : sc.acts9.filter(function (a) { return a.id !== 'M21'; });
+    var data = sc.acts9.filter(function (a) { return a.id !== 'M21'; });
     var html = '';
-    data.forEach(function (d) { html += (S.mode === 70) ? groupRowHTML(d) : actRowHTML(d); });
+    data.forEach(function (d) { html += actRowHTML(d); });
     var host = $('ppRows');
     host.innerHTML = html;
-    $('ppAxLeft').textContent = (S.mode === 70)
-      ? L('활동 · 확장 검토 70개', 'Activity · Scale check (70)')
-      : L('활동 · 지배 CP 9개', 'Activity · Dominant CP (9)');
+    $('ppAxLeft').textContent = L('활동 · 지배 CP 9개', 'Activity · Dominant CP (9)');
     ROWS = [];
     var els = host.children;
     for (var i = 0; i < els.length; i++) {
@@ -9344,12 +9404,6 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       var on = sb[i].getAttribute('data-scope') === S.scope;
       sb[i].classList.toggle('is-on', on);
       sb[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    var mb = document.querySelectorAll('#ppModeSeg [data-mode]');
-    for (var j = 0; j < mb.length; j++) {
-      var onm = Number(mb[j].getAttribute('data-mode')) === S.mode;
-      mb[j].classList.toggle('is-on', onm);
-      mb[j].setAttribute('aria-pressed', onm ? 'true' : 'false');
     }
   }
 
@@ -9487,11 +9541,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
       var ids = (st.bumps || []).map(function (b) { return b.id; });
       if (ids.length) {
         ROWS.forEach(function (row) {
-          var hit = false;
-          if (S.mode === 70) {
-            var ps = row.data.parents || [];
-            hit = ps.some(function (x) { return ids.indexOf(x) >= 0; });
-          } else hit = ids.indexOf(row.data.id) >= 0;
+          var hit = ids.indexOf(row.data.id) >= 0;
           if (hit && row.el.classList.contains('is-cp')) row.el.classList.add('is-pulse');
         });
         if (document.querySelector('#ppRows .pp-row.is-pulse')) {
@@ -10440,21 +10490,13 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     root.__ppBound = true;
 
     root.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('[data-scope],[data-mode],[data-sel],[data-close],[data-act],[data-group],[data-pp-backdrop]') : null;
+      var t = e.target.closest ? e.target.closest('[data-scope],[data-sel],[data-close],[data-act],[data-group],[data-pp-backdrop]') : null;
       if (!t) return;
       if (t.hasAttribute('data-pp-backdrop')) { if (S.drawer) closeDrawer(); return; }
       if (t.hasAttribute('data-scope')) {
         var scp = t.getAttribute('data-scope');
         if (scp === S.scope) return;
         S.scope = scp; S.sel = 7;
-        if (S.drawer) { closeDrawer(); S.drawer = null; }
-        renderAll();
-        return;
-      }
-      if (t.hasAttribute('data-mode')) {
-        var md = Number(t.getAttribute('data-mode'));
-        if (md === S.mode) return;
-        S.mode = md; S.sel = 7;
         if (S.drawer) { closeDrawer(); S.drawer = null; }
         renderAll();
         return;
