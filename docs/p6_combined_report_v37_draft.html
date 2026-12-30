@@ -2791,25 +2791,35 @@ body.drawer-open{overflow:hidden}
   #ppRoot .print-foot{border-top:1px solid #d2d2d7;padding-top:4px;margin-top:10px;font-size:7pt;color:#6e6e73;line-height:1.5}
 }
 
-/* v37 r6 — 전체 타임라인: 세로 지하철 트랙 (단일 달력 세로 축 · 교차 0개 · 완료 예측 탭 드로어) */
-#fxRoot .v32-pv .v32-pv-txt{paint-order:stroke;stroke:rgba(250,251,253,.92);stroke-width:3px;stroke-linejoin:round}
-#fxRoot .v32-pv .v32-pv-row{pointer-events:none}
-#fxRoot .v32-pv .v32-pv-row.is-dim{opacity:.2}
-#fxRoot .v32-pv .v32-pv-lead.is-dim{opacity:.12}
-#fxRoot .v32-pv .v32-pv-ghost{fill:none;stroke-width:2}
-/* v37 r6 — 02 공기 단축 시뮬레이션: '시뮬레이션' 소제목 (단계 알약 행 바로 위) */
-#ppRoot .pp-sublabel{display:flex;align-items:center;gap:7px;margin:14px 2px 0;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:#6e6e73;line-height:1.2}
-#ppRoot .pp-sublabel::before{content:"";display:inline-block;width:3px;height:11px;border-radius:2px;background:#0071e3}
-#ppRoot .pp-sublabel + .pp-controls{margin-top:6px}
-@media (max-width: 640px){
-  #ppRoot .pp-sublabel{margin-top:10px;font-size:11px}
-  #ppRoot .pp-sublabel + .pp-controls{margin-top:5px}
-}
+/* v37 r7 — 전체 타임라인: v36 2단 세로 피벗 복원 (단일 달력 Y축 dateToY · 선택 집중 시 나머지 opacity .2) */
+#fxRoot .v32-pv .is-dim{opacity:.2}
+#fxRoot .v32-pv .is-dimt{opacity:.2}
 #fxRoot .v32-pv .v32-pv-band{transition:fill .18s}
-#fxRoot .v32-pv .v32-pv-row.is-hi .v32-pv-name{fill:#0f172a}
-#fxRoot .v32-pv .v32-pv-lane.is-hi{stroke-width:4.6}
-#fxRoot .v32-pv.is-hovering .v32-pv-row:not(.is-hov){opacity:.2}
-#fxRoot .v32-pv.is-hovering .v32-pv-band.is-hov{fill:rgba(100,116,139,.10)}
+#fxRoot .v32-pv .v32-pv-conn{transition:opacity .18s}
+
+/* v37 r7 — 02 공기 단축 시뮬레이션: 기준 | 시뮬레이션(1차~6차) | 최종 예상 2단 알약 그리드 */
+#ppRoot .pp-simscroll{margin:12px -2px 0;padding:4px 2px 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#ppRoot .pp-simscroll::-webkit-scrollbar{display:none}
+#ppRoot .pp-simgrid{display:grid;grid-template-columns:auto repeat(6,minmax(58px,1fr)) auto;grid-template-rows:auto auto;column-gap:8px;row-gap:6px;align-items:stretch;min-width:100%}
+#ppRoot .pp-simlabel{grid-column:2 / 8;grid-row:1;display:flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:999px;
+  background:rgba(0,113,227,.08);border:1px solid rgba(148,163,184,.35);color:#334155;font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1;white-space:nowrap}
+#ppRoot .pp-simgrid .pp-step{width:100%;min-height:38px;height:38px;padding:0 10px;border-radius:999px}
+#ppRoot .pp-simgrid .pp-step.pp-step-span{height:auto;min-height:0;padding:0 14px}
+#ppRoot .pp-simgrid .pp-step[data-sel="0"]{grid-column:1;grid-row:1 / 3}
+#ppRoot .pp-simgrid .pp-step[data-sel="1"]{grid-column:2;grid-row:2}
+#ppRoot .pp-simgrid .pp-step[data-sel="2"]{grid-column:3;grid-row:2}
+#ppRoot .pp-simgrid .pp-step[data-sel="3"]{grid-column:4;grid-row:2}
+#ppRoot .pp-simgrid .pp-step[data-sel="4"]{grid-column:5;grid-row:2}
+#ppRoot .pp-simgrid .pp-step[data-sel="5"]{grid-column:6;grid-row:2}
+#ppRoot .pp-simgrid .pp-step[data-sel="6"]{grid-column:7;grid-row:2}
+#ppRoot .pp-simgrid .pp-step[data-sel="7"]{grid-column:8;grid-row:1 / 3}
+@media (max-width: 640px){
+  #ppRoot .pp-simscroll{margin:10px -14px 0;padding:4px 14px 6px 2px}
+  #ppRoot .pp-simgrid{grid-template-columns:auto repeat(6,minmax(48px,1fr)) auto;column-gap:6px;row-gap:5px;min-width:520px}
+  #ppRoot .pp-simlabel{height:24px;font-size:11.5px;padding:0 8px}
+  #ppRoot .pp-simgrid .pp-step{min-height:44px;height:44px;padding:0 10px;font-size:13px}
+  #ppRoot .pp-simgrid .pp-step.pp-step-span{height:auto;min-height:0;padding:0 12px}
+}
 
 </style>
 </head>
@@ -3254,7 +3264,7 @@ body.drawer-open{overflow:hidden}
 <div class="print-only print-head" id="pp-printHead">
   <div><div class="ph-title" id="pp-printTitle"><span class="p6i18n" data-ko="P6 제안 보고서">P6 제안 보고서</span></div><div class="ph-sub" id="pp-printSub"></div></div>
   <div class="ph-right">
-    <div class="ph-brandrow"><span class="ph-ver" id="pp-printVer"><span class="p6i18n" data-ko="v37 초안 r6 · 생성 2026-12-30 15:55">v37 초안 r6 · 생성 2026-12-30 15:55</span></span><span class="ph-by">made by mikael.aum</span></div>
+    <div class="ph-brandrow"><span class="ph-ver" id="pp-printVer"><span class="p6i18n" data-ko="v37 초안 r7 · 생성 2026-12-30 16:40">v37 초안 r7 · 생성 2026-12-30 16:40</span></span><span class="ph-by">made by mikael.aum</span></div>
     <div class="ph-meta" id="pp-printMeta"></div>
   </div>
 </div>
@@ -3313,15 +3323,8 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
 <script id="v37-i18n-patch">
 (function () {
   var I = window.__P6I18N; if (!I) return;
-  var S = {"P6 제안 보고서": "P6 Proposal Report", "v37 초안 r6 · 생성 2026-12-30 15:55": "v37 draft r6 · Generated 2026-12-30 15:55"};
+  var S = {"P6 제안 보고서": "P6 Proposal Report", "v37 초안 r7 · 생성 2026-12-30 16:40": "v37 draft r7 · Generated 2026-12-30 16:40"};
   for (var k in S) if (I.static[k] === undefined) I.static[k] = S[k];
-})();
-</script>
-<script id="v37r6-i18n-patch">
-(function () {
-  var I = window.__P6I18N; if (!I) return;
-  var S = {"전체 타임라인 — 단일 달력 세로 축 마일스톤별 세로 트랙": "Full timeline — single vertical calendar axis, one vertical track per milestone", "단일 달력 세로 축 — ◆ 계획 · ● 실적/예상 세로선 = 지연 폭 · 행을 클릭하면 그 마일스톤만 색상": "Single vertical calendar axis — ◆ plan · ● actual/forecast vertical line = slippage · click a row to keep only that milestone colored", "세로선 = 지연 폭 (계획 → 실적/예상)": "Vertical line = slippage (plan → actual/forecast)"};
-  for (var k in S) { if (I.js[k] === undefined) I.js[k] = S[k]; if (I.static[k] === undefined) I.static[k] = S[k]; }
 })();
 </script>
 <script id="fx-engine">
@@ -8561,279 +8564,295 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     packKey(list, top, bot, 15, 'ly');
   }
 
-  /* ---------------- v37 r6 — 세로 지하철 트랙 타임라인 (단일 달력 축 · 교차 0개) ----------------
-     · 왼쪽에 하나뿐인 세로 달력 축(11/01, 11/15 … 05/01 + 기준일 12/18 가로 점선)을 두고
-       마일스톤마다 '세로 트랙 1개'를 greedy 구간 패킹으로 빈 레인에 배정한다(겹치면 다음 레인).
-     · ◆ 계획일 → 같은 x 위를 곧장 아래로 내려가는 세로선(사선 0개!) → ● 실적/예상일.
-         CP = 빨강 · 일반 지연 = 앰버 · 0일이면 점 1개(완료 파랑 · 일정 내 녹색).
-     · 오른쪽에는 실적/예상일 시간순으로 정렬한 라벨 목록(코드 · CP · 계획→실적/예상 · 이름 · 알약),
-       PAV 최소제곱으로 최소 간격 30px 를 지키고, 트랙에서 라벨까지 가는 옅은 수평 지시선(opacity .35)으로 잇는다.
-     · 행을 클릭하면 그 마일스톤의 세로 트랙(◆ + 세로선 + ● + 라벨)만 진하게, 나머지는 opacity .2.
-     · 좁은 화면(compact): 레인 간격을 좁히고 라벨을 두 줄로 접는다.
-  -------------------------------------------------------------------------------- */
+  /* =====================================================================
+     v37 r7 — 전체 타임라인(21): 원래 v36 2단 세로 피벗 구조 그대로.
+     왼쪽 ◆(계획) · 오른쪽 ●(실적/예상) · 기준일 12/18 선만 하나의 달력 Y축
+     dateToY(date) 위에 올린다.
+       · 같은 날짜 묶음은 그 날짜 Y 를 중심으로 최소 간격(minGap)만큼 대칭으로 벌린다
+       · 제때(delta 0) 마일스톤은 왼쪽 ◆ 와 오른쪽 ● 를 같은 Y 로 고정 → 수평 →
+       · 지연(delta > 0)은 오른쪽 ● 가 왼쪽 ◆ 보다 항상 아래 → ↘
+     ===================================================================== */
   function buildPivot(all, vis) {
     var host = el('v32RailScroll');
     var W = Math.max(300, Math.floor((host && host.clientWidth) ? host.clientWidth : 620));
     var compact = W < 560;
-    var MONO = 'ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace';
-    var C_CP = '#dc2626', C_CPTX = '#b91c1c';
-    var C_AMB = '#d97706', C_AMBTX = '#92400e';
-    var C_BLUE = '#2563eb', C_BLUETX = '#1d4ed8';
-    var C_GRN = '#16a34a', C_GRNTX = '#15803d';
-    var C_FAINT = '#94a3b8';
-    var spot = !!state.hiCode;
-    var rows = vis.slice().sort(byPlan);
-    var n = rows.length;
-
-    /* 글자 크기 — 데스크톱 / 컴팩트 */
-    var fsCode = compact ? 10.5 : 11;
-    var fsName = compact ? 10 : 11.5;
-    var fsPlan = compact ? 8.5 : 10;
-    var fsFc = compact ? 9 : 10.5;
-    var fsPill = compact ? 9.5 : 10.5;
-    var fsTick = compact ? 8.5 : 10;
-    var fCode = '800 ' + fsCode + 'px ' + SANS;
+    var fsName = compact ? 11 : 12.5;
     var fName = '600 ' + fsName + 'px ' + SANS;
-    var fPlan = '600 ' + fsPlan + 'px ' + MONO;
-    var fFc = '800 ' + fsFc + 'px ' + MONO;
-    var fPill = '800 ' + fsPill + 'px ' + SANS;
-    var fTickM = '800 ' + fsTick + 'px ' + MONO;
-    var fTickm = '600 ' + fsTick + 'px ' + MONO;
-    var fCut = '800 ' + (compact ? 8 : 9.5) + 'px ' + SANS;
-    var fCp = '800 ' + (compact ? 7.4 : 7.8) + 'px ' + MONO;
+    var fCode = '800 ' + (compact ? 10 : 11) + 'px ' + SANS;
+    var fDate = '600 10.5px ' + SANS;
+    var fPlan = '600 ' + (compact ? 9.5 : 10.8) + 'px ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace';
+    var planW = Math.ceil(textW('00/00', fPlan));
+    var xChip = compact ? 6 : 20;
+    var chipWN = compact ? 38 : 44, chipWC = compact ? 52 : 60;
+    var xName = xChip + (compact ? 58 : 76);
+    var xRailL = Math.round(compact ? W * 0.46 : W - 290);
+    var xRailR = Math.round(compact ? W * 0.68 : W - 194);
+    var xLabel = xRailR + (compact ? 7 : 15);
+    var xPlan = xRailL - (compact ? 6 : 10);
+    var nameW = Math.max(36, xPlan - planW - 8 - xName);
+    var topH = 46;
+    var LH = 15;                         /* 이름 한 줄 높이 */
+    var padL = compact ? 8 : 10;         /* 왼쪽 이웃 행 사이 숨통 */
+    var gapR = compact ? 21 : 22;        /* 오른쪽 라벨 · 알약 최소 간격 */
+    var SCALE = compact ? 8.5 : 8.0;     /* px / 일 — 왼쪽 ◆ · 오른쪽 ● 가 함께 쓰는 단일 달력 축 */
+    var pillW = compact ? 42 : 50, pillH = 18;
+    var spot = !!state.hiCode;
 
-    /* 1) 행 모델 — 계획일·실적/예상일·지연 일수·오른쪽 알약 문구 */
-    var R = rows.map(function (it) {
-      var pIso = it.plan || '', fIso = forecastOf(it) || it.plan || '';
-      var pd = dayN(pIso), fd = dayN(fIso);
-      var delta = (pd != null && fd != null) ? (fd - pd) : 0;
-      var pTxt, pFill, pStroke, pCol;
-      if (it.completed) {
-        pTxt = T('완료'); pFill = 'rgba(37,99,235,.12)'; pStroke = 'rgba(37,99,235,.38)'; pCol = C_BLUETX;
-      } else if (it.diff != null && it.diff > 0) {
-        pTxt = '+' + it.diff + dayUnit();
-        pFill = it.cpRelated ? 'rgba(220,38,38,.10)' : 'rgba(245,158,11,.16)';
-        pStroke = it.cpRelated ? 'rgba(220,38,38,.48)' : 'rgba(245,158,11,.55)';
-        pCol = it.cpRelated ? C_CPTX : C_AMBTX;
-      } else if (it.diff != null && it.diff < 0) {
-        pTxt = T('{n}일 앞섬').replace('{n}', String(-it.diff));
-        pFill = 'rgba(22,163,74,.12)'; pStroke = 'rgba(22,163,74,.42)'; pCol = C_GRNTX;
-      } else {
-        pTxt = T('정상'); pFill = 'rgba(22,163,74,.10)'; pStroke = 'rgba(22,163,74,.42)'; pCol = C_GRNTX;
-      }
-      return { it: it, pIso: pIso, fIso: fIso, pd: pd, fd: fd, delta: delta, pTxt: pTxt, pFill: pFill, pStroke: pStroke, pCol: pCol, ly: 0 };
+    /* 1) 왼쪽 목록 행 — 계획일 순(원래 순서). 줄바꿈 줄 수로 행 높이 · 간격을 정한다 */
+    var rows = [], i;
+    vis.forEach(function (it) {
+      var lines = wrapText(it.nm, nameW, fName);
+      rows.push({ it: it, lines: lines, plan: dayN(it.plan), fc: dayN(forecastOf(it)) });
     });
+    var cut = dayN(cutDate());
 
-    /* 2) 세로 달력 축 — 계획일·실적/예상일·기준일을 모두 감싸는 하나의 날짜 범위 */
+    /* 2) 단일 달력 세로 축 — dateToY(date). 왼쪽 ◆ · 오른쪽 ● · 기준일 선이 모두 이 함수를 쓴다 */
     var dvals = [];
-    R.forEach(function (r2) { if (r2.pd != null) dvals.push(r2.pd); if (r2.fd != null) dvals.push(r2.fd); });
-    var ci = dayN(cutDate()); if (ci != null) dvals.push(ci);
+    rows.forEach(function (r) { if (r.plan != null) dvals.push(r.plan); if (r.fc != null) dvals.push(r.fc); });
+    if (cut != null) dvals.push(cut);
     if (!dvals.length) dvals = [0, 1];
-    var dMin = Math.min.apply(null, dvals) - 3;
-    var dMax = Math.max.apply(null, dvals) + 3;
-    var spanDays = Math.max(1, dMax - dMin);
-    var TOP = compact ? 12 : 14, BOT = 14;
-    var scale = compact ? 4.8 : 5.2;
-    function dateToY(d) { return TOP + (d - dMin) * scale; }
-    function pad2(v) { return (v < 10 ? '0' : '') + v; }
-    function isoOf(d) { var dt = new Date(d * 86400000); return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate()); }
-    var H = Math.ceil(dateToY(dMax) + BOT);
+    var dMin = Math.min.apply(null, dvals) - 3, dMax = Math.max.apply(null, dvals) + 3;
+    var railTop = topH;
+    function dateToY(d) { return railTop + (d - dMin) * SCALE; }
+    var railBot = dateToY(dMax);
 
-    /* 3) 왼쪽 눈금 열 · 세로 레인 · 오른쪽 라벨 열 */
-    var ct = T('기준일') + ' ' + mmdd(cutDate());
-    var cwid = Math.round(textW(ct, fCut) + (compact ? 10 : 12));
-    var xTickR = Math.max(compact ? 44 : 60, (ci != null ? cwid + 4 : 0), Math.round(textW('00/00', fTickM) + 8));
-    var laneStep = compact ? 10 : 17;
-    var xLane0 = xTickR + (compact ? 8 : 12);
-    var pillH = compact ? 17 : 18;
-    var pillW = Math.ceil(Math.max.apply(null, R.map(function (r2) { return textW(r2.pTxt, fPill); }).concat([textW(T('완료'), fPill), textW(T('정상'), fPill), 1]))) + (compact ? 12 : 14);
-    var pillX = W - 6 - pillW;
-    var dateRight = pillX - 6;
+    function gapL(a, b) { return (a.lines.length + b.lines.length) * LH / 2 + padL; }
 
-    /* 4) 구간 패킹 — 지연 마일스톤의 [계획 y, 실적/예상 y] 구간을 빈 레인에 greedy 배정 */
-    var PACK = compact ? 5 : 6;
-    var order = R.slice().sort(function (a, b) {
-      var pa = a.pd == null ? -1e12 : a.pd, pb = b.pd == null ? -1e12 : b.pd;
-      if (pa !== pb) return pa - pb;
-      var fa = a.fd == null ? -1e12 : a.fd, fb = b.fd == null ? -1e12 : b.fd;
-      if (fa !== fb) return fa - fb;
-      return codeNum(a.it.code) - codeNum(b.it.code);
-    });
-    var laneEnds = [], laneOf = {};
-    order.forEach(function (r2) {
-      var ya = dateToY(r2.pd == null ? dMin : r2.pd), yb = dateToY(r2.fd == null ? dMin : r2.fd);
-      var ys = Math.min(ya, yb), ye = Math.max(ya, yb);
-      var li = -1;
-      for (var k = 0; k < laneEnds.length; k++) { if (ys > laneEnds[k] + PACK) { li = k; break; } }
-      if (li < 0) { laneEnds.push(ye); li = laneEnds.length - 1; } else laneEnds[li] = ye;
-      laneOf[r2.it.code] = li;
-    });
-    var nLanes = Math.max(1, laneEnds.length);
-    function laneX(li) { return xLane0 + li * laneStep; }
-    var xLabel = Math.round(xLane0 + (nLanes - 1) * laneStep + (compact ? 9 : 11));
-
-    /* 5) 라벨 목록 — 실적/예상일 시간순 정렬 + minGap 30px 최소제곱(PAV) 배치 */
-    var lab = R.slice().sort(function (a, b) {
-      var fa = a.fd == null ? -1e12 : a.fd, fb = b.fd == null ? -1e12 : b.fd;
-      if (fa !== fb) return fa - fb;
-      var pa = a.pd == null ? -1e12 : a.pd, pb = b.pd == null ? -1e12 : b.pd;
-      if (pa !== pb) return pa - pb;
-      return codeNum(a.it.code) - codeNum(b.it.code);
-    });
-    var MIN_GAP = 30;
+    /* 3) 왼쪽 ◆ — 계획일 같은 행끼리 그 날짜 Y 를 중심으로 대칭으로 벌리고, 겹치면 아래로만 민다 */
+    rows.forEach(function (r) { r.yL = dateToY(r.plan != null ? r.plan : dMin); });
     (function () {
-      var anchors = lab.map(function (r2) { return dateToY(r2.fd == null ? dMin : r2.fd); });
-      var blocks = [], i, k;
-      for (i = 0; i < anchors.length; i++) {
-        blocks.push({ m: anchors[i] - i * MIN_GAP, n: 1 });
-        while (blocks.length > 1 && blocks[blocks.length - 2].m > blocks[blocks.length - 1].m) {
-          var b2 = blocks.pop(), b1 = blocks.pop();
-          blocks.push({ m: (b1.m * b1.n + b2.m * b2.n) / (b1.n + b2.n), n: b1.n + b2.n });
-        }
+      var g = [], j;
+      function flush() {
+        if (g.length < 2) { g = []; return; }
+        var acc = 0, mid, k;
+        for (k = 1; k < g.length; k++) acc += gapL(rows[g[k - 1]], rows[g[k]]);
+        mid = acc / 2;
+        rows[g[0]].yL = rows[g[0]].yL - mid;
+        acc = 0;
+        for (k = 1; k < g.length; k++) { acc += gapL(rows[g[k - 1]], rows[g[k]]); rows[g[k]].yL = rows[g[0]].yL + acc; }
+        g = [];
       }
-      var out = [], bi;
-      for (bi = 0; bi < blocks.length; bi++) for (k = 0; k < blocks[bi].n; k++) out.push(blocks[bi].m);
-      for (i = 0; i < anchors.length; i++) lab[i].ly = out[i] + i * MIN_GAP;
-      var labTop = TOP + 6, labBot = H - 12;
-      if (lab.length && lab[0].ly < labTop) {
-        lab[0].ly = labTop;
-        for (i = 1; i < lab.length; i++) if (lab[i].ly < lab[i - 1].ly + MIN_GAP) lab[i].ly = lab[i - 1].ly + MIN_GAP;
+      for (j = 0; j < rows.length; j++) {
+        if (g.length && rows[g[g.length - 1]].plan !== rows[j].plan) flush();
+        g.push(j);
       }
-      if (lab.length && lab[lab.length - 1].ly > labBot) {
-        lab[lab.length - 1].ly = labBot;
-        for (i = lab.length - 2; i >= 0; i--) if (lab[i].ly > lab[i + 1].ly - MIN_GAP) lab[i].ly = lab[i + 1].ly - MIN_GAP;
-      }
+      flush();
     })();
-    function fitText(txt, font, maxW) {
-      var tx = String(txt == null ? '' : txt);
-      if (textW(tx, font) <= maxW) return tx;
-      var lo = 0, hi = tx.length;
-      while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (textW(tx.slice(0, mid) + '…', font) <= maxW) lo = mid; else hi = mid - 1; }
-      return tx.slice(0, lo) + '…';
+    for (i = 0; i < rows.length; i++) {
+      var limL = i ? rows[i - 1].yL + gapL(rows[i - 1], rows[i]) : railTop + rows[i].lines.length * LH / 2 + 2;
+      if (rows[i].yL < limL) rows[i].yL = limL;
+    }
+    for (i = rows.length - 1; i >= 0; i--) {
+      var capL = i < rows.length - 1 ? rows[i + 1].yL - gapL(rows[i], rows[i + 1]) : railBot;
+      if (rows[i].yL > capL) rows[i].yL = capL;
     }
 
-    var s = '<svg id="v32Pivot" class="v32-pv' + (spot ? ' is-spot' : '') + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('전체 타임라인 — 단일 달력 세로 축 마일스톤별 세로 트랙')) + '">';
+    /* 4) 오른쪽 ● — 실적/예상일 같은 ● 끼리 그 날짜 Y 를 중심으로 대칭으로 벌린다.
+          제때(delta 0) ● 는 왼쪽 ◆ 와 같은 Y 로 고정(수평 →), 지연 ● 는 아래로만 민다(↘). */
+    var rorder = rows.slice().sort(function (a, b) {
+      var fa = a.fc == null ? 9e9 : a.fc, fb = b.fc == null ? 9e9 : b.fc;
+      if (fa !== fb) return fa - fb;
+      return codeNum(a.it.code) - codeNum(b.it.code);
+    });
+    rorder.forEach(function (r) { r.onTime = (r.plan === r.fc); r.yR = dateToY(r.fc != null ? r.fc : dMin); });
+    (function () {
+      var g = [], j;
+      function flush() {
+        if (g.length < 2) { g = []; return; }
+        var mid = (g.length - 1) * gapR / 2, k, base = rorder[g[0]].yR - mid;
+        for (k = 0; k < g.length; k++) rorder[g[k]].yR = base + k * gapR;
+        g = [];
+      }
+      for (j = 0; j < rorder.length; j++) {
+        if (g.length && rorder[g[g.length - 1]].fc !== rorder[j].fc) flush();
+        g.push(j);
+      }
+      flush();
+    })();
+    rorder.forEach(function (r) { if (r.onTime) r.yR = r.yL; });
+    for (var rp = 0; rp < 2; rp++) {
+      for (i = 0; i < rorder.length; i++) {
+        if (rorder[i].onTime) continue;
+        var needR = i ? rorder[i - 1].yR + gapR : railTop + 8;
+        if (rorder[i].yR < needR) rorder[i].yR = needR;
+      }
+      for (i = rorder.length - 1; i >= 0; i--) {
+        if (rorder[i].onTime) continue;
+        var capR = i < rorder.length - 1 ? rorder[i + 1].yR - gapR : Infinity;
+        if (rorder[i].yR > capR) rorder[i].yR = capR;
+      }
+    }
+
+    /* 5) 행 칸(밴드) · 전체 높이 — 왼쪽 행 사이 중간선을 칸 경계로 쓴다 */
+    var botMax = railBot + 10;
+    rows.forEach(function (r) {
+      r.cy = r.yL;
+      botMax = Math.max(botMax, r.cy + r.lines.length * LH / 2 + 8, r.yR + 14);
+    });
+    if (cut != null) botMax = Math.max(botMax, dateToY(cut) + 16);
+    var H = Math.ceil(botMax + 8);
+    rows.forEach(function (r, k) {
+      r.top = (k === 0) ? railTop : (rows[k - 1].cy + r.cy) / 2;
+      r.bot = (k === rows.length - 1) ? H - 4 : (r.cy + rows[k + 1].cy) / 2;
+      r.h = r.bot - r.top;
+    });
+    var railBottom = H - 12;
+
+    var s = '<svg id="v32Pivot" class="v32-pv' + (spot ? ' is-spot' : '') + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" data-dmin="' + dMin + '" data-scale="' + SCALE + '" data-top="' + railTop + '" role="img" aria-label="' + esc(T('전체 타임라인 — 90° 세로 피벗 2단 레일')) + '">';
     s += '<defs>'
+      + '<marker id="v32ArrAmber" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="' + AMBER + '"/></marker>'
+      + '<marker id="v32ArrCP" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="' + CP + '"/></marker>'
+      + '<marker id="v32ArrBlue" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>'
+      + '<marker id="v32ArrGreen" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>'
+      + '<marker id="v32ArrDim" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="' + GRAY_LINE + '"/></marker>'
+      + '<linearGradient id="v32RailL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/></linearGradient>'
+      + '<linearGradient id="v32RailR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="' + AMBER + '"/></linearGradient>'
       + '<radialGradient id="v32GlowAmber" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></radialGradient>'
       + '<radialGradient id="v32GlowCP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fecaca"/><stop offset=".55" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></radialGradient>'
       + '<radialGradient id="v32GlowBlue" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#93c5fd"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient>'
       + '<radialGradient id="v32GlowGreen" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#bbf7d0"/><stop offset=".55" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></radialGradient>'
       + '</defs>';
 
-    /* 6) 왼쪽 세로 달력 눈금 — 월초(굵게) · 15일(옅게) + 옅은 가로 격자 */
-    for (var d = dMin + 1; d < dMax; d++) {
-      var dt = new Date(d * 86400000), dom = dt.getUTCDate();
-      if (dom !== 1 && dom !== 15) continue;
-      if (ci != null && Math.abs(d - ci) <= 1) continue;
-      var ty = dateToY(d), major = (dom === 1);
-      var iso = isoOf(d);
-      var labTxt = pad2(dt.getUTCMonth() + 1) + '/' + pad2(dom);
-      s += '<line class="v32-pv-grid' + (major ? ' is-major' : '') + '" data-date="' + iso + '" data-y="' + ty.toFixed(1) + '" x1="' + (xTickR + 6) + '" y1="' + ty.toFixed(1) + '" x2="' + (W - 6) + '" y2="' + ty.toFixed(1) + '" stroke="' + (major ? 'rgba(100,116,139,.17)' : 'rgba(100,116,139,.09)') + '" stroke-width="1"/>';
-      s += '<text class="v32-pv-tick mono' + (major ? ' is-major' : '') + '" data-date="' + iso + '" data-y="' + ty.toFixed(1) + '" x="' + xTickR + '" y="' + (ty + 3.2).toFixed(1) + '" text-anchor="end" font-size="' + fsTick + '" font-weight="' + (major ? 800 : 600) + '" fill="' + (major ? '#64748b' : '#94a3b8') + '">' + esc(labTxt) + '</text>';
-    }
+    /* 열 머리글 */
+    if (!compact) s += '<text x="' + xName + '" y="25" font-size="11.5" font-weight="800" fill="#64748b">' + esc(T('마일스톤명')) + '</text>';
+    s += headerPill(xRailL, 10, 22, '◆ ' + T('계획'), '#334155', 'rgba(100,116,139,.45)', '#fff');
+    s += headerPill(xRailR, 10, 22, T('실적/예상') + ' ●', '#92400e', 'rgba(245,158,11,.6)', 'rgba(255,251,235,.95)');
+    if (!compact) s += '<text x="' + (W - 6) + '" y="25" text-anchor="end" font-size="11.5" font-weight="800" fill="#64748b">' + esc(T('예상 지연')) + '</text>';
 
-    /* 7) 기준일 가로 점선 + 왼쪽 눈금 캡슐 */
-    if (ci != null) {
-      var cutY = dateToY(ci);
-      s += '<line class="v32-pv-cut" data-date="' + cutDate() + '" data-y="' + cutY.toFixed(1) + '" x1="' + (xTickR + 2) + '" y1="' + cutY.toFixed(1) + '" x2="' + (W - 6) + '" y2="' + cutY.toFixed(1) + '" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="5 4" opacity=".5"/>';
-      s += '<rect class="v32-pv-cutbg" x="' + (xTickR - cwid) + '" y="' + (cutY - 9).toFixed(1) + '" width="' + cwid + '" height="18" rx="9" fill="rgba(255,255,255,.97)" stroke="rgba(0,113,227,.4)" stroke-width="1"/>';
-      s += '<text class="v32-pv-cuttxt" x="' + (xTickR - cwid / 2).toFixed(1) + '" y="' + (cutY + 3.4).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 8 : 9.5) + '" font-weight="800" fill="#0066cc">' + esc(ct) + '</text>';
-    }
-
-    /* 8) 행 클릭 밴드 — 라벨 줄 기준, 1행 = 1마일스톤 */
-    lab.forEach(function (r2) {
-      var hi = state.hiCode === r2.it.code;
-      var by = compact ? (r2.ly - 11) : (r2.ly - 15);
-      var bh = compact ? 32 : 30;
-      s += '<rect class="v32-pv-band' + (hi ? ' is-hi' : '') + '" data-code="' + esc(r2.it.code) + '" data-kind="band" x="2" y="' + by.toFixed(1) + '" width="' + (W - 4) + '" height="' + bh + '" rx="10"/>';
+    /* 행 구분선 · 선택 밴드 (행 클릭 = 그 마일스톤 선택) */
+    rows.forEach(function (r) {
+      var hi = state.hiCode === r.it.code;
+      s += '<line class="v32-pv-sep" x1="4" y1="' + r.top.toFixed(1) + '" x2="' + (W - 4) + '" y2="' + r.top.toFixed(1) + '" stroke="rgba(15,23,42,.055)" stroke-width="1"/>';
+      s += '<rect class="v32-pv-band' + (hi ? ' is-hi' : '') + '" data-code="' + esc(r.it.code) + '" data-kind="band" x="2" y="' + (r.top + 1).toFixed(1) + '" width="' + (W - 4) + '" height="' + Math.max(12, r.h - 2).toFixed(1) + '" rx="10"/>';
     });
 
-    /* 9) 마일스톤 21건 — 라벨 시간순으로 한 행씩: 지시선 · 세로 트랙 · 마커 · 라벨 · 알약 */
-    var dHalf = compact ? 3.7 : 5.2;
-    var rDot = compact ? 3.9 : 5.4, rCp = compact ? 4.4 : 6.1, rSingle = compact ? 4.1 : 5.6;
-    var lw = compact ? 2.4 : 3.2, lwCp = compact ? 2.8 : 3.8;
-    var cpW = compact ? 15 : 18, cpH = compact ? 10.5 : 12;
-
-    lab.forEach(function (r2) {
-      var it = r2.it, hi = state.hiCode === it.code, dm = spot && !hi;
-      var li = laneOf[it.code] || 0;
-      var xL = laneX(li);
-      var yPlan = dateToY(r2.pd == null ? dMin : r2.pd);
-      var yFc = dateToY(r2.fd == null ? dMin : r2.fd);
-      var ly = r2.ly;
-      var isCP = it.cpRelated, isDone = it.completed;
-      var delayed = r2.delta > 0, early = r2.delta < 0;
-      var dotFill = isCP ? 'url(#v32GlowCP)' : (isDone ? 'url(#v32GlowBlue)' : (delayed ? 'url(#v32GlowAmber)' : 'url(#v32GlowGreen)'));
-      var laneCol = isCP ? C_CP : (delayed ? C_AMB : (early ? C_GRN : 'none'));
-
-      s += '<g class="v32-pv-row' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-plan="' + esc(r2.pIso) + '" data-fc="' + esc(r2.fIso) + '" data-delta="' + r2.delta + '" data-lane="' + li + '" data-x-lane="' + xL.toFixed(1) + '" data-y-plan="' + yPlan.toFixed(1) + '" data-y-fc="' + yFc.toFixed(1) + '" data-ly="' + ly.toFixed(1) + '">';
-
-      /* 9a) 지시선 — 트랙(또는 점)에서 라벨 줄까지: 세로 꺾쇠 + 가로 수평선 (opacity .35) */
-      var lx1 = xL, lx2 = xLabel - 6;
-      s += '<path class="v32-pv-lead' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="lead" d="M' + lx1.toFixed(1) + ' ' + yFc.toFixed(1) + ' L' + lx1.toFixed(1) + ' ' + ly.toFixed(1) + ' L' + lx2.toFixed(1) + ' ' + ly.toFixed(1) + '" fill="none" stroke="#0f172a" stroke-width="1" stroke-linejoin="round" opacity="' + (hi ? 0.85 : 0.35) + '"/>';
-
-      /* 9b) 세로 트랙 + ◆ 계획 + ● 실적/예상 (사선·교차 0개: x 는 레인 위에서 상수) */
-      if (r2.delta !== 0) {
-        var yTop = Math.min(yPlan, yFc), yBot = Math.max(yPlan, yFc);
-        s += '<line class="v32-pv-lane' + (hi ? ' is-hi' : '') + '" data-code="' + esc(it.code) + '" data-kind="lane" data-x="' + xL.toFixed(1) + '" data-y1="' + yTop.toFixed(1) + '" data-y2="' + yBot.toFixed(1) + '" x1="' + xL.toFixed(1) + '" y1="' + yTop.toFixed(1) + '" x2="' + xL.toFixed(1) + '" y2="' + yBot.toFixed(1) + '" stroke="' + laneCol + '" stroke-width="' + (isCP ? lwCp : lw) + '" stroke-linecap="round" opacity=".95"/>';
-        if (isCP && !dm) {
-          s += '<circle class="v32-pv-halo" data-code="' + esc(it.code) + '" cx="' + xL.toFixed(1) + '" cy="' + yFc.toFixed(1) + '" r="' + (compact ? 7.5 : 10.5) + '" fill="rgba(220,38,38,.14)"/>';
-        }
-        /* ◆ 계획일 마커 */
-        s += '<polygon class="v32-pv-plan" data-code="' + esc(it.code) + '" data-kind="plan" data-date="' + esc(r2.pIso) + '" data-x="' + xL.toFixed(1) + '" data-y="' + yPlan.toFixed(1) + '" points="' + xL.toFixed(1) + ',' + (yPlan - dHalf).toFixed(1) + ' ' + (xL + dHalf).toFixed(1) + ',' + yPlan.toFixed(1) + ' ' + xL.toFixed(1) + ',' + (yPlan + dHalf).toFixed(1) + ' ' + (xL - dHalf).toFixed(1) + ',' + yPlan.toFixed(1) + '" fill="' + (dm ? GRAY_LINE : '#64748b') + '" stroke="#fff" stroke-width="1.4"/>';
-        /* ● 실적/예상 마커 */
-        s += '<circle class="v32-pv-node' + (hi ? ' is-hi' : '') + '" data-code="' + esc(it.code) + '" data-kind="node" data-date="' + esc(r2.fIso) + '" data-x="' + xL.toFixed(1) + '" data-y="' + yFc.toFixed(1) + '" data-delta="' + r2.delta + '" cx="' + xL.toFixed(1) + '" cy="' + yFc.toFixed(1) + '" r="' + (isCP ? rCp : rDot) + '" fill="' + dotFill + '" stroke="#fff" stroke-width="1.7"/>';
-        if (hi) s += '<circle class="v32-pv-ghost" cx="' + xL.toFixed(1) + '" cy="' + yFc.toFixed(1) + '" r="' + ((isCP ? rCp : rDot) + 4.2) + '" stroke="' + (isCP ? 'rgba(220,38,38,.5)' : 'rgba(37,99,235,.4)') + '"/>';
-      } else {
-        /* 0일 — 계획 = 실적/예상 자리에 점 1개만 (완료 파랑 · 일정 내 녹색) */
-        s += '<circle class="v32-pv-node v32-pv-plan v32-pv-single' + (hi ? ' is-hi' : '') + '" data-code="' + esc(it.code) + '" data-kind="node" data-date="' + esc(r2.fIso) + '" data-x="' + xL.toFixed(1) + '" data-y="' + yFc.toFixed(1) + '" data-delta="0" cx="' + xL.toFixed(1) + '" cy="' + yFc.toFixed(1) + '" r="' + rSingle + '" fill="' + dotFill + '" stroke="#fff" stroke-width="1.7"/>';
-        if (hi) s += '<circle class="v32-pv-ghost" cx="' + xL.toFixed(1) + '" cy="' + yFc.toFixed(1) + '" r="' + (rSingle + 4.2) + '" stroke="' + (isDone ? 'rgba(37,99,235,.4)' : 'rgba(22,163,74,.45)') + '"/>';
+    /* 기준일 가로 점선 + 캡슐 — 같은 날짜(12/18)에 행이 걸치면 선은 오른쪽 라벨 앞에서 멈추고
+       캡슐은 행 글자를 피해 가장 가까운 빈 자리로 비킨다 */
+    if (cut != null) {
+      var cutY = dateToY(cut);
+      var nearCut = false;
+      rows.forEach(function (r) { if (Math.abs(r.cy - cutY) < 12) nearCut = true; });
+      var ctxt = T('기준일') + ' ' + mmdd(cutDate());
+      var cwid = Math.round(textW(ctxt, '800 10px ' + SANS) + 16);
+      var ccx = Math.round((xRailL + xRailR) / 2);
+      var capX0 = ccx - cwid / 2, capX1 = ccx + cwid / 2;
+      function capHit(cyv) {
+        var y0 = cyv - 9, y1 = cyv + 9, hit = false;
+        rows.forEach(function (r) {
+          var cw2 = r.it.cpRelated ? chipWC : chipWN;
+          var half = r.lines.length * LH / 2;
+          if (capX1 > xRailL - 8 && capX0 < xRailL + 8 && y1 > r.cy - 8 && y0 < r.cy + 8) hit = true;
+          if (capX1 > xPlan - planW - 2 && capX0 < xPlan + 2 && y1 > r.cy - 7 && y0 < r.cy + 7) hit = true;
+          if (capX1 > xName && capX0 < xName + nameW && y1 > r.cy - half && y0 < r.cy + half) hit = true;
+          if (capX1 > xChip && capX0 < xChip + cw2 && y1 > r.cy - 10 && y0 < r.cy + 10) hit = true;
+        });
+        return hit;
       }
-
-      /* 9c) 라벨 — 코드 · CP · 계획→실적/예상 · 이름 */
-      var codeCol = dm ? GRAY_TEXT : (isCP ? C_CPTX : (isDone ? C_BLUETX : '#334155'));
-      var cx;
-      if (!compact) {
-        s += '<text class="v32-pv-txt v32-pv-code" data-code="' + esc(it.code) + '" x="' + xLabel + '" y="' + (ly + 4).toFixed(1) + '" font-size="' + fsCode + '" font-weight="800" fill="' + codeCol + '">' + esc(it.code) + '</text>';
-        cx = xLabel + textW(it.code, fCode) + 4;
-        if (isCP) {
-          s += '<rect class="v32-pv-cpbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly - cpH / 2 - 1.5).toFixed(1) + '" width="' + cpW + '" height="' + cpH + '" rx="4" fill="' + (dm ? GRAY_CPBG : C_CP) + '"/>';
-          s += '<text class="v32-pv-cptxt mono' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (cx + cpW / 2).toFixed(1) + '" y="' + (ly + 0.8).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="' + (dm ? GRAY_TEXT : '#fff') + '">CP</text>';
-          cx += cpW + 4;
-        }
-        s += '<text class="v32-pv-txt v32-pv-pdatetxt" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly + 3.6).toFixed(1) + '" font-size="' + fsPlan + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : C_FAINT) + '">' + esc(mmdd(r2.pIso)) + '</text>';
-        cx += textW('00/00', fPlan) + 3;
-        s += '<text class="v32-pv-txt v32-pv-arrowtxt" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly + 3.6).toFixed(1) + '" font-size="' + fsPlan + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : C_FAINT) + '">→</text>';
-        cx += textW('→', fPlan) + 3;
-        var fcCol = dm ? GRAY_TEXT : (isDone ? C_BLUETX : (isCP ? C_CPTX : '#1f2937'));
-        s += '<text class="v32-pv-txt v32-pv-fdatetxt" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly + 3.6).toFixed(1) + '" font-size="' + fsFc + '" font-weight="800" fill="' + fcCol + '">' + esc(mmdd(r2.fIso)) + '</text>';
-        cx += textW('00/00', fFc) + 6;
-        s += '<text class="v32-pv-txt v32-pv-name' + (hi ? ' is-hi' : '') + '" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-size="' + fsName + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : (isDone ? '#64748b' : '#1d1d1f')) + '">' + esc(fitText(it.nm, fName, pillX - 10 - cx)) + '</text>';
-      } else {
-        /* 컴팩트: 윗줄 = 코드·CP·계획→실적/예상, 아랫줄 = 이름 */
-        s += '<text class="v32-pv-txt v32-pv-code" data-code="' + esc(it.code) + '" x="' + xLabel + '" y="' + (ly + 3.4).toFixed(1) + '" font-size="' + fsCode + '" font-weight="800" fill="' + codeCol + '">' + esc(it.code) + '</text>';
-        cx = xLabel + textW(it.code, fCode) + 3;
-        if (isCP) {
-          s += '<rect class="v32-pv-cpbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly - cpH / 2 - 0.5).toFixed(1) + '" width="' + cpW + '" height="' + cpH + '" rx="3.5" fill="' + (dm ? GRAY_CPBG : C_CP) + '"/>';
-          s += '<text class="v32-pv-cptxt mono' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (cx + cpW / 2).toFixed(1) + '" y="' + (ly + 1.4).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="' + (dm ? GRAY_TEXT : '#fff') + '">CP</text>';
-          cx += cpW + 3;
-        }
-        s += '<text class="v32-pv-txt v32-pv-pdatetxt" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly + 3.2).toFixed(1) + '" font-size="' + fsPlan + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : C_FAINT) + '">' + esc(mmdd(r2.pIso)) + '</text>';
-        cx += textW('00/00', fPlan) + 2;
-        s += '<text class="v32-pv-txt v32-pv-arrowtxt" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly + 3.2).toFixed(1) + '" font-size="' + fsPlan + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : C_FAINT) + '">→</text>';
-        cx += textW('→', fPlan) + 2;
-        var fcCol2 = dm ? GRAY_TEXT : (isDone ? C_BLUETX : (isCP ? C_CPTX : '#1f2937'));
-        s += '<text class="v32-pv-txt v32-pv-fdatetxt" data-code="' + esc(it.code) + '" x="' + cx.toFixed(1) + '" y="' + (ly + 3.2).toFixed(1) + '" font-size="' + fsFc + '" font-weight="800" fill="' + fcCol2 + '">' + esc(mmdd(r2.fIso)) + '</text>';
-        s += '<text class="v32-pv-txt v32-pv-name' + (hi ? ' is-hi' : '') + '" data-code="' + esc(it.code) + '" x="' + xLabel + '" y="' + (ly + 17).toFixed(1) + '" font-size="' + fsName + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : (isDone ? '#64748b' : '#1d1d1f')) + '">' + esc(fitText(it.nm, fName, pillX - 8 - xLabel)) + '</text>';
+      var capY = cutY, cands = [cutY, cutY - 18, cutY + 18, cutY - 12, cutY + 12, cutY - 26, cutY + 26, cutY - 34, cutY + 34], ck;
+      for (ck = 0; ck < cands.length; ck++) {
+        if (cands[ck] - 9 < railTop - 2 || cands[ck] + 9 > H - 4) continue;
+        if (!capHit(cands[ck])) { capY = cands[ck]; break; }
       }
+      var cutX2 = nearCut ? (xRailR + (compact ? 4 : 10)) : (W - 6);
+      s += '<line class="v32-pv-cut" data-date="' + esc(cutDate()) + '" data-axis="' + cutY.toFixed(1) + '" x1="' + (xRailL - 10) + '" y1="' + cutY.toFixed(1) + '" x2="' + cutX2 + '" y2="' + cutY.toFixed(1) + '" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="5 4" opacity=".55"/>';
+      s += '<rect class="v32-pv-cutbg" x="' + (ccx - cwid / 2) + '" y="' + (capY - 9).toFixed(1) + '" width="' + cwid + '" height="18" rx="9" fill="rgba(255,255,255,.97)" stroke="rgba(0,113,227,.4)" stroke-width="1"/>';
+      s += '<text class="v32-pv-cuttxt" x="' + ccx + '" y="' + (capY + 3.6).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#0066cc">' + esc(ctxt) + '</text>';
+    }
 
-      /* 9d) 알약 — +32일 · 정상 · 완료 */
-      var pFill = r2.pFill, pStroke = r2.pStroke, pCol = r2.pCol;
+    /* 2단 세로 레일 */
+    s += '<line x1="' + xRailL + '" y1="' + railTop + '" x2="' + xRailL + '" y2="' + railBottom + '" stroke="url(#v32RailL)" stroke-width="2.6" stroke-linecap="round" opacity=".72"/>';
+    s += '<line x1="' + xRailR + '" y1="' + railTop + '" x2="' + xRailR + '" y2="' + railBottom + '" stroke="url(#v32RailR)" stroke-width="3.4" stroke-linecap="round" opacity=".92"/>';
+
+    /* 사선 점선 연결 + 화살촉 ▸ (계획 ◆ → 실적/예상 ●)
+       색: CP = 빨강 · 완료 = 파랑 · 제때 = 초록 · 지연 = 앰버 · 선택 집중 시 나머지는 회색 */
+    rows.forEach(function (r) {
+      var it = r.it;
+      var hi = state.hiCode === it.code, dm = spot && !hi;
+      var sx = xRailL + 7, sy = r.cy, ex0 = xRailR, ey0 = r.yR;
+      var dx = ex0 - sx, dy = ey0 - sy, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ex = ex0 - (dx / len) * 10.5, ey = ey0 - (dy / len) * 10.5;
+      var onTime = (r.plan === r.fc);
+      var col = it.cpRelated ? CP : (it.completed ? '#2563eb' : (onTime ? '#16a34a' : AMBER));
+      var mk = it.cpRelated ? 'v32ArrCP' : (it.completed ? 'v32ArrBlue' : (onTime ? 'v32ArrGreen' : 'v32ArrAmber'));
+      if (dm) { col = GRAY_LINE; mk = 'v32ArrDim'; }
+      var sw = hi ? 2.2 : 1.8;
+      var op = dm ? 0.2 : (spot ? 1 : 0.78);
+      s += '<path class="v32-pv-conn' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="conn" d="M' + sx + ' ' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-dasharray="4 3" stroke-linecap="round" opacity="' + op + '" marker-end="url(#' + mk + ')"/>';
+    });
+
+    /* 왼쪽 레일 계획 ◆ */
+    rows.forEach(function (r) {
+      var x = xRailL, cy = r.cy, hi = state.hiCode === r.it.code, dm = spot && !hi;
+      s += '<polygon class="v32-pv-plan' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(r.it.code) + '" data-kind="plan" data-date="' + esc(r.it.plan) + '" data-axis="' + dateToY(r.plan != null ? r.plan : dMin).toFixed(1) + '" points="' + x + ',' + (cy - 7) + ' ' + (x + 7) + ',' + cy + ' ' + x + ',' + (cy + 7) + ' ' + (x - 7) + ',' + cy + '" fill="' + (dm ? GRAY_LINE : '#64748b') + '" stroke="#fff" stroke-width="1.6"/>';
+    });
+
+    /* 오른쪽 레일 실적/예상 ● — 지배 CP = 빨강 · 완료 = 파랑 · 제때 = 초록 · 지연 = 앰버 */
+    var nodes = rorder;
+    nodes.forEach(function (n) {
+      var it = n.it, hi = state.hiCode === it.code, dm = spot && !hi;
+      var onTime = (n.plan === n.fc);
+      var fill = it.cpRelated ? 'url(#v32GlowCP)' : (it.completed ? 'url(#v32GlowBlue)' : (onTime ? 'url(#v32GlowGreen)' : 'url(#v32GlowAmber)'));
+      if (dm) fill = GRAY_LINE;
+      if (!dm && (it.cpRelated || hi)) {
+        var haloFill = it.cpRelated ? 'rgba(220,38,38,.16)' : (it.completed ? 'rgba(0,113,227,.13)' : (onTime ? 'rgba(22,163,74,.16)' : 'rgba(217,119,6,.16)'));
+        s += '<circle class="v32-pv-halo" data-code="' + esc(it.code) + '" cx="' + xRailR + '" cy="' + n.yR.toFixed(1) + '" r="' + (it.cpRelated ? 14 : 12) + '" fill="' + haloFill + '"/>';
+      }
+      s += '<circle class="v32-pv-node' + (hi ? ' is-hi' : '') + (dm ? ' is-dim' : '') + '" data-code="' + esc(it.code) + '" data-kind="node" data-date="' + esc(forecastOf(it)) + '" data-axis="' + dateToY(n.fc != null ? n.fc : dMin).toFixed(1) + '" cx="' + xRailR + '" cy="' + n.yR.toFixed(1) + '" r="6.4" fill="' + fill + '" stroke="#fff" stroke-width="2"/>';
+      if (hi) s += '<circle class="v32-pv-ghost" cx="' + xRailR + '" cy="' + n.yR.toFixed(1) + '" r="11.5" stroke="' + (it.cpRelated ? 'rgba(220,38,38,.5)' : 'rgba(0,113,227,.4)') + '"/>';
+    });
+
+    /* 실적/예상 라벨(코드 날짜 CP) · 지연 알약 — ● 와 같은 Y */
+    nodes.forEach(function (n) {
+      var it = n.it, ly = n.yR, hi = state.hiCode === it.code, dm = spot && !hi;
+      var onTime = (n.plan === n.fc);
+      var codeCol = it.cpRelated ? CP_INK : (it.completed ? '#1d4ed8' : (onTime ? '#15803d' : '#334155'));
+      if (dm) codeCol = GRAY_TEXT;
+      var dateCol = dm ? GRAY_TEXT : '#6e6e73';
+      var dateTxt = mmdd(forecastOf(it));
+      s += '<g class="v32-pv-lbl' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '">';
+      s += '<text x="' + xLabel + '" y="' + (ly + 4).toFixed(1) + '" font-size="' + (compact ? 10 : 11) + '" font-weight="800" fill="' + codeCol + '">' + esc(it.code);
+      if (!compact) s += '<tspan dx="4" font-size="10.5" font-weight="600" fill="' + dateCol + '">' + esc(dateTxt) + '</tspan>';
+      s += '</text></g>';
+      if (it.cpRelated && !compact) {
+        var w1 = textW(it.code, fCode), w2 = textW(dateTxt, fDate);
+        var cpx = xLabel + w1 + 4 + w2 + 5;
+        s += '<rect class="v32-pv-cpbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + cpx.toFixed(1) + '" y="' + (ly - 8).toFixed(1) + '" width="18" height="11.5" rx="4" fill="' + (dm ? GRAY_CPBG : CP) + '"/>';
+        s += '<text class="v32-pv-cptxt' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (cpx + 9).toFixed(1) + '" y="' + (ly + 0.8).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="' + (dm ? GRAY_TEXT : '#fff') + '" class="mono">CP</text>';
+      }
+      var pTxt, pFill, pStroke, pCol;
+      if (it.completed) { pTxt = T('완료'); pFill = 'rgba(37,99,235,.12)'; pStroke = 'rgba(37,99,235,.38)'; pCol = '#1d4ed8'; }
+      else if (it.diff != null && it.diff > 0) { pTxt = '+' + it.diff + dayUnit(); pFill = it.cpRelated ? 'rgba(220,38,38,.10)' : 'rgba(245,158,11,.16)'; pStroke = it.cpRelated ? 'rgba(220,38,38,.48)' : 'rgba(245,158,11,.55)'; pCol = it.cpRelated ? CP_INK : AMBER_INK; }
+      else if (onTime) { pTxt = T('정상'); pFill = 'rgba(22,163,74,.10)'; pStroke = 'rgba(22,163,74,.42)'; pCol = '#15803d'; }
+      else { pTxt = T('정상'); pFill = 'rgba(245,158,11,.08)'; pStroke = 'rgba(245,158,11,.32)'; pCol = AMBER_INK; }
       if (dm) { pFill = GRAY_BG; pStroke = GRAY_LINE; pCol = GRAY_TEXT; }
-      s += '<rect class="v32-pv-pillbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + pillX + '" y="' + (ly - pillH / 2).toFixed(1) + '" width="' + pillW + '" height="' + pillH + '" rx="' + (pillH / 2) + '" fill="' + pFill + '" stroke="' + pStroke + '"/>';
-      s += '<text class="v32-pv-pilltxt' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (pillX + pillW / 2).toFixed(1) + '" y="' + (ly + 3.5).toFixed(1) + '" text-anchor="middle" font-size="' + fsPill + '" font-weight="800" fill="' + pCol + '">' + esc(r2.pTxt) + '</text>';
+      var px = W - 6 - pillW, py = ly - pillH / 2;
+      s += '<rect class="v32-pv-pillbg' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + px + '" y="' + py.toFixed(1) + '" width="' + pillW + '" height="' + pillH + '" rx="9" fill="' + pFill + '" stroke="' + pStroke + '"/>';
+      s += '<text class="v32-pv-pilltxt' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (px + pillW / 2) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + pCol + '">' + esc(pTxt) + '</text>';
+    });
 
-      s += '</g>';
+    /* 왼쪽 목록: 월 · 코드 칩 · 이름(원문, 줄바꿈 anywhere) · 계획일 — ◆ 와 같은 Y */
+    var lastM = '';
+    rows.forEach(function (r) {
+      var it = r.it, cy = r.cy, hi = state.hiCode === it.code, dm = spot && !hi;
+      var mo = String(it.plan || '').slice(5, 7);
+      if (!compact && mo && mo !== lastM) {
+        lastM = mo;
+        s += '<text x="12" y="' + cy.toFixed(1) + '" transform="rotate(-90 12 ' + cy.toFixed(1) + ')" text-anchor="middle" font-size="9.5" font-weight="800" fill="#94a3b8">' + esc(T('{m}월').replace('{m}', String(parseInt(mo, 10)))) + '</text>';
+      }
+      var cw = it.cpRelated ? chipWC : chipWN;
+      var chFill = it.cpRelated ? 'rgba(220,38,38,.10)' : (it.completed ? 'rgba(37,99,235,.08)' : 'rgba(100,116,139,.10)');
+      var chStroke = it.cpRelated ? 'rgba(220,38,38,.48)' : (it.completed ? 'rgba(37,99,235,.32)' : 'rgba(100,116,139,.30)');
+      var chTxt = it.cpRelated ? CP_INK : (it.completed ? '#1d4ed8' : '#334155');
+      var cpTxtCol = CP_INK;
+      if (dm) { chFill = GRAY_BG; chStroke = GRAY_LINE; chTxt = GRAY_TEXT; cpTxtCol = GRAY_TEXT; }
+      s += '<rect class="v32-pv-chipbg' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + xChip + '" y="' + (cy - 10).toFixed(1) + '" width="' + cw + '" height="20" rx="6" fill="' + chFill + '" stroke="' + chStroke + '"/>';
+      s += '<text class="v32-pv-chipcode' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (xChip + (it.cpRelated ? (compact ? 15 : 17) : cw / 2)) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 10.5 : 11.5) + '" font-weight="800" fill="' + chTxt + '" class="mono">' + esc(it.code) + '</text>';
+      if (it.cpRelated) s += '<text class="v32-pv-chipcp' + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + (xChip + cw - (compact ? 10 : 12)) + '" y="' + (cy + 3.4).toFixed(1) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="' + cpTxtCol + '" class="mono">CP</text>';
+      var y0n = cy - (r.lines.length * 15) / 2 + 11.5;
+      r.lines.forEach(function (ln, li) {
+        s += '<text class="v32-pv-name' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + xName + '" y="' + (y0n + li * 15).toFixed(1) + '" font-size="' + fsName + '" font-weight="600" fill="' + (dm ? GRAY_TEXT : (it.completed ? '#64748b' : '#1d1d1f')) + '">' + esc(ln) + '</text>';
+      });
+      s += '<text class="v32-pv-plandate' + (hi ? ' is-hi' : '') + (dm ? ' is-dimt' : '') + '" data-code="' + esc(it.code) + '" x="' + xPlan + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-size="' + (compact ? 9.5 : 10.8) + '" fill="' + (dm ? GRAY_TEXT : '#64748b') + '" font-weight="600" class="mono">' + esc(mmdd(it.plan)) + '</text>';
     });
 
     s += '</svg>';
@@ -8857,7 +8876,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var clb = el('v32DrawerClose'); if (clb) clb.setAttribute('aria-label', T('세로 피벗 드로어 닫기'));
     var swl = el('v32HideDone'); if (swl) swl.setAttribute('aria-label', T('완료 마일스톤 숨기기'));
     var ttl = el('v32DrawerTitle'); if (ttl) ttl.textContent = T('전체 타임라인') + ' (' + all.length + ')';
-    var sub = el('v32DrawerSub'); if (sub) sub.textContent = T('단일 달력 세로 축 — ◆ 계획 · ● 실적/예상 세로선 = 지연 폭 · 행을 클릭하면 그 마일스톤만 색상');
+    var sub = el('v32DrawerSub'); if (sub) sub.textContent = T('90° 세로 피벗 2단 레일 — 왼쪽 계획 ◆ · 오른쪽 실적/예상 ● · 사선 화살표 = 밀림 폭 · 행을 클릭하면 그 마일스톤만 색상');
     var sw = el('v32HideDone');
     if (sw) {
       sw.setAttribute('aria-checked', state.hideDone ? 'true' : 'false');
@@ -8877,32 +8896,12 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
     var host = el('v32RailScroll'); if (!host) return;
     host.innerHTML = buildPivot(all, vis);
 
-    /* 호버 = 행 강조 (다른 행 opacity .2) · 클릭 선택은 그대로 유지 */
-    host.onpointerover = function (e) {
-      if (state.hiCode) return;
-      var svg = host.querySelector('.v32-pv'); if (!svg) return;
-      var t = (e.target && e.target.closest) ? e.target.closest('.v32-pv-band') : null;
-      var code = t ? t.getAttribute('data-code') : null;
-      if (!code) return;
-      svg.classList.add('is-hovering');
-      var els = svg.querySelectorAll('.v32-pv-row, .v32-pv-band');
-      for (var i = 0; i < els.length; i++) els[i].classList.toggle('is-hov', els[i].getAttribute('data-code') === code);
-    };
-    host.onpointerleave = function () {
-      var svg = host.querySelector('.v32-pv'); if (!svg) return;
-      svg.classList.remove('is-hovering');
-      var hs = svg.querySelectorAll('.is-hov');
-      for (var i = 0; i < hs.length; i++) hs[i].classList.remove('is-hov');
-    };
-
     var leg = el('v32RailLegend');
     if (leg) leg.innerHTML =
-      '<span class="v32-lg"><b style="color:#64748b">◆</b> ' + esc(T('계획')) + '</span>'
+      '<span class="v32-lg"><b style="color:#64748b">◆</b> ' + esc(T('계획 (왼쪽 레일)')) + '</span>'
       + '<span class="v32-lg"><b style="color:#2563eb">●</b> ' + esc(T('실적 완료')) + '</span>'
-      + '<span class="v32-lg"><b style="color:#16a34a">●</b> ' + esc(T('정상')) + '</span>'
       + '<span class="v32-lg"><b style="color:' + AMBER + '">●</b> ' + esc(T('예상·지연')) + '</span>'
       + '<span class="v32-lg"><b style="color:' + CP + '">●</b> ' + esc(T('지배 CP 연관')) + '</span>'
-      + '<span class="v32-lg"><span class="v32-lg-bar" style="display:inline-block;width:3px;height:13px;background:' + AMBER + ';border-radius:2px;vertical-align:middle;margin-right:5px"></span>' + esc(T('세로선 = 지연 폭 (계획 → 실적/예상)')) + '</span>'
       + '<span class="v32-lg"><span class="v32-cp is-inline">CP</span> ' + esc(T('색약·인쇄용 표기')) + '</span>'
       + '<span class="v32-lg v32-lg-hint">' + esc(T('행을 클릭 → 그 마일스톤만 색상 · 다시 클릭하면 전체 색상')) + '</span>';
 
@@ -9150,11 +9149,13 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   }
 
   function stepPillsHTML() {
-    var h = '<button type="button" role="button" class="pp-step" data-sel="0" aria-pressed="false">' + L('기준', 'Baseline') + '</button>';
+    /* r7 — 2단 그리드: 기준(1열·2행 걸침) | 시뮬레이션 배너(2~7열·1행) | 1차~6차(2~7열·2행) | 최종 예상(8열·2행 걸침) */
+    var h = '<button type="button" role="button" class="pp-step pp-step-span" data-sel="0" aria-pressed="false">' + L('기준', 'Baseline') + '</button>';
+    h += '<div class="pp-simlabel" id="ppSimLabel">' + L('시뮬레이션', 'Simulation') + '</div>';
     for (var i = 1; i <= 6; i++) {
       h += '<button type="button" role="button" class="pp-step" data-sel="' + i + '" aria-pressed="false">' + ordLabel(i) + '</button>';
     }
-    h += '<button type="button" role="button" class="pp-step" data-sel="7" aria-pressed="false">' + L('최종 예상', 'Final est.') + '</button>';
+    h += '<button type="button" role="button" class="pp-step pp-step-span" data-sel="7" aria-pressed="false">' + L('최종 예상', 'Final est.') + '</button>';
     return h;
   }
 
@@ -9210,9 +9211,10 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
               '<div class="pp-anchor-r"><span class="pp-chip pp-chip-ok" id="ppAnchorDelta"></span><span class="pp-chip pp-chip-slate" id="ppAnchorRemain"></span></div>' +
             '</div>' +
           '</div>' +
-          '<div class="pp-sublabel" id="ppSimLabel">' + L('시뮬레이션', 'Simulation') + '</div>' +
-          '<div class="pp-controls" id="ppSteps" role="group" aria-label="' + L('단계 선택 — 기준에서 최종까지', 'Step — baseline to final') + '">' +
-            stepPillsHTML() +
+          '<div class="pp-simscroll" id="ppSimScroll">' +
+            '<div class="pp-simgrid" id="ppSteps" role="group" aria-label="' + L('단계 선택 — 기준에서 최종까지', 'Step — baseline to final') + '">' +
+              stepPillsHTML() +
+            '</div>' +
           '</div>' +
           '<div class="pp-stepinfo" id="ppStepLine"></div>' +
           '<div class="pp-legend" id="ppLegend" aria-label="' + L('범례', 'Legend') + '"></div>' +
@@ -9625,7 +9627,7 @@ window.__P6I18N = {"lang":"ko","js":{" (기본)":" (base)"," (기본값)":" (def
   }
 
   function revealActivePill() {
-    var pillHost = $('ppSteps');
+    var pillHost = $('ppSimScroll') || $('ppSteps');
     if (!pillHost || pillHost.scrollWidth <= pillHost.clientWidth + 1) return;
     var actPill = pillHost.querySelector('[data-sel][aria-pressed="true"]');
     if (!actPill) return;
