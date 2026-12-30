@@ -165,9 +165,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mschart{--ms-lbl:118px;--ms-dv:50px;--ms-row:17px}
 .ms-axis{display:grid;grid-template-columns:var(--ms-lbl) minmax(0,1fr) var(--ms-dv);align-items:end;height:16px}
 .ms-axis .ax{position:relative;height:100%}
-.ms-axis .ax span{position:absolute;bottom:0;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.ms-axis .ax span.tgt{color:var(--c-plan);font-weight:800}
-.ms-axis .ax span.p50{color:var(--c-cp);font-weight:800}
+.ms-axis .ax > span{position:absolute;bottom:0;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ms-axis .ax > span.tgt{color:var(--c-plan);font-weight:800}
+.ms-axis .ax > span.p50{color:var(--c-cp);font-weight:800}
 .ms-body{display:grid;grid-template-columns:var(--ms-lbl) minmax(0,1fr) var(--ms-dv);position:relative}
 .ms-labels,.ms-deltas{display:flex;flex-direction:column}
 .ms-labels .ml,.ms-deltas .md{height:var(--ms-row);display:flex;align-items:center}
@@ -636,7 +636,7 @@ table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
   .ms-labels .ml .nm{display:none}
   .ms-labels .ml b{font-size:10px;min-width:0}
   .ms-deltas .md{font-size:9.5px}
-  .ms-axis .ax span{font-size:9px}
+  .ms-axis .ax > span{font-size:9px}
   .ms-axis .ax span.m-hide{display:none}
   .mslegend{font-size:10px;gap:6px}
   .ms-reflab{display:none}
